@@ -7,7 +7,6 @@ The two components are not tightly integrated. The client application can consum
 
 # Getting Started with the Rodan API
 
-
 ## Common characteristics of the Rodan API
 
 * All resources are identified using plurals for lists, and singular for discrete items. For example, `http://localhost:8000/projects/` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
@@ -15,3 +14,4 @@ The two components are not tightly integrated. The client application can consum
 * All resources may be browsed at `http://localhost:8000/browse/`
 * Four HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
+* At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
