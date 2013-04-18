@@ -81,3 +81,68 @@ Output:
 <
 {"url": "http://localhost:8000/project/a29b945846ae403898e89fe02bab7156/", "name": "Named Project",... (output truncated)...
 ```
+
+### Example 3: Returning 404 Not Found for unavailable resource
+
+(Relevant headers have been highlighted)
+
+Command:
+```
+~|⇒ curl -v -XGET http://localhost:8000/project/a29b945846ae403898e89fe02bab7155/
+```
+
+Output:
+```
+* About to connect() to localhost port 8000 (#0)
+*   Trying 127.0.0.1...
+* connected
+* Connected to localhost (127.0.0.1) port 8000 (#0)
+> GET /project/a29b945846ae403898e89fe02bab7155/ HTTP/1.1
+> User-Agent: curl/7.24.0 (x86_64-apple-darwin12.0) libcurl/7.24.0 OpenSSL/0.9.8r zlib/1.2.5
+> Host: localhost:8000
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< **HTTP/1.0 404 NOT FOUND**
+< Vary: Accept, Cookie
+< Content-Type: application/json
+< Allow: HEAD, GET, PATCH, PUT, OPTIONS, DELETE
+< Connection: close
+< Server: Werkzeug/0.8.3 Python/2.7.3
+< Date: Thu, 18 Apr 2013 19:37:57 GMT
+<
+* Closing connection #0
+{"detail": "Not found"}
+```
+
+### Example 4: Returning 400 Bad Request on invalid input
+
+Command:
+```
+~|⇒ curl -v -XGET http://localhost:8000/project/123/
+```
+
+Output:
+```
+* About to connect() to localhost port 8000 (#0)
+*   Trying 127.0.0.1...
+* connected
+* Connected to localhost (127.0.0.1) port 8000 (#0)
+> GET /project/123/ HTTP/1.1
+> User-Agent: curl/7.24.0 (x86_64-apple-darwin12.0) libcurl/7.24.0 OpenSSL/0.9.8r zlib/1.2.5
+> Host: localhost:8000
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< **HTTP/1.0 400 BAD REQUEST**
+< Vary: Accept, Cookie
+< Content-Type: application/json
+< Allow: HEAD, GET, PATCH, PUT, OPTIONS, DELETE
+< Connection: close
+< Server: Werkzeug/0.8.3 Python/2.7.3
+< Date: Thu, 18 Apr 2013 19:40:15 GMT
+<
+* Closing connection #0
+{"message": "You must supply a valid UUID identifier"}
+```
+
