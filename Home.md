@@ -51,3 +51,33 @@ Output:
 * Closing connection #0
 {"count": 2, "next": null, "previous": null, "results": [{"url": "http://localhost:8000/project/10ba857ccb16468fb3ef9e553ca30ee5/", "name": "Test Project", "page_count": 17, "workflow_count": 4, "description": null, "creator": "http://localhost:8000/user/1/", "created": "2013-04-16T18:39:41.304Z", "updated": "2013-04-17T20:25:20.884Z"}, {"url": "http://localhost:8000/project/a29b945846ae403898e89fe02bab7156/", "name": "Named Project", "page_count": 5, "workflow_count": 1, "description": null, "creator": "http://localhost:8000/user/1/", "created": "2013-04-17T21:22:29.970Z", "updated": "2013-04-17T21:23:43.884Z"}]}
 ```
+
+### Example 2: GETting a single project
+
+Command:
+```
+~|⇒ curl -v -XGET http://localhost:8000/project/a29b945846ae403898e89fe02bab7156/
+```
+
+Output:
+```
+* About to connect() to localhost port 8000 (#0)
+*   Trying 127.0.0.1...
+* connected
+* Connected to localhost (127.0.0.1) port 8000 (#0)
+> GET /project/a29b945846ae403898e89fe02bab7156/ HTTP/1.1
+> User-Agent: curl/7.24.0 (x86_64-apple-darwin12.0) libcurl/7.24.0 OpenSSL/0.9.8r zlib/1.2.5
+> Host: localhost:8000
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Vary: Accept, Accept-Encoding, Cookie
+< Content-Type: application/json
+< Allow: HEAD, GET, PATCH, PUT, OPTIONS, DELETE
+< Connection: close
+< Server: Werkzeug/0.8.3 Python/2.7.3
+< Date: Thu, 18 Apr 2013 18:47:49 GMT
+<
+{"url": "http://localhost:8000/project/a29b945846ae403898e89fe02bab7156/", "name": "Named Project",... (output truncated)...
+```
