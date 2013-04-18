@@ -23,8 +23,13 @@ Before getting in to API specifics, let's look at some examples using the `curl`
 
 ### Example 1: GETing a list of projects from Rodan.
 
+Command:
 ```
 ~|⇒ curl -v -XGET http://localhost:8000/projects/
+```
+
+Output:
+```
 * About to connect() to localhost port 8000 (#0)
 *   Trying 127.0.0.1...
 * connected
