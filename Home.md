@@ -29,14 +29,14 @@ The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD
 
 ### Endpoints
 
-#### `/projects`
+#### `/projects/`
 
 Returns a list of projects that the user has permissions to view. Accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
 
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
-#### `/project/$ID`
+#### `/project/$ID/`
 
 Performs operations on a single project instance.
 
@@ -45,7 +45,7 @@ Performs operations on a single project instance.
 
 ***
 
-#### `/workflows`
+#### `/workflows/`
 
 Returns a list of all workflows.  Accepts a `POST` request with a data body to create a new workflow. `POST` requests will return the newly-created workflow object.
 
@@ -62,7 +62,7 @@ This returns only the workflows associated with the supplied project ID.
 curl -XGET http://localhost:8000/workflows/?project=201e13914eb14e1ba08c7e55b3b15bdc
 ```
 
-#### `/workflow/$ID`
+#### `/workflow/$ID/`
 
 Performs operations on a single workflow instance.
 
@@ -71,7 +71,7 @@ Performs operations on a single workflow instance.
 
 ***
 
-#### `/jobs`
+#### `/jobs/`
 
 Returns a list of all workflows. Does not accept `POST` requests, since Jobs should be defined and loaded server-side.
 
@@ -80,7 +80,7 @@ Returns a list of all workflows. Does not accept `POST` requests, since Jobs sho
 * Methods Supported: `GET`
 * Permissions: Read-only (public)
 
-#### `/job/$ID`
+#### `/job/$ID/`
 
 Returns a single instance of a Job. Read-only.
 
@@ -89,7 +89,7 @@ Returns a single instance of a Job. Read-only.
 
 ***
 
-#### `/pages`
+#### `/pages/`
 
 Returns a list of all pages.  Accepts a `POST` request with a data body to create a new page. `POST` requests will return the newly-created workflow object. Page image data should be sent with the `Content-type: multipart/form-data` header.
 
@@ -98,9 +98,33 @@ Returns a list of all pages.  Accepts a `POST` request with a data body to creat
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
-#### `/page/$ID`
+#### `/page/$ID/`
 
 Performs operations on a single page instance.
 
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
+
+***
+
+#### `/workflowjobs/`
+
+#### `/workflowjob/$ID`
+
+***
+
+#### `/workflowruns/`
+
+#### `/workflowrun/$ID/`
+
+***
+
+#### `/runjobs/`
+
+#### `/runjob/$ID/`
+
+***
+
+#### `/users/`
+
+#### `/user/$ID/`
