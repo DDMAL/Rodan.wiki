@@ -20,3 +20,23 @@ For more information about the RESTful API design, you should look at [Thoughts 
 * Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
 
 Some [[examples|Examples]] of the Rodan REST API.
+
+# Resources
+
+The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD` methods, as well as the named 
+
+## Projects
+
+### Endpoints
+
+**/projects**
+
+Methods Supported: `GET`, `POST`
+Permissions: Authenticated
+
+Returns a paginated list of projects, or accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
+
+**/project/$ID**
+
+Methods Supported: `GET`, `PATCH`, `DELETE`
+Permissions: Authenticated
