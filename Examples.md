@@ -197,3 +197,40 @@ Output:
 * Closing connection #0
 {"url": "http://localhost:8000/project/4875d53eb4d04d37a0c7e189633c341e/", "name": "My Great Project", "description": null, "creator": "http://localhost:8000/user/1/", "pages": [], "workflows": []}
 ```
+
+### Example 7: DELETE an existing project
+
+Notice in this example the return code of `204 NO CONTENT`. No message is returned because:
+
+```
+The 204 response MUST NOT include a message-body, and thus is always terminated by the first empty line after the header fields. http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html
+```
+
+Command:
+```
+~|⇒ curl -v -XDELETE http://localhost:8000/project/4875d53eb4d04d37a0c7e189633c341e/
+```
+
+```
+* About to connect() to localhost port 8000 (#0)
+*   Trying ::1...
+* Connection refused
+*   Trying 127.0.0.1...
+* connected
+* Connected to localhost (127.0.0.1) port 8000 (#0)
+> DELETE /project/4875d53eb4d04d37a0c7e189633c341e/ HTTP/1.1
+> User-Agent: curl/7.24.0 (x86_64-apple-darwin12.0) libcurl/7.24.0 OpenSSL/0.9.8r zlib/1.2.5
+> Host: localhost:8000
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 204 NO CONTENT
+< Vary: Accept, Cookie
+< Content-Length: 0
+< Content-Type: application/json
+< Allow: HEAD, GET, PATCH, PUT, OPTIONS, DELETE
+< Server: Werkzeug/0.8.3 Python/2.7.3
+< Date: Sat, 20 Apr 2013 15:32:48 GMT
+<
+* Closing connection #0
+```
