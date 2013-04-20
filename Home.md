@@ -21,6 +21,32 @@ For more information about the RESTful API design, you should look at [Thoughts 
 
 Some [[examples|Examples]] of the Rodan REST API.
 
+# Authentication
+
+Rodan implements two types of server authentication: Session-based and Token-based. Session-based authentication is most appropriate for browsers, where the session information is stored as a cookie. Token-based is useful for scripted and non-browser-based interaction.
+
+## Token Authentication
+
+A token is created when your user account is created. To retrieve your token, you can send a request to the Rodan server with your username and password:
+
+```
+curl -v -XPOST -d username=$USERNAME -d password=$PASSWORD http://localhost:8000/auth/token/
+```
+
+This will respond with:
+
+```
+{"token": "655aff7dc865866fc9bd9e7fafb32bfeb484365a"}
+```
+
+This may then be used for requests to the Rodan server via the `Authorization` header:
+
+```
+curl -XGET -H "Authorization: Token 655aff7dc865866fc9bd9e7fafb32bfeb484365a" http://localhost:8000/projects/
+```
+
+See also: [Django Rest Framework's Token authentication](http://django-rest-framework.org/api-guide/authentication.html).
+
 # Resources
 
 The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD` methods. Although the server currently replies with support for the `PUT` method, this should not be used.
