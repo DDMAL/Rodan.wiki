@@ -29,14 +29,14 @@ The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD
 
 ### Endpoints
 
-`/projects`
+#### `/projects`
 
 Returns a list of projects that the user has permissions to view. Accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
 
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
-`/project/$ID`
+#### `/project/$ID`
 
 Performs operations on a single project instance.
 
