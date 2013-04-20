@@ -50,7 +50,7 @@ Performs operations on a single project instance.
 Returns a list of all workflows.  Accepts a `POST` request with a data body to create a new workflow. `POST` requests will return the newly-created workflow object.
 
 * Supported Query Parameters: 
-  * `project=$ID`: Filter all workflows by their project ID.
+  * `project=$ID`: Retrieve workflows belonging to project $ID.
 * Methods supported: `GET`, `POST`
 * Permissions: Authenticated
 
@@ -85,4 +85,22 @@ Returns a list of all workflows. Does not accept `POST` requests, since Jobs sho
 Returns a single instance of a Job. Read-only.
 
 * Methods Supported: `GET`
-* Permissions: Read-only (public) 
+* Permissions: Read-only (public)
+
+***
+
+#### `/pages`
+
+Returns a list of all pages.  Accepts a `POST` request with a data body to create a new page. `POST` requests will return the newly-created workflow object. Page image data should be sent with the `Content-type: multipart/form-data` header.
+
+* Supported Query Parameters:
+  * `project=$ID`: Retrieve pages belonging to project $ID
+* Methods Supported: `GET`, `POST`
+* Permissions: Authenticated
+
+#### `/page/$ID`
+
+Performs operations on a single page instance.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
