@@ -29,14 +29,14 @@ The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD
 
 ### Endpoints
 
-**/projects**
-
-Methods Supported: `GET`, `POST`
-Permissions: Authenticated
+`/projects`
 
 Returns a paginated list of projects, or accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
 
-**/project/$ID**
+* Methods Supported: `GET`, `POST`
+* Permissions: Authenticated
+
+`/project/$ID`
 
 Methods Supported: `GET`, `PATCH`, `DELETE`
 Permissions: Authenticated
