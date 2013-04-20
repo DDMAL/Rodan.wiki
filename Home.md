@@ -68,3 +68,21 @@ Performs operations on a single workflow instance.
 
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
+
+***
+
+#### `/jobs`
+
+Returns a list of all workflows. Does not accept `POST` requests, since Jobs should be defined and loaded server-side.
+
+* Supported Query Parameters:
+  * `enabled=true|false`: Filter the list of available jobs by their enabled/disabled status.
+* Methods Supported: `GET`
+* Permissions: Read-only (public)
+
+#### `/job/$ID`
+
+Returns a single instance of a Job. Read-only.
+
+* Methods Supported: `GET`
+* Permissions: Read-only (public) 
