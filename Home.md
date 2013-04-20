@@ -147,14 +147,19 @@ Performs operations on a single page instance.
 
 ### `/workflowjobs/`
 
-Returns a list of all workflows.  Accepts a `POST` request with a data body to create a new workflow. `POST` requests will return the newly-created workflow object.
+Returns a list of all workflows jobs.  Accepts a `POST` request with a data body to create a new workflow job. `POST` requests will return the newly-created workflow job object.
 
 * Supported Query Parameters: 
-  * `project=$ID`: Retrieve workflows belonging to project $ID.
+  * `workflow=$ID`: Retrieve workflow jobs belonging to workflow $ID.
 * Methods supported: `GET`, `POST`
 * Permissions: Authenticated
 
-### `/workflowjob/$ID`
+### `/workflowjob/$ID/`
+
+Performs operations on a single workflow job instance.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
 
 ***
 
