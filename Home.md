@@ -19,4 +19,4 @@ For more information about the RESTful API design, you should look at [Thoughts 
 * At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
 * Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
 
-Some [examples][Examples] of the Rodan REST API.
+Some [examples](Examples) of the Rodan REST API.
