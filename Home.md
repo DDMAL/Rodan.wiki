@@ -23,7 +23,7 @@ Some [[examples|Examples]] of the Rodan REST API.
 
 # Resources
 
-The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD` methods, as well as the named 
+The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD` methods. Although the server currently replies with support for the `PUT` method, this should not be used.
 
 ## Projects
 
@@ -31,12 +31,32 @@ The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD
 
 `/projects`
 
-Returns a paginated list of projects, or accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
+Returns a list of projects that the user has permissions to view. Accepts a `POST` request with a data body to create a new project. `POST` requests will return the newly-created project object.
 
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
 `/project/$ID`
 
-Methods Supported: `GET`, `PATCH`, `DELETE`
-Permissions: Authenticated
+Performs operations on a single project instance.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
+
+***
+
+`/workflows`
+
+Returns a list of all workflows.
+
+* Supported Query Parameters: 
+  * `project=$ID`: Filter all workflows by their project ID.
+* Methods supported: `GET`, `POST`
+* Permissions: Authenticated
+
+`/workflow/$ID`
+
+Performs operations on a single workflow instance.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
