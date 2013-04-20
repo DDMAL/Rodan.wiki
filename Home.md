@@ -45,7 +45,7 @@ Performs operations on a single project instance.
 
 ***
 
-`/workflows`
+#### `/workflows`
 
 Returns a list of all workflows.  Accepts a `POST` request with a data body to create a new workflow. `POST` requests will return the newly-created workflow object.
 
@@ -54,7 +54,7 @@ Returns a list of all workflows.  Accepts a `POST` request with a data body to c
 * Methods supported: `GET`, `POST`
 * Permissions: Authenticated
 
-Example:
+**Example:**
 
 This returns only the workflows associated with the supplied project ID.
 
@@ -62,7 +62,7 @@ This returns only the workflows associated with the supplied project ID.
 curl -XGET http://localhost:8000/workflows/?project=201e13914eb14e1ba08c7e55b3b15bdc
 ```
 
-`/workflow/$ID`
+#### `/workflow/$ID`
 
 Performs operations on a single workflow instance.
 
