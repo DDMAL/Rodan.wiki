@@ -5,9 +5,11 @@ Rodan is a web application built using a RESTful architecture. At present, it co
 
 The two components are not tightly integrated. The client application can consume and produce messages that are understood by the server application, but the server application is largely standalone and can be operated with any client that conforms to its API.
 
-# Getting Started with the Rodan API
+For more information about the RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
-## Common characteristics of the Rodan API
+# Getting Started with the Rodan Server API
+
+## Common characteristics of the Rodan Server API
 
 * All resources are identified using plurals for lists, and singular for discrete items. For example, `http://localhost:8000/projects/` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
 * All resources are identified using a UUID. This is to reduce the possibility of collisions, as well as make it easier to uniquely identify resources without relying on serial database keys.
@@ -15,5 +17,5 @@ The two components are not tightly integrated. The client application can consum
 * Four HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
 * At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
-* In general, Django models conform to API resources, but they do not have a 1-to-1 mapping.
+* Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
 
