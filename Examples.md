@@ -203,8 +203,9 @@ Output:
 Notice in this example the return code of `204 NO CONTENT`. No message is returned because:
 
 ```
-The 204 response MUST NOT include a message-body, and thus is always terminated by the first empty line after the header fields. http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html
+The 204 response MUST NOT include a message-body, and thus is always terminated by the first empty line after the header fields.
 ```
+http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html
 
 Command:
 ```
