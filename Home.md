@@ -47,12 +47,20 @@ Performs operations on a single project instance.
 
 `/workflows`
 
-Returns a list of all workflows.
+Returns a list of all workflows.  Accepts a `POST` request with a data body to create a new workflow. `POST` requests will return the newly-created workflow object.
 
 * Supported Query Parameters: 
   * `project=$ID`: Filter all workflows by their project ID.
 * Methods supported: `GET`, `POST`
 * Permissions: Authenticated
+
+Example:
+
+This returns only the workflows associated with the supplied project ID.
+
+```
+curl -XGET http://localhost:8000/workflows/?project=201e13914eb14e1ba08c7e55b3b15bdc
+```
 
 `/workflow/$ID`
 
