@@ -29,7 +29,7 @@ Rodan implements two types of server authentication: Session-based and Token-bas
 
 A token is created when your user account is created. To retrieve your token, you can send a request to the Rodan server with your username and password:
 
-```
+```shell
 curl -v -XPOST -d username=$USERNAME -d password=$PASSWORD http://localhost:8000/auth/token/
 ```
 
