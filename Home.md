@@ -198,7 +198,17 @@ Performs operations on a single workflow run instance.
 
 ### `/runjobs/`
 
+Returns a list of all run jobs. Run Jobs are typically created by the server, so this does not accept `POST` requests.
+
+* Methods Supported: `GET`
+* Permissions: Authenticated
+
 ### `/runjob/$ID/`
+
+Performs operations on a single Run Job instance. Does not support the `DELETE` method.
+
+* Methods Supported: `GET`, `PATCH`
+* Permissions: Authenticated
 
 ***
 
@@ -206,4 +216,14 @@ Performs operations on a single workflow run instance.
 
 ### `/users/`
 
+Returns a list of users. Accepts `POST` requests to create new users. A successful `POST` request will return the newly created user object.
+
+* Methods Supported: `GET`, `POST`
+* Permissions: Administrator Only
+
 ### `/user/$ID/`
+
+Performs operations on a single user record.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Administrator Only
