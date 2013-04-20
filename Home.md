@@ -167,6 +167,23 @@ Performs operations on a single workflow job instance.
 
 ### `/workflowruns/`
 
+Returns a list of all workflows runs.  Accepts a `POST` request with a data body to create a new workflow run. `POST` requests will return the newly-created workflow run object.
+
+**NB:** Creating a new `WorkflowRun` resource starts the workflow. When a `WorkflowRun` instance is created, Rodan will cycle through all the pages attached to the workflow, and apply all of the WorkflowJobs assigned to this workflow to each page. Each WorkflowJob is converted to a RunJob instance and the run is stored in the database.
+
+This method also supports running a workflow in "Test" mode (see Supported Query Parameters below). Running a workflow in test mode requires a single page ID to operate on. 
+
+Each non-test run of a workflow will increase the `runs` value on the Workflow model. 
+
+* Supported Query Parameters:
+  * `workflow=$ID`: Retrieves all runs for workflow $ID. (GET only)
+  * `run=int`: Retrieves a single run for a workflow. Most useful if combined with the `workflow` parameter. (GET only)
+  * `test=true|false`: Sets whether this is a test run or not. (POST only)
+  * `page_id=$ID`: If this is a test run, you **must** supply a page ID to test the workflow on. (POST only)
+* Methods supported: `GET`, `POST`
+* Permissions: Authenticated
+
+
 ### `/workflowrun/$ID/`
 
 ***
