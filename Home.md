@@ -35,13 +35,13 @@ curl -v -XPOST -d username=$USERNAME -d password=$PASSWORD http://localhost:8000
 
 This will respond with:
 
-```
+```shell
 {"token": "655aff7dc865866fc9bd9e7fafb32bfeb484365a"}
 ```
 
 This may then be used for requests to the Rodan server via the `Authorization` header:
 
-```
+```shell
 curl -XGET -H "Authorization: Token 655aff7dc865866fc9bd9e7fafb32bfeb484365a" http://localhost:8000/projects/
 ```
 
@@ -90,7 +90,7 @@ Returns a list of all workflows.  Accepts a `POST` request with a data body to c
 
 This returns only the workflows associated with the supplied project ID.
 
-```
+```shell
 curl -XGET http://localhost:8000/workflows/?project=201e13914eb14e1ba08c7e55b3b15bdc
 ```
 
