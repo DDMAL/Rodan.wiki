@@ -7,4 +7,4 @@ The two components are not tightly integrated. The client application can consum
 
 For more information about the RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
-* [Rodan Server REST API documentation](Rodan-Server-API)
+* [[Rodan Server REST API documentation|Rodan-Server-API]]
