@@ -33,3 +33,14 @@ Suppose we have the following Project model:
 
 @end
 ```
+
+This simplified model illustrates a number of features:
+
+* The `@accessors` provides automatic getters/setters. (See: [Synthesizing Accessor Methods](http://www.cappuccino-project.org/blog/2008/10/synthesizing-accessor-methods.html)). This is crucial for the Key/Value Observing design pattern to work.
+* `+remoteProperties` provides a class method that maps the class variable name (position 0) with the remote variable name (position 1).
+* The `-remotePath` method can return two values. The Primary Key of this object is the unique remote URL (e.g., `http://localhost:8000/project/12345/`). Only the server can assign this value, since it contains the canonical identifier for all objects. If, however, this object has *not* synchronized itself with the server, the `pk` value will not be set. In this case, we return the URL where this object can go to create itself. (If this doesn't make sense, you should consult the documentation on the [Rodan Server API](Rodan-Server-API), specifically about the `POST` method on the endpoints).
+
+There are a few other methods that are defined on the `WLRemoteObject` that are necessary to explain:
+
+* `+objectsFromJson` and `-initWithJson`. The former takes a JSON array of project objects from the server and returns an array of Objective-J `Project` objects, initialized with the mapping specified in `+remoteProperties`. The latter returns a single object of the same (`objectsFromJson` actually just iterates a list, calling `initWithJson` for each object).
+* `ensure(Created|Saved|Deleted)`. Calling `[projectObject ensureCreated]` will initate a `POST` request to the server, ensuring that the object is saved on the server side. The `Saved` and `Deleted` variants do similar things, sending `PATCH` and `DELETE` methods, respectively.
