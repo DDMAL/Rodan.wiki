@@ -1,6 +1,14 @@
 The Cappuccino client application is a "first-class" citizen of the Rodan Server API and currently serves as the reference implementation.
 
-Before beginning client development, you should read the following articles:
+Cappuccino is based on Cocoa, and is written in Objective-J, a strict superset of JavaScript. Objective-J is based on Objective-C, itself designed around Smalltalk-style object-oriented paradigms. (As opposed to the Simula-style used by C++, Python, Java, and other popular OO languages).
 
-* [On Objective-J and Leaky Abstractions](http://www.cappuccino-project.org/blog/2008/12/on-leaky-abstractions-and-objective-j.html), Francisco Tomalsky
-* 
+Cappuccino follows Cocoa quite closely; so much so that the documentation for Cocoa is often identical or similar to the same methods in Cappuccino.
+
+* [On Objective-J and Leaky Abstractions](http://www.cappuccino-project.org/blog/2008/12/on-leaky-abstractions-and-objective-j.html)
+* [Cocoa Fundamentals](https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/CocoaFundamentals/Introduction/Introduction.html)
+* [Cocoa to Cappuccino Fundamentals](http://www.slevenbits.com/blog/2012/10/cocoa-to-cappuccino.html)
+* [Learning Objective-J](http://www.cappuccino-project.org/learn/objective-j.html)
+
+The Rodan client (as with most Cocoa/Cappuccino projects) makes extensive use of both the _Delegate_ and _Key-Value Observing_ patterns.
+
+* [Cocoa Design Patterns](https://developer.apple.com/library/mac/#documentation/cocoa/conceptual/CocoaFundamentals/CocoaDesignPatterns/CocoaDesignPatterns.html)
