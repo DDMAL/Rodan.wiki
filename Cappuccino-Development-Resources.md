@@ -16,3 +16,8 @@ The Rodan client (as with most Cocoa/Cappuccino projects) makes extensive use of
 There is a substantial implementation of many patterns for Cappuccino in the "Kitchen Sink" application:
 
 * [Cappuccino Kitchen Sink](https://github.com/ahankinson/Cappuccino-Kitchen-Sink)
+
+And a comprehensive tutorial illustrating many of the concepts used in Rodan:
+
+* [Tutorial: A RESTful Table View](http://coltrane.music.mcgill.ca/tutorials/capptutorial1/)
+
