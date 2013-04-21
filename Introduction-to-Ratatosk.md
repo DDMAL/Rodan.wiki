@@ -1,3 +1,4 @@
+
 One of the more confusing aspects of the Rodan client/server API interaction is the role of the [Ratatosk Framework](http://github.com/wireload/Ratatosk) in the Cappuccino client. This Framework handles the bulk of the client-server interaction, and so this page will attempt to clarify just how this interaction works.
 
 Both the Rodan client and server are based on the Model-View-Controller design pattern. (Django calls itself "Model-Template-View" [but it's the same thing](https://docs.djangoproject.com/en/dev/faq/general/#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-don-t-use-the-standard-names)).
@@ -44,3 +45,9 @@ There are a few other methods that are defined on the `WLRemoteObject` that are 
 
 * `+objectsFromJson` and `-initWithJson`. The former takes a JSON array of project objects from the server and returns an array of Objective-J `Project` objects, initialized with the mapping specified in `+remoteProperties`. The latter returns a single object of the same (`objectsFromJson` actually just iterates a list, calling `initWithJson` for each object).
 * `ensure(Created|Saved|Deleted)`. Calling `[projectObject ensureCreated]` will initate a `POST` request to the server, ensuring that the object is saved on the server side. The `Saved` and `Deleted` variants do similar things, sending `PATCH` and `DELETE` methods, respectively.
+
+So far we've covered creating a new object and syncing it with the server. This, however, is pretty simple. The real magic of Ratatosk happens when you update an object on the client side, and want the changes to be reflected on the server side. Ratatosk will manage the state of each object and, when something changes on that object (say, for example, you change the project name in the client interface), Ratatosk will automatically "kick off" a `PATCH` request to the server, ensuring that it is notified of the changes. Since this is handled transparently, the developer does not need to manually manage the request/response cycle for each object -- it is handled internally by Ratatosk itself.
+
+## Transformers
+
+... write about transformers here ...
