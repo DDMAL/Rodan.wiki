@@ -9,3 +9,4 @@ For more information about the RESTful API design, you should look at [Thoughts 
 
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
 * [[Cappuccino Development Resources|Cappuccino-Development-Resources]]
+* [[Introduction to Ratatosk|Introduction-to-Ratatosk]]
