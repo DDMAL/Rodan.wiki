@@ -8,7 +8,7 @@ In the Rodan client, the `Project` model extends the `WLRemoteObject` class from
 
 Suppose we have the following Project model:
 
-```obj-c
+```objective-c
 @implementation Project : WLRemoteObject
 {
     CPString   pk           @accessors;
