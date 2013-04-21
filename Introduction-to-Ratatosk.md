@@ -1,1 +1,3 @@
 One of the more confusing aspects of the Rodan client/server API interaction is the role of the [Ratatosk Framework](http://github.com/wireload/Ratatosk) in the Cappuccino client. This Framework handles the bulk of the client-server interaction, and so this page will attempt to clarify just how this interaction works.
+
+Both the Rodan client and server are based on the Model-View-Controller design pattern. (Django calls itself "Model-Template-View" [but it's the same thing](https://docs.djangoproject.com/en/dev/faq/general/#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-don-t-use-the-standard-names)).
