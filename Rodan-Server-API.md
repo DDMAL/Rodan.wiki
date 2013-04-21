@@ -44,7 +44,7 @@ If you are browsing the JSON API in your browser, your session authentication cr
 
 # Resources
 
-The endpoints for RESTful queries. All endpoints support the `OPTIONS` and `HEAD` methods. Although the server currently replies with support for the `PUT` method, this should not be used.
+All endpoints support the `OPTIONS` and `HEAD` methods. Although the server currently replies with support for the `PUT` method, this should not be used.
 
 ## Projects
 
