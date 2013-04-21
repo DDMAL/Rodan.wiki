@@ -5,7 +5,7 @@ Rodan is a web application built using a RESTful architecture. At present, it co
 
 The two components are not tightly integrated. The client application can consume and produce messages that are understood by the server application, but the server application is largely standalone and can be operated with any client that conforms to its API.
 
-For more information about the RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
+For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
 * [[Cappuccino Development Resources|Cappuccino-Development-Resources]]
