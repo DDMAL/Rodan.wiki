@@ -12,3 +12,7 @@ Cappuccino follows Cocoa quite closely; so much so that the documentation for Co
 The Rodan client (as with most Cocoa/Cappuccino projects) makes extensive use of both the _Delegate_ and _Key-Value Observing_ patterns.
 
 * [Cocoa Design Patterns](https://developer.apple.com/library/mac/#documentation/cocoa/conceptual/CocoaFundamentals/CocoaDesignPatterns/CocoaDesignPatterns.html)
+
+There is a substantial implementation of many patterns for Cappuccino in the "Kitchen Sink" application:
+
+* [Cappuccino Kitchen Sink](https://github.com/ahankinson/Cappuccino-Kitchen-Sink)
