@@ -1,1 +1,30 @@
-Test
+Jobs are modules that do a specific task in a workflow. This can be as simple as converting an image into a greyscale representation, or as complex as performing shape analysis and recognition on an image. This section will serve as an introduction on how to write Jobs for Rodan so that they can be used in a workflow.
+
+# Code structure
+
+All job code should be contained in the rodan/jobs directory. At present there is just one sub-directory, `gamera`, but newer job packages should have their own separate module here. For example, if we wanted to integrate Aruspix, we would create an "aruspix" module, and store the code for aruspix jobs in this module.
+
+Since each package will likely need its own method of running its code, each package should be self-contained, containing all the code necessary to load and run the functions of that package.
+
+In the `rodan/jobs/__init__.py` file you will find the loading mechanism for importing jobs into Rodan. Each import statement is wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job modules are not installed.
+
+Let's look at a more concrete example.
+
+## The Gamera Module
+
+In `rodan/jobs/gamera/` there are three 'helper' modules: `module_loader.py`, `argconvert.py` and `celery_task.py`. The Module Loader defines a single method, `create_jobs_from_module` which handles the conversion of Gamera jobs into something that can be used in Rodan.
+
+This method uses some introspection about a Gamera module to define a Job that then gets loaded into Rodan. The important bits of any job are:
+
+* `input_types`: The file (pixel) input types that are accepted by a given job;
+* `output_types`: The file (pixel) output types that are produced by a given job;
+* `settings`: An array of user-modifiable job settings. Typically this is something like:
+
+```
+            {
+                default: "-1.0",          The default value of the setting. Also used as the runtime value.
+                has_default: true,        Whether this has a default value or not. Settings that accept numeric arguments usually have a default.
+                name: "noise_variance",   The setting's name. Used both for display, as well as the keyword argument.
+                type: "real"              The value type. Could be "real" or "int", etc...
+            }
+```
