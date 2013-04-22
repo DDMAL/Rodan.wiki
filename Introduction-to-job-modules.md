@@ -45,3 +45,17 @@ def load_module():
 ```
 
 In this instance, the `create_jobs_from_module` method is called to introspect the `image_conversion` Gamera plugin and load it into the Jobs table, as well as registering it as a task that can be run in Celery.
+
+## Gamera Celery Tasks
+
+Next, let's have a look at the `rodan/gamera/celery_task.py` file. In it, we define one class, `GameraTask`, which contains the code necessary for running Gamera modules as a celery task. It subclasses the Celery `Task` class, and contains two methods, `run` and `on_success`.
+
+When we "run" a workflow, we're essentially chaining a number of image processing modules together, with each taking the output of the previous job. When a workflow run is initiated, we create a sequence of `RunJob` instances, which represents a Job that is part of a workflow run.
+
+The first thing the GameraTask `run` method does is retrieve the RunJob instance. It then checks it to see if it's an interactive job and requires input. If it does, it puts it back in the Celery queue for future processing. If not, it will produce an image result which is saved to the database and to the filesystem.
+
+After a successful run, it will then create an image thumbnail for the result image so that we can view the result in a browser. This happens in the `on_success` handler.
+
+# Defining New Jobs
+
+Implementing new types of image processing can be quite easy, provided you follow the "protocol" established by the Job system for retrieving input, providing output, and passing in settings. The implementation of these may vary depending on the type of processing you are doing, but so long as you follow the structure of a job.
