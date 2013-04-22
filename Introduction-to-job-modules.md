@@ -16,19 +16,32 @@ In `rodan/jobs/gamera/` there are three 'helper' modules: `module_loader.py`, `a
 
 This method uses some introspection about a Gamera module to define a Job that then gets loaded into Rodan. The important bits of any job are:
 
-* `input_types`: The file (pixel) input types that are accepted by a given job;
+* `input_types`: The file (pixel) input types that are accepted by a given job; (See the Gamera pixel types in the `settings.py` file for their definition)
 * `output_types`: The file (pixel) output types that are produced by a given job;
 * `settings`: An array of user-modifiable job settings. Typically this is something like:
 
 ```
-            {
-                default: "-1.0",          The default value of the setting. Also used as the runtime value.
-                has_default: true,        Whether this has a default value or not. Settings that accept numeric arguments usually have a default.
-                name: "noise_variance",   The setting's name. Used both for display, as well as the keyword argument.
-                type: "real"              The value type. Could be "real" or "int", etc...
-            }
+    {
+        default: "-1.0",          The default value of the setting. Also used as the runtime value.
+        has_default: true,        Whether this has a default value or not. Settings that accept numeric arguments usually have a default.
+        name: "noise_variance",   The setting's name. Used both for display, as well as the keyword argument.
+        type: "real"              The value type. Could be "real" or "int", etc...
+    }
 ```
 
-As well, when a Gamera module gets "parsed" for loading into Rodan, it also gets registered as an available celery task. This is registered as the fully namespaced Gamera module name, e.g., `gamera.binarization.brink_threshold` or something along those lines.
+As well, when a Gamera module gets "parsed" for loading into Rodan, it also gets registered as an available celery task. This is registered as the fully namespaced Gamera module name, e.g., `gamera.plugins.threshold.bernsen_threshold` or something along those lines.
 
 Additionally, a job must define its Category, which is used to group and organize the jobs in the Gamera interface. Optionally, a `description` field may give documentation about the job, and an `author` can give information about who was responsible for writing the job.
+
+When loading a job, your module should define a `load_module()` method that does the work of preparing the Job for Rodan. For example, the image transformation module defines the following:
+
+```python
+from rodan.jobs.gamera.module_loader import create_jobs_from_module
+from gamera.plugins import image_conversion
+
+
+def load_module():
+    create_jobs_from_module(image_conversion)
+```
+
+In this instance, the `create_jobs_from_module` method is called to introspect the `image_conversion` Gamera plugin and load it into the Jobs table, as well as registering it as a task that can be run in Celery.
