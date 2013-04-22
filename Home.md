@@ -11,4 +11,3 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Cappuccino Development Resources|Cappuccino-Development-Resources]]
 * [[Introduction to Ratatosk|Introduction-to-Ratatosk]]
 * [[Introduction to Rodan's Job Modules|Introduction-To-Job-Modules]]
-* [[Introduction to Writing Interactive Job Interfaces|Introduction-To-Interactive-Interfaces]]
