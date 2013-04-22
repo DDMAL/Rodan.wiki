@@ -51,7 +51,8 @@ So far we've covered creating a new object and syncing it with the server. This,
 
 In the `+remoteProperties` method, the sub-arrays describing the mapping may take a number of other arguments.  Here's the documentation for this method:
 
-```
+```objective-j
+/*
  Specify object properties by implementing this class method on subclasses. The format is:
 
     [
@@ -60,6 +61,7 @@ In the `+remoteProperties` method, the sub-arrays describing the mapping may tak
 
     If no remote property name is specified, the local property name is used as the remote property
     name.
+*/
 ```
 
 A `property transformer` is a class that will automatically deal with both forward-and-reverse serializing the server-side objects to client-side objects. Take, for example, the following mapping:
@@ -72,7 +74,7 @@ In this instance, the `WLForeignObjectsTransformer` will automatically convert a
 
 In another example:
 
-```
+```objective-j
 ['created', 'created', [[WLDateTransformer alloc] init], true]
 ```
 
