@@ -10,7 +10,7 @@ In the `rodan/jobs/__init__.py` file you will find the loading mechanism for imp
 
 Let's look at a more concrete example.
 
-## The Gamera Module
+## Gamera Jobs
 
 In `rodan/jobs/gamera/` there are three 'helper' modules: `module_loader.py`, `argconvert.py` and `celery_task.py`. The Module Loader defines a single method, `create_jobs_from_module` which handles the conversion of Gamera jobs into something that can be used in Rodan.
 
@@ -28,3 +28,6 @@ This method uses some introspection about a Gamera module to define a Job that t
                 type: "real"              The value type. Could be "real" or "int", etc...
             }
 ```
+
+As well, when a Gamera module gets "parsed" for loading into Rodan, it also gets registered as an available celery task. This is registered as the fully namespaced Gamera module name, e.g., `gamera.binarization.brink_threshold` or something along those lines.
+
