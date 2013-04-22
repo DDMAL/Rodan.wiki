@@ -1,4 +1,3 @@
-
 One of the more confusing aspects of the Rodan client/server API interaction is the role of the [Ratatosk Framework](http://github.com/wireload/Ratatosk) in the Cappuccino client. This Framework handles the bulk of the client-server interaction, and so this page will attempt to clarify just how this interaction works.
 
 Both the Rodan client and server are based on the Model-View-Controller design pattern. (Django calls itself "Model-Template-View" [but it's the same thing](https://docs.djangoproject.com/en/dev/faq/general/#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-don-t-use-the-standard-names)).
@@ -50,4 +49,33 @@ So far we've covered creating a new object and syncing it with the server. This,
 
 ## Transformers
 
-... write about transformers here ...
+In the `+remoteProperties` method, the sub-arrays describing the mapping may take a number of other arguments.  Here's the documentation for this method:
+
+```
+ Specify object properties by implementing this class method on subclasses. The format is:
+
+    [
+        [<local property name> [, remote property name [, property transformer[, load only?]]]]
+    ]
+
+    If no remote property name is specified, the local property name is used as the remote property
+    name.
+```
+
+A `property transformer` is a class that will automatically deal with both forward-and-reverse serializing the server-side objects to client-side objects. Take, for example, the following mapping:
+
+```objective-j
+['pages', 'pages', [WLForeignObjectsTransformer forObjectClass:Page]],
+```
+
+In this instance, the `WLForeignObjectsTransformer` will automatically convert all objects in the `pages` array to client-side `Page` objects.
+
+In another example:
+
+```
+['created', 'created', [[WLDateTransformer alloc] init], true]
+```
+
+This will automatically convert a string representing a Date object into an actual JavaScript Date object.
+
+You can write your own transformers, but Ratatosk comes with a number of them built-in, in the `WLRemoteTransformers.j` file.
