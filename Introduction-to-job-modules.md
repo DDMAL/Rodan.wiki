@@ -31,3 +31,4 @@ This method uses some introspection about a Gamera module to define a Job that t
 
 As well, when a Gamera module gets "parsed" for loading into Rodan, it also gets registered as an available celery task. This is registered as the fully namespaced Gamera module name, e.g., `gamera.binarization.brink_threshold` or something along those lines.
 
+Additionally, a job must define its Category, which is used to group and organize the jobs in the Gamera interface. Optionally, a `description` field may give documentation about the job, and an `author` can give information about who was responsible for writing the job.
