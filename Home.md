@@ -7,8 +7,13 @@ The two components are not tightly integrated. The client application can consum
 
 For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
+## Server documentation
+
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
+* [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
+* [[Introduction to Rodan's Job Modules|Introduction-To-Job-Modules]]
+
+## Client documentation
+
 * [[Cappuccino Development Resources|Cappuccino-Development-Resources]]
 * [[Introduction to Ratatosk|Introduction-to-Ratatosk]]
-* [[Introduction to Rodan's Job Modules|Introduction-To-Job-Modules]]
-* [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
