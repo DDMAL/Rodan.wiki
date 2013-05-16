@@ -2,7 +2,7 @@ Each 'pane' has its own individual, rough reqs doc.  Items in **bold** refer to 
 
 * [[Rodan Client Requirements - Status]]
 * Pages (done)
-* Jobs
+* Jobs <--- Needs some explanation on this one
 * Users (TBD)
 * [[Rodan Client Requirements - Results]]
 * Workflow Designer
