@@ -43,14 +43,30 @@
 - none selected
 
 # Actions
-### Populated by:
+
 Context-sensitive area that displays buttons (or "actions") based on (1) which of 'Workflows', 'Runs', or 'Pages' is selected and (2) which element in the respective view is selected.
 
-##### Workflows #####
+### Workflows ###
+| Type        | Name           | Action/Data  | Availability |
+| ------------- |:-------------:| -----:| -----:|
+| Button  | Run Workflow  | Creates new **WorkflowRun** for associated **Workflow**. | Always available. |
+| Info | Status | **WorkflowRun.status** | NA |
+| Info | Creation date | **Workflow.created** | NA |
+| Info | Description | **Workflow.description** | NA |
 
+### Runs ###
+| Type        | Name           | Action/Data  | Availability |
+| ------------- |:-------------:| -----:| -----:|
+| Button  | Stop  | Stops the **WorkflowRun**. | Available only if associated **WorkflowRun.status** is running/active. |
+| Button  | Stop  | Continues the **WorkflowRun**. | Available only if associated **WorkflowRun.status** is stopped/inactive. |
+| Info  | Status  | **WorkflowRun.status** | NA |
+| Info  | Creation date  | **WorkflowRun.created** | NA |
 
-### Events:
-- none
+### Pages ###
+| Type        | Name           | Action/Data  | Availability |
+| ------------- |:-------------:| -----:| -----:|
+| Button  | Work  | Launches interactive session. | Available only if associated **RunJob.needs_input** is TRUE. |
+
 
 ### Default:
 - nothing
