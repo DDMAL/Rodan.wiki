@@ -1,7 +1,7 @@
-Each 'pane' has its own individual, rough reqs doc.  Items in **bold** refer to the associated ERD object.
+Each 'pane' has its own individual, rough reqs doc.  Items in **bold** refer to the associated ERD object.  Note that this is here only to facilitate development.
 
 * [[Rodan Client Requirements - Status]]
-* Pages
+* Pages (done)
 * Jobs
 * Users (TBD)
 * [[Rodan Client Requirements - Results]]
