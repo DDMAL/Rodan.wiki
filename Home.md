@@ -20,4 +20,4 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Rodan Client Requirements]]
 
 ## Miscellaneous
-* [Salzinnes Demo Requirements] (temp page)
+* [Salzinnes Demo Requirements]
