@@ -3,3 +3,15 @@
 # Selected Pages
 
 # Processing steps
+
+1. **Greyscaling** This is accomplished by a Gamera plugin or toolkit...not sure.  Need specifics
+2. **Region of interest**
+3. **Binarization**
+4. **Segmentation**
+5. **Reverse mask**
+6. **Staff removal**
+7. **Recognition**
+8. **Correction**
+9. **Pitch finding**
+10. **Correction**
+11. **MEI and image packaging**
