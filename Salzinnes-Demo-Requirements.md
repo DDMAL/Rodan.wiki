@@ -4,36 +4,36 @@
 
 # Processing steps
 
-1 **Greyscaling** 
+### 1 Greyscaling 
 This is accomplished by a Gamera plugin or toolkit...not sure.  Need specifics
 
-2 **Region of interest**
+### 2 Region of interest
 Discerning those areas that contain music from all others.  Regions of interest are contained in 4-sided polygons.
 
-3 **Binarization**
+### 3 Binarization
 Reduces image to black and white.
 
-4 **Segmentation** 
+### 4 Segmentation
 Further discerns lyrics from staves.
 
-5 **Reverse mask**
+### 5 Reverse mask
 Lyric-area segment inverses are used as masks to get only the staves.
 
-6 **Staff removal**
+### 6 Staff removal
 Remove staff lines.
 
-7 **Recognition**
+### 7 Recognition
 Shape classification.
 
-8 **Correction**
+### 8 Correction
 Interactive job that corrects errors from recognition.
 **Requirements**
 * integrate Gamera classifier into Rodan
 
-9 **Pitch finding**
+### 9 Pitch finding
 Associates neumes with pitches.
 
-10 **Correction**
+### 10 Correction
 Interactive job that corrects errors in pitch finding.
 
-11 **MEI and image packaging**
+### 11 MEI and image packaging
