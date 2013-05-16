@@ -11,19 +11,27 @@ This is accomplished by a Gamera plugin or toolkit...not sure.  Need specifics
 Discerning those areas that contain music from all others.  Regions of interest are contained in 4-sided polygons.
 
 3. **Binarization**
+Reduces image to black and white.
 
-4. **Segmentation**
+4. **Segmentation** 
+Further discerns lyrics from staves.
 
 5. **Reverse mask**
+Lyric-area segment inverses are used as masks to get only the staves.
 
 6. **Staff removal**
+Remove staff lines.
 
 7. **Recognition**
+Shape classification.
 
 8. **Correction**
+Interactive job that corrects errors from recognition.
 
 9. **Pitch finding**
+Associates neumes with pitches.
 
 10. **Correction**
+Interactive job that corrects errors in pitch finding.
 
 11. **MEI and image packaging**
