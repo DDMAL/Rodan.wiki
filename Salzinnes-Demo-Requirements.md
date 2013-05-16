@@ -1,4 +1,4 @@
-**NOTE: This is a temporary page detaling the requirements for the Salzinnes demo milestone of 2012-07-01.  It can be removed after that date.**
+**NOTE: This is a temporary page detaling the requirements for the Salzinnes demo milestone of 2013-07-01.  It can be removed after that date.**
 
 # Selected Pages
 
@@ -28,7 +28,7 @@ Shape classification.
 ### 8 Correction
 Interactive job that corrects errors from recognition.
 ##### Requirements
-* integrate Gamera classifier into Rodan (#17)
+* integrate Gamera classifier into Rodan [#17](https://github.com/DDMAL/Rodan/issues/17)
 
 ### 9 Pitch finding
 Associates neumes with pitches.
