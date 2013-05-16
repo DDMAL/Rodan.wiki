@@ -18,6 +18,9 @@ Discerning those areas that contain music from all others.  Regions of interest 
 ### 3 Binarization
 Reduces image to black and white.
 
+* Try `djvu_threshold` method. This works directly on RGB Images.
+* The Brink algorithm and straight-up threshold algorithms are implemented in JS.
+
 ### 4 Segmentation
 Further discerns lyrics from staves.
 
