@@ -28,7 +28,7 @@ Shape classification.
 ### 8 Correction
 Interactive job that corrects errors from recognition.
 ##### Requirements
-* integrate Gamera classifier into Rodan
+* integrate Gamera classifier into Rodan (#17)
 
 ### 9 Pitch finding
 Associates neumes with pitches.
