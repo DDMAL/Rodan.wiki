@@ -1,3 +1,5 @@
+Below is a rough (and evolving) requirements document for the Rodan Client.
+
 ![Rodan Client - Result pane](http://i.imgur.com/JiGbt9U.png)
 
 # Workflows
