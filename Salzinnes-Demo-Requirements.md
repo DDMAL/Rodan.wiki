@@ -7,8 +7,13 @@
 ### 1 Greyscaling 
 This is accomplished by a Gamera plugin or toolkit...not sure.  Need specifics
 
+* `to_greyscale` Gamera plugin is probably the easiest way of converting from RGB -> Greyscale
+
 ### 2 Region of interest
 Discerning those areas that contain music from all others.  Regions of interest are contained in 4-sided polygons.
+
+* This can be done two ways: Automatic border detection (non-interactive job) or manual masking (interactive job).
+** border_removal toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit).
 
 ### 3 Binarization
 Reduces image to black and white.
