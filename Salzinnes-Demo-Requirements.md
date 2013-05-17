@@ -57,8 +57,9 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 
 ***
 
+### 3 Segmentation
 
-### 3 Staff removal
+### 4 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
 These two jobs require an interrupt after the automated segmentation is run so they can wait for interaction.  It is suggested that a status type of "ran_once" (or something similar) exist for the **Job** status (once that has been created).
@@ -94,7 +95,7 @@ Once segmentation is accomplished, we remove the lines from each segment.
 
 ***
 
-### 4 Neume classification
+### 5 Neume classification
 At this point we have a collection of shapes that can be classified as neumes.  We attempt automated classification, then manual correction.  (Note: a number of manual runs will have to be done to build a library for the automated algorithm.)
 
 * **Job**: automated neume classification
@@ -109,7 +110,7 @@ At this point we have a collection of shapes that can be classified as neumes.  
 
 ***
 
-### 5 Pitch finding
+### 6 Pitch finding
 The neumes have been classified, so now they have to be reapplied to the staves.  We first attempt by automation, then manual correction.
 
 * **Job**: automated pitch finding
@@ -124,7 +125,7 @@ The neumes have been classified, so now they have to be reapplied to the staves.
 
 ***
 
-### 6 Packaging
+### 7 Packaging
 At this point we are left with a MEI file.  This should be packaged with the original image.
 
 * **Job**: packaging
