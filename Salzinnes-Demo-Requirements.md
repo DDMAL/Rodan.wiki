@@ -67,9 +67,9 @@ See video @ 4:30 for an example of our JavaScript threshold interface.
 
 ### 3 Segmentation
 
-**NB: You can see, for reference, the staff detection process in `old_code/old_jobs/staff_finding.py`.**
+**NB: You can see, for reference, the staff detection process in [`old_code/old_jobs/staff_finding.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/staff_finding.py).**
 
-Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). To do this we use another masking interface.
+Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). This primarily involves **staff detection**. The interactive portion of this job uses a mask correction interface.
 
 First we perform *Staff Detection* to try and figure out where the staves are. We've found that the MusicStaves toolkit's `miyao` staff detection algorithm works best. The output of staff detection is a list of polygonal points that represent areas on the page where the staff detection things there are staff lines.
 
