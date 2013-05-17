@@ -84,9 +84,9 @@ We have also found that performing a rank filter on the image just before doing 
 In order, here are the jobs that we should use:
 
 * Automatic rotation correction
-** [`gamera.toolkits.lyric_extraction.plugins.border_lyric.correct_rotation`](https://github.com/DDMAL/document-preprocessing-toolkit/blob/master/lyric-extraction/gamera/toolkits/lyric_extraction/plugins/border_lyric.py#L38). This will correct rotations up to 8° from straight.
+  * [`gamera.toolkits.lyric_extraction.plugins.border_lyric.correct_rotation`](https://github.com/DDMAL/document-preprocessing-toolkit/blob/master/lyric-extraction/gamera/toolkits/lyric_extraction/plugins/border_lyric.py#L38). This will correct rotations up to 8° from straight.
 * Rank Filter
-** [`image_instance.rank(9,9,0)`]. This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
+  * [`image_instance.rank(9,9,0)`]. This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
 
 You can see, for reference, the staff detection process in `old_code/old_jobs/staff_finding.py`.
 
