@@ -74,12 +74,24 @@ At this point we have a collection of shapes that can be classified as neumes.  
 ***
 
 ### 5 Pitch finding
+The neumes have been classified, so now they have to be reapplied to the staves.  We first attempt by automation, then manual correction.
 
-Associates neumes with pitches.
-Interactive job that corrects errors in pitch finding.
+* **Job**: automated pitch finding
+ * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan
+
+* **Job**: manual pitch finding
+ * **Task**: `NEON` - **Anton is working on this**
 
 ***
 
-
 ### 6 Packaging
-MEI and image packaging
+At this point we are left with a MEI file.  This should be packaged with the original image.
+
+* **Job**: packaging
+ * **Task**: zip the original image and MEI file
+
+
+***
+
+### Cataloging
+Ideally, the results will be cataloged to some master DB.
