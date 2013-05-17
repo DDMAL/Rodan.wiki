@@ -95,7 +95,7 @@ In order, here are the jobs that we should use:
 The Miyao Staff Finder will output a list of poly points. This should be passed back to the user for confirmation and correction in an interactive job. Once the corrected poly points are returned, we perform one further task:
 
 * Image Masking
-  * Python Image Library. See `old_code/old_jobs/segmentation.py` for the exact process.
+  * Python Image Library. See [`old_code/old_jobs/segmentation.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/segmentation.py#L9) for the exact process.
 
 The output of the Segmentation task should be an image that has masked out all page elements except the music staves.
 
