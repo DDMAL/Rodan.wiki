@@ -11,17 +11,17 @@ These are the abstract "steps" that each workflow will execute.  Each step is ma
 This step discerns the ornamental and superfluous elements of the image (e.g. illuminations) from the area(s) that contain the actual music.  
 
 * **Job**: greyscaling - convert the original RGB image to a greyscale; this is required for region masking
- * **Task**: Gamera plugin `to_greyscale`
+ * **Task**: `gamera.plugin.image_conversion.to_greyscale`
 
 Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
- * **Task**: `ImageBase.mask`
+ * **Task**: `gamera.ImageBase.mask`
 
 * **Job**: manual region masking
  * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `ImageBase.mask`
+ * **Task**: `gamera.ImageBase.mask`
 
 
 ***
@@ -31,10 +31,10 @@ Once greyscaling is done, the workflow may use one of two jobs.
 This step changes the RGB image to black and white.  There are two suggested methods of binarization.
 
 * **Job**: djvu threshold
- * **Task**: Gamera plugin `djvu_threshold` - this works directly on RGB
+ * **Task**: `gamera.plugin.threshold.djvu_threshold` - this works directly on RGB
 
 * **Job**: Brink threshold
- * **Task**: Gamera plugin `brink_threshold` - **NOTE: Anton is working on incorporating this (I think)**
+ * **Task**: `gamera.plugin.binarization.brink_threshold` - **NOTE: Anton is working on incorporating this (I think)**
 
 
 ***
