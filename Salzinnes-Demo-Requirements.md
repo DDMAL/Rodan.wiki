@@ -147,6 +147,8 @@ See: [`old_code/old_jobs/pitch_finding.py`](https://github.com/DDMAL/Rodan/blob/
  * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan. See the previously linked file in `old_code/old_jobs/pitch_finding.py`
    * input: Image
    * output: Image + MEI file
+
+This also requires [`libmei`](http://github.com/DDMAL/libmei), a C++ library for reading/writing MEI with Python bindings. (Neon requires libmei as well).
 ***
 
 ### 7 Interactive Pitch Correction
@@ -157,16 +159,15 @@ The code for doing this in the old version of Rodan is in [`old_code/old_jobs/ne
 
 This can probably be integrated by creating a `rodan/jobs/neon/` folder and packaging all Neon-related code in there. We can then create a `urls.py`, `views.py`, etc. in the neon jobs folder, and then import in the Rodan application as necessary.
 
-### 7 Packaging
-At this point we are left with a MEI file.  This should be packaged with the original image.
+### 8 Packaging
+At this point we are left with a MEI file.  This should be packaged with the original image. For now, we can present the user with a way of downloading the file.
 
 * **Job**: packaging
  * **Task**: zip the original image and MEI file
    * input: `MEI`, `image (original)`
    * output: `zip`
-
-
 ***
 
-### Cataloging
-Ideally, the results will be cataloged to some master DB.
+### 9 Indexing
+
+We have an existing MEI indexing script that can take an MEI file and index the pitch n-grams and their locations in a Solr database. See: `old_code/old_jobs/solr_resources/MEI2Solr.py`.
