@@ -23,13 +23,9 @@ Once greyscaling is done, the workflow may use one of two jobs.
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
  * **Task**: `gamera.ImageBase.mask`
 
-* **Job**: manual region masking †
- * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `gamera.ImageBase.mask`
-
-†: The manual mask task can be done with the Python Image Library (PIL). We can also use the Interactive "Crop" interface for determining the mask area. Briefly: Create an all-white mask image the size of the input image; use the rectangle returned by the "crop" interactive job to create a black area on the mask image; apply the mask to the original.
-
-You will need to check the documentation for PIL, but I believe this can be performed on a full RGB image.
+* **Job**: manual region masking
+ * **Task**: manual cropping - Refer to `Rodan/old_code/old_jobs/preprocessing.py`.  From this we get geometry that can be used to create a black area on the mask image.
+ * **Task**: Python Image Library (PIL) - Check online for information.  There seem to be a number of ways to do this.
 
 See video @ 3:44. This is a crop; I think we can do a mask to maintain the original image size.
 
