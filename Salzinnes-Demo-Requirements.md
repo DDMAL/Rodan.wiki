@@ -14,7 +14,7 @@ These are the abstract "steps" that each workflow will execute.  Each step is ma
 ### 1 Determining region of interest 
 This step discerns the ornamental and superfluous elements of the image (e.g. illuminations) from the area(s) that contain the actual music.  
 
-* **Job**: greyscaling - convert the original RGB image to a greyscale; this is required for automated region masking
+* **Job**: greyscaling - convert RGB image to a greyscale; this is required for automated region masking
  * **Task**: `gamera.plugin.image_conversion.to_greyscale`
 
 Once greyscaling is done, the workflow may use one of two jobs.
