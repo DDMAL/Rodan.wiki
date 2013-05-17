@@ -61,6 +61,8 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 
 †: Anton is working on incorporating the existing JavaScript interface into the Rodan client. However, since Brink is simply a threshold estimation algorithm, we can just use the Gamera `threshold` module to perform the actual task.
 
+See video @ 4:30 for an example of our JavaScript threshold interface. 
+
 ***
 
 ### 3 Segmentation
