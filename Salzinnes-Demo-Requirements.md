@@ -12,26 +12,26 @@ This step discerns the ornamental and superfluous elements of the image (e.g. il
 
 * **Job**: greyscaling - convert the original RGB image to a greyscale; this is required for region masking
  * **Task**: `gamera.plugin.image_conversion.to_greyscale`
-  * input: `RGB image`
-  * output: `greyscale image`
+  * input: `image (original)`
+  * output: `image (greyscaled)`
 
 Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
-   * input: `greyscale image`
-   * output: `greyscale image`
+   * input: `image (greyscaled)`
+   * output: `image (mask)`
  * **Task**: `gamera.ImageBase.mask`
-   * input: `greyscale image`
-   * output: `greyscale image`
+   * input: `image (original)`, `image (mask)`
+   * output: `image (original masked)`
 
 * **Job**: manual region masking
  * **Task**: NEED TO FILL THIS PART IN
-   * input: `greyscale image`
-   * output: `[[x, y], [x, y]]*`
+   * input: ???
+   * output: ???
  * **Task**: `gamera.ImageBase.mask`
-   * input: `greyscale image`
-   * output: `greyscale image`
+   * input: `image (original)`, `image (mask)`
+   * output: `image (original masked)`
 
 
 ***
@@ -42,9 +42,13 @@ This step changes the RGB image to black and white.  There are two suggested met
 
 * **Job**: djvu threshold
  * **Task**: `gamera.plugin.threshold.djvu_threshold` - this works directly on RGB
+   * input: `image (original masked)`
+   * output: `image (original b&w)`
 
 * **Job**: Brink threshold
  * **Task**: `gamera.plugin.binarization.brink_threshold` - **NOTE: Anton is working on incorporating this (I think)**
+   * input: `image (original masked)`
+   * output: `image (original b&w)`
 
 
 ***
@@ -57,13 +61,25 @@ These two jobs require an interrupt after the automated segmentation is run so t
 
 * **Job**: Miyao segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
+   * input: `image (original b&w)`
+   * output: `image (original b&w staves)`
  * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `ImageBase.mask`
+   * input: ???
+   * output: ???
+ * **Task**: `gamera.ImageBase.mask`
+   * input: 
+   * output: 
 
 * **Job**: Dalitz segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_dalitz`
+   * input: `image (original b&w)`
+   * output: `image (original b&w staves)`
  * **Task**: NEED TO FILL THIS PART IN
+   * input: ???
+   * output: ???
  * **Task**: `gamera.ImageBase.mask`
+   * input: 
+   * output: 
 
 Once segmentation is accomplished, we remove the lines from each segment.
 
