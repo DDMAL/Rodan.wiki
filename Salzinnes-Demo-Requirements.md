@@ -17,11 +17,11 @@ Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
- * **Task**: `ImageBase.mask` method is dynamically added to the `ImageBase` class upon initialization.  The mask used should be the result of `border_removal`.
+ * **Task**: `ImageBase.mask`
 
 * **Job**: manual region masking
  * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `ImageBase.mask` method is dynamically added to the `ImageBase` class upon initialization.  The mask used should be the result of `border_removal`.
+ * **Task**: `ImageBase.mask`
 
 
 ***
@@ -41,17 +41,22 @@ This step changes the RGB image to black and white.  There are two suggested met
 
 
 ### 3 Staff removal
-Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.  (The documentation for both algorithms is on the Gamera project page.)
+Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
 * **Job**: Miyao segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
  * **Task**: NEED TO FILL THIS PART IN
+ * **Task**: `ImageBase.mask`
 
 * **Job**: Dalitz segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_dalitz`
  * **Task**: NEED TO FILL THIS PART IN
+ * **Task**: `ImageBase.mask`
 
 Once segmentation is accomplished, we remove the lines from each segment.
+
+* **Job**: staff removal
+ * **Task**: `gamera.toolkits.musicstaves.MusicStaves_rl_roach_tatem`
 
 ***
 
