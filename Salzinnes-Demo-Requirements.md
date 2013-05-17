@@ -59,6 +59,14 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 
 ### 3 Segmentation
 
+Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). To do this we use another masking interface.
+
+First we perform *Staff Detection* to try and figure out where the staves are. We've found that the MusicStaves toolkit's `miyao` staff detection algorithm works best. The output of staff detection is a list of polygonal points that represent areas on the page where the staff detection things there are staff lines.
+
+We then present this as highlighted areas on the image to the user in an interactive task. The user edits the points, correcting any mis-recognized staff areas. They then submit a new list of points back to the server.
+
+The job will then take these points and mask out these areas on an image so that we're just left with staff lines areas for the next task. 
+
 ### 4 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
