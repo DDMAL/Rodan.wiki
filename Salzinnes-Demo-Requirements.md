@@ -41,12 +41,17 @@ This step changes the RGB image to black and white.  There are two suggested met
 
 
 ### 3 Staff removal
-Next, we wish to identify each staff in the image and remove the lines from each.
+Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.  (The documentation for both algorithms is on the Gamera project page.)
 
-* **Job**: segmentation
+* **Job**: Miyao segmentation
+ * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
+ * **Task**: NEED TO FILL THIS PART IN
 
-NOT DONE EDITING - NEED TO PICK UP FROM HERE!!!
+* **Job**: Dalitz segmentation
+ * **Task**: `gamera.toolkits.musicstaves.StaffFinder_dalitz`
+ * **Task**: NEED TO FILL THIS PART IN
 
+Once segmentation is accomplished, we remove the lines from each segment.
 
 ***
 
