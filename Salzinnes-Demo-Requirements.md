@@ -41,7 +41,7 @@ Once greyscaling is done, the workflow may use one of two jobs.
 
 You will need to check the documentation for PIL, but I believe this can be performed on a full RGB image.
 
-See video @ 3:44.
+See video @ 3:44. This is a crop; I think we can do a mask to maintain the original image size.
 
 ***
 
