@@ -51,7 +51,7 @@ Next, we wish to identify each staff in the image and remove the lines from each
 * **Job**: Dalitz segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_dalitz`
  * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `ImageBase.mask`
+ * **Task**: `gamera.ImageBase.mask`
 
 Once segmentation is accomplished, we remove the lines from each segment.
 
