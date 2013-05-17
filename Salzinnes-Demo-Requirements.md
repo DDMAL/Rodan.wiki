@@ -1,5 +1,9 @@
 **NOTE: This is a temporary page detaling the requirements for the Salzinnes demo milestone of 2013-07-01.  It can be removed after that date.**
 
+# Video
+
+We made an [un-cut video](https://dl.dropboxusercontent.com/u/1996023/rodan-demo-uncut.mov) of a demo of the first version of Rodan.
+
 # Selected Pages
 
 Just list the file names of the pages we should use here...
