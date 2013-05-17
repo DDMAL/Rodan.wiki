@@ -22,6 +22,8 @@ Once greyscaling is done, the workflow may use one of two jobs.
  * **Task**: `ImageBase.mask` method is dynamically added to the `ImageBase` class upon initialization.  The mask used should be the result of `border_removal`.
 
 
+***
+
 
 ### 2 Binarization
 This step changes the RGB image to black and white.  There are two suggested methods of binarization.
