@@ -12,16 +12,26 @@ This step discerns the ornamental and superfluous elements of the image (e.g. il
 
 * **Job**: greyscaling - convert the original RGB image to a greyscale; this is required for region masking
  * **Task**: `gamera.plugin.image_conversion.to_greyscale`
+  * input: `RGB image`
+  * output: `greyscale image`
 
 Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
+  * input: `greyscale image`
+  * output: `greyscale image`
  * **Task**: `gamera.ImageBase.mask`
+  * input: `greyscale image`
+  * output: `greyscale image`
 
 * **Job**: manual region masking
  * **Task**: NEED TO FILL THIS PART IN
+  * input: `greyscale image`
+  * output: `[[x, y], [x, y]]*`
  * **Task**: `gamera.ImageBase.mask`
+  * input: `greyscale image`
+  * output: `greyscale image`
 
 
 ***
