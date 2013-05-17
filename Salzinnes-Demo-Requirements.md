@@ -92,7 +92,7 @@ We have also found that performing a rank filter on the image just before doing 
  * **Task**: `image_instance.rank(9,9,0)` - This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
  * **Task**: `gamera.toolkits.musicstaves.stafffinder_miyao` - Pass in the rank-filtered image and 0, 0 as the arguments.  The Miyao Staff Finder will output a list of poly points. 
  * **Task**: interactive job - will fill in
- * **Task**: Python Image Library (see [`old_code/old_jobs/segmentation.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/segmentation.py#L9) for the exact process.
+ * **Task**: Python Image Library (see [`old_code/old_jobs/segmentation.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/segmentation.py#L9) for the exact process).
 
 The output of the Segmentation task should be an image that has masked out all page elements except the music staves.
 
