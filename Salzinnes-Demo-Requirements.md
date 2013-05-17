@@ -105,11 +105,12 @@ The output of the Segmentation task should be an image that has masked out all p
 
 ### 4 Staff removal
 
-The Staff Removal process
+The Staff Removal process prepares the glyphs on the image for classification by removing the lines that connect the neume glyphs. We have found that the Roach & Tatem staff line removal job in Gamera works best for this task.
 
+This task returns an image with the stafflines removed. All that should be on the image are the neume & clef glyphs.
 
-* **Job**: Miyao segmentation
- * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
+* **Job**: Roach & Tatem Staffline Removal
+ * **Task**: `gamera.toolkits.musicstaves.musicstaves_rl_roach_tatem`
    * input: `image (original b&w)`
    * output: `image (original b&w staves)`
  * **Task**: NEED TO FILL THIS PART IN
@@ -118,29 +119,12 @@ The Staff Removal process
  * **Task**: `gamera.ImageBase.mask`
    * input: 
    * output: 
-
-* **Job**: Dalitz segmentation
- * **Task**: `gamera.toolkits.musicstaves.StaffFinder_dalitz`
-   * input: `image (original b&w)`
-   * output: `image (original b&w staves)`
- * **Task**: NEED TO FILL THIS PART IN
-   * input: ???
-   * output: ???
- * **Task**: `gamera.ImageBase.mask`
-   * input: 
-   * output: 
-
-Once segmentation is accomplished, we remove the lines from each segment.
-
-* **Job**: staff removal
- * **Task**: `gamera.toolkits.musicstaves.MusicStaves_rl_roach_tatem`
-   * input: `image (original b&w)`
-   * output: `image (original b&w neumes)`
-
 ***
 
 ### 5 Neume classification
 At this point we have a collection of shapes that can be classified as neumes.  We attempt automated classification, then manual correction.  (Note: a number of manual runs will have to be done to build a library for the automated algorithm.)
+
+We need to perform a connected component analysis on the image to break the image into glyphs. Gamera has the `.cc_analysis()` method. See: [`old_code/old_jobs/classification.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/classification.py) for the exact process.
 
 * **Job**: automated neume classification
  * **Task**: Gamera `kNNNonInteractive` - [kNN non-interactive classifier](http://gamera.sourceforge.net/doc/html/classify.html#k-nearest-neighbor-classifier)
