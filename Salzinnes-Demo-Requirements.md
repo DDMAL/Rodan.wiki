@@ -43,6 +43,8 @@ This step changes the RGB image to black and white.  There are two suggested met
 ### 3 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
+These two jobs require an interrupt after the automated segmentation is run so they can wait for interaction.  It is suggested that a status type of "ran_once" (or something similar) exist for the **Job** status (once that has been created).
+
 * **Job**: Miyao segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
  * **Task**: NEED TO FILL THIS PART IN
@@ -63,8 +65,10 @@ Once segmentation is accomplished, we remove the lines from each segment.
 ### 4 Neume classification
 At this point we have a collection of shapes that can be classified as neumes.  We attempt automated classification, then manual correction.  (Note: a number of manual runs will have to be done to build a library for the automated algorithm.)
 
-* **Job**: classification
+* **Job**: automated neume classification
  * **Task**: Gamera `kNNNonInteractive` - [kNN non-interactive classifier](http://gamera.sourceforge.net/doc/html/classify.html#k-nearest-neighbor-classifier)
+
+* **Job**: manual neume classification
  * **Task**: integrate Gamera classifier into Rodan [#17](https://github.com/DDMAL/Rodan/issues/17)
 
 ***
