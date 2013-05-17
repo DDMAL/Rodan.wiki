@@ -73,7 +73,7 @@ We have also found that performing a rank filter on the image just before doing 
  * **Task**: [`gamera.toolkits.lyric_extraction.plugins.border_lyric.correct_rotation`](https://github.com/DDMAL/document-preprocessing-toolkit/blob/master/lyric-extraction/gamera/toolkits/lyric_extraction/plugins/border_lyric.py#L38) - This will correct rotations up to 8° from straight.
  * **Task**: `image_instance.rank(9,9,0)` - This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
  * **Task**: `gamera.toolkits.musicstaves.stafffinder_miyao` - Pass in the rank-filtered image and 0, 0 as the arguments.  The Miyao Staff Finder will output a list of poly points. 
- * **Task**: interactive job - will fill in
+ * **Task**: manual segment correction - Anton is working on the interface.
  * **Task**: Python Image Library (see [`old_code/old_jobs/segmentation.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/segmentation.py#L9) for the exact process).
 
 The output of the Segmentation task should be an image that has masked out all page elements except the music staves.
