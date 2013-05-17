@@ -25,7 +25,7 @@ Once greyscaling is done, the workflow may use one of two jobs.
    * input: `image (original)`, `image (mask)`
    * output: `image (original masked)`
 
-* **Job**: manual region masking
+* **Job**: manual region masking †
  * **Task**: NEED TO FILL THIS PART IN
    * input: ???
    * output: ???
@@ -33,6 +33,9 @@ Once greyscaling is done, the workflow may use one of two jobs.
    * input: `image (original)`, `image (mask)`
    * output: `image (original masked)`
 
+†: The manual mask task can be done with the Python Image Library (PIL). We can also use the Interactive "Crop" interface for determining the mask area. Briefly: Create an all-white mask image the size of the input image; use the rectangle returned by the "crop" interactive job to create a black area on the mask image; apply the mask to the original.
+
+You will need to check the documentation for PIL, but I believe this can be performed on a full RGB image.
 
 ***
 
