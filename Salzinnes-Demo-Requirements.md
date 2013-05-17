@@ -103,6 +103,8 @@ The Miyao Staff Finder will output a list of poly points. This should be passed 
 
 The output of the Segmentation task should be an image that has masked out all page elements except the music staves.
 
+***
+
 ### 4 Staff removal
 
 The Staff Removal process prepares the glyphs on the image for classification by removing the lines that connect the neume glyphs. We have found that the Roach & Tatem staff line removal job in Gamera works best for this task.
@@ -119,6 +121,7 @@ This task returns an image with the stafflines removed. All that should be on th
  * **Task**: `gamera.ImageBase.mask`
    * input: 
    * output: 
+
 ***
 
 ### 5 Neume classification
@@ -149,6 +152,7 @@ See: [`old_code/old_jobs/pitch_finding.py`](https://github.com/DDMAL/Rodan/blob/
    * output: Image + MEI file
 
 This also requires [`libmei`](http://github.com/DDMAL/libmei), a C++ library for reading/writing MEI with Python bindings. (Neon requires libmei as well).
+
 ***
 
 ### 7 Interactive Pitch Correction
@@ -158,6 +162,8 @@ We use the Neon interface for manual pitch correction. Neon takes an image file 
 The code for doing this in the old version of Rodan is in [`old_code/old_jobs/neon.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/neon.py). Neon can be run as a standalone application, so it has some additional code that needs to be integrated.
 
 This can probably be integrated by creating a `rodan/jobs/neon/` folder and packaging all Neon-related code in there. We can then create a `urls.py`, `views.py`, etc. in the neon jobs folder, and then import in the Rodan application as necessary.
+
+***
 
 ### 8 Packaging
 At this point we are left with a MEI file.  This should be packaged with the original image. For now, we can present the user with a way of downloading the file.
