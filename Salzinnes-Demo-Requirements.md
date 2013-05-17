@@ -67,6 +67,8 @@ See video @ 4:30 for an example of our JavaScript threshold interface.
 
 ### 3 Segmentation
 
+**NB: You can see, for reference, the staff detection process in `old_code/old_jobs/staff_finding.py`.**
+
 Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). To do this we use another masking interface.
 
 First we perform *Staff Detection* to try and figure out where the staves are. We've found that the MusicStaves toolkit's `miyao` staff detection algorithm works best. The output of staff detection is a list of polygonal points that represent areas on the page where the staff detection things there are staff lines.
@@ -87,8 +89,8 @@ In order, here are the jobs that we should use:
   * [`gamera.toolkits.lyric_extraction.plugins.border_lyric.correct_rotation`](https://github.com/DDMAL/document-preprocessing-toolkit/blob/master/lyric-extraction/gamera/toolkits/lyric_extraction/plugins/border_lyric.py#L38). This will correct rotations up to 8° from straight.
 * Rank Filter
   * [`image_instance.rank(9,9,0)`]. This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
-
-You can see, for reference, the staff detection process in `old_code/old_jobs/staff_finding.py`.
+* Miyao Staff Finding
+  * [`gamera.toolkits.musicstaves.stafffinder_miyao`]. Pass in the rank-filtered image and 0, 0 as the arguments.
 
 ### 4 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
