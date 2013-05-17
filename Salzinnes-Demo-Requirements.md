@@ -16,26 +16,16 @@ This step discerns the ornamental and superfluous elements of the image (e.g. il
 
 * **Job**: greyscaling - convert the original RGB image to a greyscale; this is required for region masking
  * **Task**: `gamera.plugin.image_conversion.to_greyscale`
-  * input: `image (original)`
-  * output: `image (greyscaled)`
 
 Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
-   * input: `image (greyscaled)`
-   * output: `image (mask)`
  * **Task**: `gamera.ImageBase.mask`
-   * input: `image (original)`, `image (mask)`
-   * output: `image (original masked)`
 
 * **Job**: manual region masking †
  * **Task**: NEED TO FILL THIS PART IN
-   * input: ???
-   * output: ???
  * **Task**: `gamera.ImageBase.mask`
-   * input: `image (original)`, `image (mask)`
-   * output: `image (original masked)`
 
 †: The manual mask task can be done with the Python Image Library (PIL). We can also use the Interactive "Crop" interface for determining the mask area. Briefly: Create an all-white mask image the size of the input image; use the rectangle returned by the "crop" interactive job to create a black area on the mask image; apply the mask to the original.
 
@@ -51,13 +41,9 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 
 * **Job**: djvu threshold
  * **Task**: `gamera.plugin.threshold.djvu_threshold` - this works directly on RGB
-   * input: `image (original masked)`
-   * output: `image (original b&w)`
 
 * **Job**: Brink threshold
  * **Task**: `gamera.plugins.threshold.threshold` - **NOTE: Anton is working on incorporating this (I think)**
-   * input: `image (original masked)`
-   * output: `image (original b&w)`
 
 †: Anton is working on incorporating the existing JavaScript interface into the Rodan client. However, since Brink is simply a threshold estimation algorithm, we can just use the Gamera `threshold` module to perform the actual task.
 
@@ -106,14 +92,8 @@ This task returns an image with the stafflines removed. All that should be on th
 
 * **Job**: Roach & Tatem Staffline Removal
  * **Task**: `gamera.toolkits.musicstaves.musicstaves_rl_roach_tatem`
-   * input: `image (original b&w)`
-   * output: `image (original b&w staves)`
  * **Task**: NEED TO FILL THIS PART IN
-   * input: ???
-   * output: ???
  * **Task**: `gamera.ImageBase.mask`
-   * input: 
-   * output: 
 
 ***
 
@@ -124,13 +104,9 @@ We need to perform a connected component analysis on the image to break the imag
 
 * **Job**: automated neume classification
  * **Task**: Gamera `kNNNonInteractive` - [kNN non-interactive classifier](http://gamera.sourceforge.net/doc/html/classify.html#k-nearest-neighbor-classifier)
-   * input: 
-   * output: 
 
 * **Job**: manual neume classification
  * **Task**: integrate Gamera classifier into Rodan [#17](https://github.com/DDMAL/Rodan/issues/17)
-   * input: 
-   * output: 
 
 ***
 
@@ -141,8 +117,6 @@ See: [`old_code/old_jobs/pitch_finding.py`](https://github.com/DDMAL/Rodan/blob/
 
 * **Job**: automated pitch finding
  * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan. See the previously linked file in `old_code/old_jobs/pitch_finding.py`
-   * input: Image
-   * output: Image + MEI file
 
 This also requires [`libmei`](http://github.com/DDMAL/libmei), a C++ library for reading/writing MEI with Python bindings. (Neon requires libmei as well).
 
@@ -163,8 +137,6 @@ At this point we are left with a MEI file.  This should be packaged with the ori
 
 * **Job**: packaging
  * **Task**: zip the original image and MEI file
-   * input: `MEI`, `image (original)`
-   * output: `zip`
 
 ***
 
