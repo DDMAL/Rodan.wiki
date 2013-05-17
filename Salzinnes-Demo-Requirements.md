@@ -63,13 +63,17 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 
 See video @ 4:30 for an example of our JavaScript threshold interface. 
 
+One further task that has given us better results is the `despeckle` task. This can be run with a static value of `100` for the despeckle_value.
+
+See: [`old_code/old_jobs/morphology.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/morphology.py#L10) for an implementation of the non-interactive despeckle interface.
+
 ***
 
 ### 3 Segmentation
 
 **NB: You can see, for reference, the staff detection process in [`old_code/old_jobs/staff_finding.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/staff_finding.py).**
 
-Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). This primarily involves **staff detection**. The interactive portion of this job uses a mask correction interface.
+Segmentation is the process of separating out the areas of music from the other page elements (illuminations, text, etc.). This primarily involves **staff detection**. The interactive portion of this job uses a mask correction interface. You should view the video @ ~7:13 for how this process occurs.
 
 First we perform *Staff Detection* to try and figure out where the staves are. We've found that the MusicStaves toolkit's `miyao` staff detection algorithm works best. The output of staff detection is a list of polygonal points that represent areas on the page where the staff detection things there are staff lines.
 
@@ -100,9 +104,9 @@ The Miyao Staff Finder will output a list of poly points. This should be passed 
 The output of the Segmentation task should be an image that has masked out all page elements except the music staves.
 
 ### 4 Staff removal
-Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
-These two jobs require an interrupt after the automated segmentation is run so they can wait for interaction.  It is suggested that a status type of "ran_once" (or something similar) exist for the **Job** status (once that has been created).
+The Staff Removal process
+
 
 * **Job**: Miyao segmentation
  * **Task**: `gamera.toolkits.musicstaves.StaffFinder_miyao`
