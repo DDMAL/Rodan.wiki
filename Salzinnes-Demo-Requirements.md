@@ -19,19 +19,19 @@ Once greyscaling is done, the workflow may use one of two jobs.
 
 * **Job**: automated region masking
  * **Task**: `border_removal` toolkit is in the [Document Preprocessing Toolkit](http://github.com/DDMAL/document-preprocessing-toolkit)
-  * input: `greyscale image`
-  * output: `greyscale image`
+   * input: `greyscale image`
+   * output: `greyscale image`
  * **Task**: `gamera.ImageBase.mask`
-  * input: `greyscale image`
-  * output: `greyscale image`
+   * input: `greyscale image`
+   * output: `greyscale image`
 
 * **Job**: manual region masking
  * **Task**: NEED TO FILL THIS PART IN
-  * input: `greyscale image`
-  * output: `[[x, y], [x, y]]*`
+   * input: `greyscale image`
+   * output: `[[x, y], [x, y]]*`
  * **Task**: `gamera.ImageBase.mask`
-  * input: `greyscale image`
-  * output: `greyscale image`
+   * input: `greyscale image`
+   * output: `greyscale image`
 
 
 ***
