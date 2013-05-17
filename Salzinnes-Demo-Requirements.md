@@ -38,16 +38,16 @@ This step changes the RGB image to black and white ("ONEBIT").  There are two su
 * **Job**: djvu threshold
  * **Task**: `gamera.plugin.threshold.djvu_threshold` - this works directly on RGB
 
-* **Job**: Brink threshold
+* **Job**: manual threshold
+ * **Task**: determine threshold estimate - Anton is currently working on the interface for the Rodan client.
  * **Task**: `gamera.plugins.threshold.threshold` - **NOTE: Anton is working on incorporating this (I think)**
-
-†: Anton is working on incorporating the existing JavaScript interface into the Rodan client. However, since Brink is simply a threshold estimation algorithm, we can just use the Gamera `threshold` module to perform the actual task.
 
 See video @ 4:30 for an example of our JavaScript threshold interface. 
 
 One further task that has given us better results is the `despeckle` task. This can be run with a static value of `100` for the despeckle_value.
 
-See: [`old_code/old_jobs/morphology.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/morphology.py#L10) for an implementation of the non-interactive despeckle interface.
+* **Job**: despeckle
+ * **Task**: [`old_code/old_jobs/morphology.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/morphology.py#L10) for an implementation of the non-interactive despeckle interface.
 
 ***
 
