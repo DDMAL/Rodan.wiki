@@ -45,24 +45,25 @@ Next, we wish to identify each staff in the image and remove the lines from each
 
 NOT DONE EDITING - NEED TO PICK UP FROM HERE!!!
 
-### 5 Reverse mask
-Lyric-area segment inverses are used as masks to get only the staves.
 
-### 6 Staff removal
-Remove staff lines.
+***
 
-### 7 Recognition
+### 4 Neume classification
+
+
 Shape classification.
-
-### 8 Correction
-Interactive job that corrects errors from recognition.
-##### Requirements
+Correction
 * integrate Gamera classifier into Rodan [#17](https://github.com/DDMAL/Rodan/issues/17)
 
-### 9 Pitch finding
-Associates neumes with pitches.
+***
 
-### 10 Correction
+### 5 Pitch finding
+
+Associates neumes with pitches.
 Interactive job that corrects errors in pitch finding.
 
-### 11 MEI and image packaging
+***
+
+
+### 6 Packaging
+MEI and image packaging
