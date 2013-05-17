@@ -92,8 +92,6 @@ This task returns an image with the stafflines removed. All that should be on th
 
 * **Job**: Roach & Tatem Staffline Removal
  * **Task**: `gamera.toolkits.musicstaves.musicstaves_rl_roach_tatem`
- * **Task**: NEED TO FILL THIS PART IN
- * **Task**: `gamera.ImageBase.mask`
 
 ***
 
