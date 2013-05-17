@@ -85,6 +85,8 @@ Once segmentation is accomplished, we remove the lines from each segment.
 
 * **Job**: staff removal
  * **Task**: `gamera.toolkits.musicstaves.MusicStaves_rl_roach_tatem`
+   * input: `image (original b&w)`
+   * output: `image (original b&w neumes)`
 
 ***
 
@@ -93,9 +95,13 @@ At this point we have a collection of shapes that can be classified as neumes.  
 
 * **Job**: automated neume classification
  * **Task**: Gamera `kNNNonInteractive` - [kNN non-interactive classifier](http://gamera.sourceforge.net/doc/html/classify.html#k-nearest-neighbor-classifier)
+   * input: 
+   * output: 
 
 * **Job**: manual neume classification
  * **Task**: integrate Gamera classifier into Rodan [#17](https://github.com/DDMAL/Rodan/issues/17)
+   * input: 
+   * output: 
 
 ***
 
@@ -104,9 +110,13 @@ The neumes have been classified, so now they have to be reapplied to the staves.
 
 * **Job**: automated pitch finding
  * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan
+   * input: 
+   * output: 
 
 * **Job**: manual pitch finding
  * **Task**: `NEON` - **Anton is working on this**
+   * input: 
+   * output: 
 
 ***
 
@@ -115,6 +125,8 @@ At this point we are left with a MEI file.  This should be packaged with the ori
 
 * **Job**: packaging
  * **Task**: zip the original image and MEI file
+   * input: `MEI`, `image (original)`
+   * output: `zip`
 
 
 ***
