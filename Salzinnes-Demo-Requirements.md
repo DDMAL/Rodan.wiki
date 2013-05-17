@@ -2,7 +2,7 @@
 
 # Video
 
-We made an [un-cut video](https://dl.dropboxusercontent.com/u/1996023/rodan-demo-uncut.mov) of a demo of the first version of Rodan.
+We made an [un-cut video](https://dl.dropboxusercontent.com/u/1996023/rodan-demo-uncut.mov) of a demo of the first version of Rodan. I will put references to timepoints in the video below. -- AH
 
 # Selected Pages
 
