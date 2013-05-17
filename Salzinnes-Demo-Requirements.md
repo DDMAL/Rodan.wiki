@@ -34,6 +34,10 @@ This step changes the RGB image to black and white.  There are two suggested met
 * **Job**: Brink threshold
  * **Task**: Gamera plugin `brink_threshold` - **NOTE: Anton is working on incorporating this (I think)**
 
+
+***
+
+
 ### 3 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.
 
