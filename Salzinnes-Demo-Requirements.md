@@ -41,7 +41,7 @@ You will need to check the documentation for PIL, but I believe this can be perf
 
 
 ### 2 Binarization
-This step changes the RGB image to black and white.  There are two suggested methods of binarization.
+This step changes the RGB image to black and white ("ONEBIT").  There are two suggested methods of binarization.
 
 * **Job**: djvu threshold
  * **Task**: `gamera.plugin.threshold.djvu_threshold` - this works directly on RGB
@@ -49,10 +49,11 @@ This step changes the RGB image to black and white.  There are two suggested met
    * output: `image (original b&w)`
 
 * **Job**: Brink threshold
- * **Task**: `gamera.plugin.binarization.brink_threshold` - **NOTE: Anton is working on incorporating this (I think)**
+ * **Task**: `gamera.plugins.threshold.threshold` - **NOTE: Anton is working on incorporating this (I think)**
    * input: `image (original masked)`
    * output: `image (original b&w)`
 
+†: Anton is working on incorporating the existing JavaScript interface into the Rodan client. However, since Brink is simply a threshold estimation algorithm, we can just use the Gamera `threshold` module to perform the actual task.
 
 ***
 
