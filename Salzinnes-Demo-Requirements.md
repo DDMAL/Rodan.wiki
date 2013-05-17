@@ -75,6 +75,21 @@ We then present this as highlighted areas on the image to the user in an interac
 
 The job will then take these points and mask out these areas on an image so that we're just left with staff lines areas for the next task.
 
+This may be a compound task that, unfortunately, involves a possible rotate task. Thankfully, I think the rotate will be minimal at best, so it shouldn't throw our page co-ordinates off too much. (We need to correct for rotation first, since the line tracking in Miyao works best if we have non-rotated lines).
+
+We have an automatic rotation correction module available in the document preprocessing toolkit.
+
+We have also found that performing a rank filter on the image just before doing staffline detection also helps the staffline detection since it dilates the lines and makes them easier to track.
+
+In order, here are the jobs that we should use:
+
+* Automatic rotation correction
+** [`gamera.toolkits.lyric_extraction.plugins.border_lyric.correct_rotation`](https://github.com/DDMAL/document-preprocessing-toolkit/blob/master/lyric-extraction/gamera/toolkits/lyric_extraction/plugins/border_lyric.py#L38). This will correct rotations up to 8° from straight.
+* Rank Filter
+** [`image_instance.rank(9,9,0)`]. This will dilate the image and make it easier for staffline detection. We've used the parameters given previously. (If we're really ambitious we can make this a user-configurable bit to this job, but that's low priority at this point.)
+
+You can see, for reference, the staff detection process in `old_code/old_jobs/staff_finding.py`.
+
 ### 4 Staff removal
 Next, we wish to identify each staff in the image and remove the lines from each.  For the identification, we can choose between two algorithms: Miyao or Dalitz.  Once one of the two algorithms is run, we manually do corrections to the regions.
 
