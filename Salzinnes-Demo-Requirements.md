@@ -141,17 +141,21 @@ We need to perform a connected component analysis on the image to break the imag
 ### 6 Pitch finding
 The neumes have been classified, so now they have to be reapplied to the staves.  We first attempt by automation, then manual correction.
 
+See: [`old_code/old_jobs/pitch_finding.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/classification.py) for the process here.
+
 * **Job**: automated pitch finding
- * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan
-   * input: 
-   * output: 
-
-* **Job**: manual pitch finding
- * **Task**: `NEON` - **Anton is working on this**
-   * input: 
-   * output: 
-
+ * **Task**: `AomrObject.pitch_finding` - currently exists as an old job in old Rodan. See the previously linked file in `old_code/old_jobs/pitch_finding.py`
+   * input: Image
+   * output: Image + MEI file
 ***
+
+### 7 Interactive Pitch Correction
+
+We use the Neon interface for manual pitch correction. Neon takes an image file and an MEI file. It will present the user with an interface for correction. See the video @ ~10:45 for how this works.
+
+The code for doing this in the old version of Rodan is in [`old_code/old_jobs/neon.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/neon.py). Neon can be run as a standalone application, so it has some additional code that needs to be integrated.
+
+This can probably be integrated by creating a `rodan/jobs/neon/` folder and packaging all Neon-related code in there. We can then create a `urls.py`, `views.py`, etc. in the neon jobs folder, and then import in the Rodan application as necessary.
 
 ### 7 Packaging
 At this point we are left with a MEI file.  This should be packaged with the original image.
