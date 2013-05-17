@@ -165,6 +165,7 @@ At this point we are left with a MEI file.  This should be packaged with the ori
  * **Task**: zip the original image and MEI file
    * input: `MEI`, `image (original)`
    * output: `zip`
+
 ***
 
 ### 9 Indexing
