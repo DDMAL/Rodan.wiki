@@ -189,6 +189,9 @@ Performs operations on a single workflow run instance.
 
 Returns a list of all run jobs. Run Jobs are typically created by the server, so this does not accept `POST` requests.
 
+
+* Supported Query Parameters:
+  * `requires_interaction=true|false`: Sets whether only those Run Jobs that currently require interaction will be returned or not (GET only).
 * Methods Supported: `GET`
 * Permissions: Authenticated
 
