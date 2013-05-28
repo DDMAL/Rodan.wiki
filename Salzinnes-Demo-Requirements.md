@@ -11,7 +11,7 @@ Just list the file names of the pages we should use here...
 # Workflow
 These are the abstract "steps" that each workflow will execute.  Each step is made up of "jobs" that represent a Rodan **Job**.  The individual jobs require the execution of one or more tasks, each of which has its functionality defined from a toolkit, plugin etc.
 
-### 1 Determining region of interest 
+### DONE - 1 Determining region of interest 
 This step discerns the ornamental and superfluous elements of the image (e.g. illuminations) from the area(s) that contain the actual music.  
 
 * **Job**: greyscaling - convert RGB image to a greyscale; this is required for automated region masking
