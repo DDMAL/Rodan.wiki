@@ -99,7 +99,7 @@ Performs operations on a single workflow instance.
 Returns a list of all workflows. Does not accept `POST` requests, since Jobs should be defined and loaded server-side.
 
 * Supported Query Parameters:
-  * `enabled=true|false`: Filter the list of available jobs by their enabled/disabled status.
+  * `enabled=true`: Filter the list of available jobs by their enabled/disabled status.
 * Methods Supported: `GET`
 * Permissions: Read-only (public)
 
@@ -167,7 +167,7 @@ Each non-test run of a workflow will increase the `runs` value on the Workflow m
 * Supported Query Parameters:
   * `workflow=$ID`: Retrieves all runs for workflow $ID. (GET only)
   * `run=int`: Retrieves a single run for a workflow. Most useful if combined with the `workflow` parameter. (GET only)
-  * `test=true|false`: Sets whether this is a test run or not. (POST only)
+  * `test=true`: Sets whether this is a test run or not. (POST only)
   * `page_id=$ID`: If this is a test run, you **must** supply a page ID to test the workflow on. (POST only)
 * Methods supported: `GET`, `POST`
 * Permissions: Authenticated
@@ -177,7 +177,7 @@ Each non-test run of a workflow will increase the `runs` value on the Workflow m
 Performs operations on a single workflow run instance.
 
 * Supported Query Parameters:
-  * `by_page=true|false`: If true, re-formats the returned workflow run object by returning it based on page-and-results, rather than runjob-and-page.
+  * `by_page=true`: If true, re-formats the returned workflow run object by returning it based on page-and-results, rather than runjob-and-page.
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
 
@@ -191,7 +191,7 @@ Returns a list of all run jobs. Run Jobs are typically created by the server, so
 
 
 * Supported Query Parameters:
-  * `requires_interaction=true|false`: Sets whether only those Run Jobs that currently require interaction will be returned or not (GET only).
+  * `requires_interaction=true`: Sets whether only those Run Jobs that currently require interaction will be returned or not (GET only).
 * Methods Supported: `GET`
 * Permissions: Authenticated
 
