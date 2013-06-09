@@ -193,6 +193,8 @@ Returns a list of all run jobs. Run Jobs are typically created by the server, so
 
 * Supported Query Parameters:
   * `requires_interaction=true`: Sets whether only those Run Jobs that currently require interaction will be returned or not (GET only).
+  * `project=$ID`: Retrieve runjobs belonging to project $ID (GET only).
+
 * Methods Supported: `GET`
 * Permissions: Authenticated
 
