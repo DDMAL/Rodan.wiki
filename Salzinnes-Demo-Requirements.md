@@ -32,7 +32,7 @@ See video @ 3:44. This is a crop; I think we can do a mask to maintain the origi
 ***
 
 
-### 2 Binarization
+### DONE - 2 Binarization
 This step changes the RGB image to black and white ("ONEBIT").  There are two suggested methods of binarization.
 
 * **Job**: djvu threshold
@@ -51,7 +51,7 @@ One further task that has given us better results is the `despeckle` task. This 
 
 ***
 
-### 3 Segmentation
+### DONE - 3 Segmentation
 
 **NB: You can see, for reference, the staff detection process in [`old_code/old_jobs/staff_finding.py`](https://github.com/DDMAL/Rodan/blob/master/old_code/old_jobs/staff_finding.py).**
 
@@ -80,7 +80,7 @@ The output of the Segmentation task should be an image that has masked out all p
 
 ***
 
-### 4 Staff removal
+### DONE - 4 Staff removal
 
 The Staff Removal process prepares the glyphs on the image for classification by removing the lines that connect the neume glyphs. We have found that the Roach & Tatem staff line removal job in Gamera works best for this task.
 
