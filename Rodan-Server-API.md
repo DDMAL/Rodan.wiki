@@ -182,6 +182,18 @@ Performs operations on a single workflow run instance.
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
 
+Sending a `PATCH` request retries the failed jobs in a workflowrun. It tries its best to have _expected_ behavior. If the settings of the associated workflowjob of a runjob is changed, the new settings are picked up by the runjob. Of course, the jobs that have already succeeded will not be run again, so changing _their_ workflowjob settings have no effect whatsoever. If you add a new page to workflow, that page is taken into the workflowrun and all the workflow jobs are run on it, so if you forgot to add one page to a workflow you can add it later and send the patch request to the workflowrun.
+
+Note that it only tries the workflow starting from the first failed or cancelled job for each page. Under no conditions does it try to rerun a successful job, so for example, if you have already finished segmentation, you do not have to do it again. Also, by default, it will backup all the files of the previous try to MEDIA_ROOT/projects/<project_uuid>/workflowrun_retry_backup. This behavior is controlled by BACKUP_WORKFLOW_RUN_ON_RETRY variable in settings.py
+
+Curl usage:
+
+If you have an authorization token, you can use the following command:
+
+```shell
+curl --request PATCH http://localhost:8000/workflowrun/<your_workflowrun_uuid>/ -H "Authorization: Token <your token>" -H "Content-type: application/json" 
+```
+
 ***
 
 ## Run Jobs
