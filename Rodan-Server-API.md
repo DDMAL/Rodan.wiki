@@ -235,7 +235,11 @@ Performs operations on a single user record.
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Administrator Only
 
-### `/resultpackages/`
+***
+
+## Results Package
+
+### `/resultspackages/`
 
 Returns a list of result packages.  Accepts `POST` requests to create new result packages.  A successful `POST` request will return the newly created request package object.  A successful `GET` returns a lit of all request package objects for the provided parameters.
 
@@ -248,7 +252,7 @@ Returns a list of result packages.  Accepts `POST` requests to create new result
 * Methods Supported: `GET`, `PATCH`
 * Permissions: Authenticated
 
-### `/resultpackage/$ID`
+### `/resultspackage/$ID`
 
 Returns result package associated with the $ID.
 
