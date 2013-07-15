@@ -234,3 +234,23 @@ Performs operations on a single user record.
 
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Administrator Only
+
+### `/resultpackages/`
+
+Returns a list of result packages.  Accepts `POST` requests to create new result packages.  A successful `POST` request will return the newly created request package object.  A successful `GET` returns a lit of all request package objects for the provided parameters.
+
+* Supported Query Parameters:
+  * `user=$ID`: User for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a user ID.
+  * `workflowrun=$ID`: Workflow run for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a workflow run ID.
+  * `pages=$LIST`: List of page IDs for which to get results (POST only).  Its absence implies all pages.
+  * `jobs=$LIST`: Comma-delimited list of jobs for which to get results per page (POST only).  Its absence implies all jobs.
+
+* Methods Supported: `GET`, `PATCH`
+* Permissions: Authenticated
+
+### `/resultpackage/$ID`
+
+Returns result package associated with the $ID.
+
+* Methods Supported: `GET`
+* Permissions: Authenticated
