@@ -237,6 +237,57 @@ Performs operations on a single user record.
 
 ***
 
+## Classifiers
+
+### `/classifiers/`
+
+Returns a summarised list of all classifiers.  Accepts a POST request with optional XML file upload to create a new classifier.  POST requests will return the newly-created classifier object.  The summarised response does not provide glyph data.  
+
+* Methods Supported: `GET`, `POST`
+* Permissions: Authenticated
+
+### `/classifier/$ID`
+
+Performs operations on a single classifier.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
+
+***
+
+## Page Glyphs
+
+### `/pageglyphs/`
+
+Returns a summarized list of all pageglyph sets.  The summarized response does not provide glyph data.  POST is not supported since pageglyphs are created by the server.
+
+* Methods Supported: `GET`
+* Permissions: Authenticated
+
+### `/pageglyphs/$ID`
+
+Performs operations on a single set of pageglyphs.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
+
+Performs operations on a single set of pageglyphs.
+
+***
+
+## Glyphs
+
+### `/glyph/$ID`
+
+Performs operations on singular glyphs.  All requests must define either classifier_url or pageglyphs_url in the request body.
+
+* Methods Supported: `GET`, `PATCH`
+* Permissions: Authenticated
+
+The PATCH request updates the glyph by editing it in the associated classifier or pageglyphs XML file.  If classifier_url or pageglyphs_url are defined and the glyph is not contained in one of the corresponding files, then the glyph is added to the file.
+
+***
+
 ## Results Package
 
 ### `/resultspackages/`
@@ -258,3 +309,4 @@ Returns result package associated with the $ID.
 
 * Methods Supported: `GET`
 * Permissions: Authenticated
+
