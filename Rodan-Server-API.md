@@ -179,6 +179,7 @@ Performs operations on a single workflow run instance.
 
 * Supported Query Parameters:
   * `by_page=true`: If true, re-formats the returned workflow run object by returning it based on page-and-results, rather than runjob-and-page.
+  * `include_results=true`: Sets whether to include the results (per page) for the workflow run (GET only; only checked if `by_page` is present).
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
 
@@ -311,4 +312,3 @@ Returns result package associated with the $ID.
 
 * Methods Supported: `GET`
 * Permissions: Authenticated
-
