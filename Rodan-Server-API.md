@@ -249,7 +249,7 @@ Returns a list of result packages.  Accepts `POST` requests to create new result
   * `pages=$LIST`: List of page IDs for which to get results (POST only).  Its absence implies all pages.
   * `jobs=$LIST`: Comma-delimited list of jobs for which to get results per page (POST only).  Its absence implies all jobs.
 
-* Methods Supported: `GET`, `PATCH`
+* Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
 ### `/resultspackage/$ID`
