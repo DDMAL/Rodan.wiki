@@ -295,13 +295,30 @@ The PATCH request updates the glyph by editing it in the associated classifier o
 
 ### `/resultspackages/`
 
+####resultspackage object fields:
+* **url**: The url of the resultspackage object.
+* **workflow_run_url**: The url of the workflow_run that should be packaged. _**Required** field for `POST`_.
+* **name**: The name of the package that will be created. _Read-only_.
+* **status**: Current status of processing. _Read-only_. Legend:
+  * Scheduled for processing = 0
+  * Processing = 1
+  * Complete = 2
+  * Failed = -1
+  * Expired = 8
+  * Cancelled = 9
+* **percent_completed**: Progress. Integer between 0 and 100. _Read-only_.
+* **download_url**: The url from which you can download the package. Only available after **status** is set to 2 (Complete). _Read-only_.
+* **page_urls**: The array of _**urls**_ of pages that are used in the package. _**Optional** field for `POST`. Defaults to all pages used in the workflow_run._
+* **job_urls**: The array of _**urls**_ of jobs that are used in the package. _**Optional** field for `POST`. Defaults to all jobs used in the workflow_run._
+* **creator**: The _**url**_ of the user who created the package. _**Required** field for `POST`_. 
+* **created**: The time of creation. _Read-only_.
+* **updated**: The time of last update. _Read-only_.
+
 Returns a list of result packages.  Accepts `POST` requests to create new result packages.  A successful `POST` request will return the newly created request package object.  A successful `GET` returns a lit of all request package objects for the provided parameters.
 
-* Supported Query Parameters:
+* Supported Query Parameters for `GET`:
   * `creator=$ID`: User for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a user ID.
   * `workflowrun=$ID`: Workflow run for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a workflow run ID.
-  * `pages=$LIST`: List of page IDs for which to get results (POST only).  Its absence implies all pages.
-  * `jobs=$LIST`: Comma-delimited list of jobs for which to get results per page (POST only).  Its absence implies all jobs.
 
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
