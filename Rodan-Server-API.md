@@ -293,8 +293,6 @@ The PATCH request updates the glyph by editing it in the associated classifier o
 
 ## Results Package
 
-### `/resultspackages/`
-
 ####resultspackage object fields:
 * **url**: The url of the resultspackage object.
 * **workflow_run_url**: The url of the workflow_run that should be packaged. _**Required** field for `POST`_.
@@ -314,18 +312,20 @@ The PATCH request updates the glyph by editing it in the associated classifier o
 * **created**: The time of creation. _Read-only_.
 * **updated**: The time of last update. _Read-only_.
 
-Returns a list of result packages.  Accepts `POST` requests to create new result packages.  A successful `POST` request will return the newly created request package object.  A successful `GET` returns a lit of all request package objects for the provided parameters.
+### `/resultspackages/`
+
+Returns a list of resultspackages.  Accepts `POST` requests to create new result packages.  A successful `POST` request will return the newly created request package object.  A successful `GET` returns a lit of all request package objects for the provided parameters.
 
 * Supported Query Parameters for `GET`:
-  * `creator=$ID`: User for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a user ID.
-  * `workflowrun=$ID`: Workflow run for which we should retrieve result packages (GET) or create a new result package (POST).  You **must** supply a workflow run ID.
+  * `creator=$USER_URL`: Url of user for which we should retrieve result packages. _Remember to add the **trailing slash**_.
+  * `workflowrun=$WORKFLOWRUN_URL`: Workflow run for which we should retrieve result packages. _Remember to add the **trailing slash**_.
 
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
 ### `/resultspackage/$ID`
 
-Returns result package associated with the $ID.
+Returns resultspackage associated with the $ID.
 
 * Methods Supported: `GET`
 * Permissions: Authenticated
