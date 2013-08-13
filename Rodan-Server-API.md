@@ -307,10 +307,10 @@ The PATCH request updates the glyph by editing it in the associated classifier o
   * Expired = 8
   * Cancelled = 9
 * **percent_completed**: Progress. Integer between 0 and 100. _Read-only_.
-* **download_url**: The url from which you can download the package. Only available after **status** is set to 2 (Complete). _Read-only_.
+* **download_url**: The url from which you can download the package. Only available after **status** becomes 2 (Complete), i.e. the package is successfully created. _Read-only_.
 * **page_urls**: The array of _**urls**_ of pages that are used in the package. _**Optional** field for `POST`. Defaults to all pages used in the workflow_run._
 * **job_urls**: The array of _**urls**_ of jobs that are used in the package. _**Optional** field for `POST`. Defaults to all jobs used in the workflow_run._
-* **creator**: The _**url**_ of the user who created the package. _**Required** field for `POST`_. 
+* **creator**: The _**url**_ of the user who created the package. _**Required** field for `POST`_. **Please note that this is a url and not an object, even though the field name can be misleading**.
 * **created**: The time of creation. _Read-only_.
 * **updated**: The time of last update. _Read-only_.
 
