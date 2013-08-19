@@ -7,7 +7,8 @@
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
 * At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
 * Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
-* Some query parameter values will be processed if they are set, regardless of their value. For example, `by_page=true` will have the same effect as `by_page=false`, since the check is only whether the `by_page` parameter is set or not. 
+* Some query parameter values will be processed if they are set, regardless of their value. For example, `by_page=true` will have the same effect as `by_page=false`, since the check is only whether the `by_page` parameter is set or not.
+* You can order your results by most fields. To do that, pass in `ordering=$FIELD_NAME` as a query parameter for ascending order, and `ordering=-$FIELD_NAME` for descending order. Not all fields can be ordered against. If you find a field for which that you need server-side ordering but we don't currently offer it, please raise an issue.
 
 Some [[examples|Examples]] of the Rodan REST API.
 
