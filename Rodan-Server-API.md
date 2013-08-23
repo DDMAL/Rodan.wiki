@@ -102,6 +102,7 @@ Returns a list of all workflows. Does not accept `POST` requests, since Jobs sho
 
 * Supported Query Parameters:
   * `enabled=true`: Filter the list of available jobs by their enabled/disabled status.
+  * `workflowrun=$ID`: Filter the list of available jobs for those associated with the provided Workflow Run ID.
 * Methods Supported: `GET`
 * Permissions: Read-only (public)
 
