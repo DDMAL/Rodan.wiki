@@ -331,3 +331,23 @@ Returns resultspackage associated with the $ID.
 
 * Methods Supported: `GET`
 * Permissions: Authenticated
+
+## Classifier Setting
+
+### `/classifiersettings/`
+
+Returns a list of all the Classifier Settings.
+
+* Supported Query Parameters for `GET`:
+  * `producer=$CLASSIFIER_URL`: Url of classifier that you want to filter against. _Remember to add the **trailing slash**_.
+  * `project=$PROJECT_UUID`: UUID of project you want to filter against. UUID is used to retain consistency with resources, where the project is always specified by uuid. This needs to be discussed.
+
+* Methods Supported: `GET`, `POST`
+* Permissions: Authenticated
+
+### `/classifiersetting/$ID`
+
+Performs operations on a single Classifier Setting instance.
+
+* Methods Supported: `GET`, `PATCH`, `DELETE`
+* Permissions: Authenticated
