@@ -357,23 +357,27 @@ Rodan makes available interfaces for interactive jobs.  Each endpoint accepts `G
 
 * Supported Query Parameters for `GET`:
   * `runjob=$ID`: `$ID` is the UUID of the associated Run Job.
-
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
+A `POST` request will send the Run Job UUID along with data specific to each interactive job.
+
 ### `/barlinecorrection/`
+TODO
+
+* `POST` data parameters:
 
 ### `/binarise/`
 Returns the Simple Binarization interface.  Accepts `POST` requests to submit a binarization threshold value for the associated Run Job.
+
+* `POST` data parameters:
+  * `threshold`:
 
 ### `/crop/`
 
 ### `/despeckle/`
 
 ### `/luminance/`
-
-### `/neon/`
-Should have its own section...
 
 ### `/poly_mask/`
 
