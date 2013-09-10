@@ -351,3 +351,5 @@ Performs operations on a single Classifier Setting instance.
 
 * Methods Supported: `GET`, `PATCH`, `DELETE`
 * Permissions: Authenticated
+
+# Interactive API
