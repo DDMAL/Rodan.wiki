@@ -361,7 +361,22 @@ Rodan makes available interfaces for interactive jobs.  Each endpoint accepts `G
 * Methods Supported: `GET`, `POST`
 * Permissions: Authenticated
 
-### `/binarise/`
+### `/barlinecorrection/`
 
+### `/binarise/`
 Returns the Simple Binarization interface.  Accepts `POST` requests to submit a binarization threshold value for the associated Run Job.
 
+### `/crop/`
+
+### `/despeckle/`
+
+### `/luminance/`
+
+### `/neon/`
+Should have its own section...
+
+### `/poly_mask/`
+
+### `/rotate/`
+
+### `/segment/`
