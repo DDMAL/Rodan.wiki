@@ -353,3 +353,15 @@ Performs operations on a single Classifier Setting instance.
 * Permissions: Authenticated
 
 # Interactive API
+Rodan makes available interfaces for interactive jobs.  Each endpoint accepts `GET` and `POST` requests.  An exception is **Neon**, which has its own API (and is discussed elsewhere).
+
+* Supported Query Parameters for `GET`:
+  * `runjob=$ID`: `$ID` is the UUID of the associated Run Job.
+
+* Methods Supported: `GET`, `POST`
+* Permissions: Authenticated
+
+### `/binarise/`
+
+Returns the Simple Binarization interface.  Accepts `POST` requests to submit a binarization threshold value for the associated Run Job.
+
