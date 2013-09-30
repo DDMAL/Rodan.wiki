@@ -22,3 +22,4 @@ For more information about RESTful API design, you should look at [Thoughts on R
 ## Miscellaneous
 * [[Salzinnes Demo Requirements]]
 * [[Installing Dependencies]]
+* [[Classifier Interface]]
