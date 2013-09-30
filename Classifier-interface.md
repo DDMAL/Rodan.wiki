@@ -2,6 +2,8 @@
 
 Structural diagram showing generally how all of the objects relate:
 
+[[images/classifierInterfaceStructuralDiagram.png]]
+
 ## Major use cases.  
 
 "Overhead" description.  
