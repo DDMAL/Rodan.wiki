@@ -1,9 +1,3 @@
-Rodan
-=====
-
-Rodan is a web-based document recognition system.
-
-
 Building Rodan
 --------------
 
