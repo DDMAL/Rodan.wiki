@@ -30,11 +30,13 @@ $ sudo salt '(name)' state.sls stepOne
 This step takes a little bit.
 
 ## Between the Salt files
-Salt can not handle interactive bash scripts, so we have a few that you need to take care of. After this has finished running, you'll see a bunch of (hopefully) green and blue pop up on the master's SSH window with a list titled "Summary" with subheaders "Succeeded" and "Failed." If 0 commands failed, you're good to go. This should be foolproof, but if some failed, send Andrew Horwitz an email and tell him to fix it so you can get work done. 
+After stepOne.sls has finished running, you'll see a bunch of (hopefully) green and blue pop up on the master's SSH window with a list titled "Summary" with subheaders "Succeeded" and "Failed." If 0 commands failed, you're good to go. This should be foolproof, but if some failed, send Andrew Horwitz an email and tell him to fix it so you can get work done. 
+
+If none failed, the reason why this is in two chunks is that Salt can not handle interactive bash scripts. There are a few that you need to take care of, but first...
 
 ### chown
-Salt has to install most stuff as root, so right now root owns the entire /opt/ directory. 
-* <code>sudo chown -R ____ /opt</code> to get the entire directory recursively (make sure -R is capitalized) to your personal account (replace ____ with your account name), and the rest of these commands should run fine.
+Salt has to install most of these programs/libraries as root, so right now root owns the entire /opt/ directory. 
+* <code>sudo chown -R ____ /opt</code> to get the entire directory to your personal account (replace ____ with your account name), and the rest of these commands should run fine. The -R (recursive) tag is case-sensitive.
 
 ### Cappuccino install
 * On the minion, manually run <code>/opt/cappuccino/bootstrap.sh</code> and follow instructions on <code>http://www.cappuccino-project.org/learn/build-source.html</code>. Installing using the default commands should work. 
@@ -42,10 +44,10 @@ Salt has to install most stuff as root, so right now root owns the entire /opt/ 
 
 ### Virtualenv creation
 For some reason, Salt can not create virtual environments on Mac. So...
-* Run <code>pip install virtualenv</code> and make sure you have virtualenv first.
-* Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment.
+* Run <code>pip install virtualenv</code> and make sure you have the program.
+* Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment. (name is imperative as the second Salt script depends on it)
 * Activate the virtual environment by running <code>source rodan_env/bin/activate</code> from the Rodan home directory.
-* Call <code>pip install -r requirements.txt</code> from /opt/rodan. You will receive a notice that looks like this:
+* Call <code>pip install -r requirements.txt</code> from /opt/rodan. You will receive a few notices that looks like this:
 
 ```
 $> Downloading/unpacking background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
@@ -54,24 +56,26 @@ $> No distributions at all found for background-estimation==2.2.0pre2 (from -r r
 $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 ```
 
-PIP was not able to install a package because it does not know where to access it. To bypass the installation of this requirement, edit $RODAN_HOME/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages; there is a version automatically pulled from the Salt-Master server at /opt/requirements.txt, but it could be out of date.
+* PIP was not able to install a package because it does not know where to access it. To bypass the installation of this requirement, edit $RODAN_HOME/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
 
-This will take a bit.
+* There is a version automatically pulled from the Salt-Master server at /opt/requirements.txt, but it could be out of date; use this or the hashmarks from this at your own risk.
 
-###Django DB prep
-* The following commands default to SQLite for database management. If you would rather use a different system (we recommend PostgreSQL), open <code>/opt/Rodan/rodan/settings_production.py</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to what you want.
+* This step takes a little bit.
+
+### Django DB prep
+* The following commands default to SQLite for database management. If you would rather use a different system (we recommend PostgreSQL), open <code>/opt/rodan/rodan/settings_production.py</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to what you want.
 * On the minion, run:
 ```
 $ source rodan_env/bin/activate
-(this turns on the virtual environment you created and changes the location of your default command-line python tools so you can use Django)
+(this turns on the virtual environment you created)
 $ python /opt/rodan/manage.py syncdb
 (this creates database entries for the default Django applications)
 $ python /opt/rodan/manage.py schemamigration --initial rodan
 (this creates a specification for the Rodan-specific tables)
-$ python /opt/rodan/manage.py migrate
+$ python /opt/rodan/manage.py migrate rodan
 (this imports that specification)
 ```
 
 ##Second Salt script
-* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo</code>. This takes a while, like on the scale of 15-20 minutes or more. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
+* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
 * Everything should be in order now! Proceed on to the [[instructions for starting the server|Server-Startup]].
