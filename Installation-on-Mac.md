@@ -25,7 +25,7 @@ $ sudo salt-key -A
 $ sudo salt-key -L
     (note the machine that you just authenticated and make sure it's under "Accepted Keys")
 $ sudo salt '(name)' state.sls stepOne
-    (where (name) is the name of the minion you want to send, single quotes are needed in the final command)
+    (where (name) is the name of the minion you want to communicate with, single quotes are needed in the final command)
 ```
 This step takes a little bit.
 
