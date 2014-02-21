@@ -12,6 +12,7 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Installation on Mac|Installation-on-Mac]]
 * [[Installation on Ubuntu|Installation-on-Ubuntu]]
 * [[Installation without Salt|Installation-without-Salt]]
+* [[Starting the server|Server-Startup]]
 
 ## Server documentation
 
