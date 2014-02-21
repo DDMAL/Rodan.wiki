@@ -1,50 +1,77 @@
-## Salt-Minion and various dependencies.
+## RabbitMQ
+Rodan uses Celery for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
+
+## Salt-Minion and various dependencies
 * Follow http://docs.saltstack.com/topics/installation/osx.html. 
 * We recommend using python and zmq installed via homebrew so that your account owns all the files involved.
 * Install dependencies and run <code>pip install salt</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
 
-### Salt Configuration
+### Salt configuration
 * Make sure that the file <code>/etc/salt/minion</code> exists. If it does not, grab an example configuration file from <code>http://docs.saltstack.com/ref/configuration/minion.html</code>.
 * Open <code>/etc/salt/minion</code>, uncomment the "master:" line (about 10th line of the file) and replace it with <code>master: 132.206.14.141</code> or whatever the master's current IP is. I don't forsee it changing, but you can ssh in as the user <code>ddmaluser</code> to check.
 
-### Starting Salt
+### Starting Salt-Minion
 * Enter <code>sudo salt-minion --log-level=debug</code> in a new Terminal tab to get debug statements.
-
 Starting the salt-minion with the master IP in its conf file will immediately send an authentication request to the master to let it know that a new machine is listening.
 
-4) SSH into the master and run the following commands:
-	# sudo salt-key -A
-		(this should accept all minions' requests for authentication)
-	# sudo salt-key -L
-		(note the machine that you just authenticated and make sure it's under "Accepted Keys")
-	# sudo salt '(name)' state.sls stepOne
-		(where (name) is the name of the minion you want to send, single quotes are needed in the final command)
+### Acknowledging the minion and starting the first step
+* SSH into the master (account name is <code>ddmaluser</code>, ask someone for the password) and run the following commands:
 
-4.5) Grab a coffee. This step takes a bit on Linux, and you won't see much happen until a window pops up on the master saying the job is completed. Keep half an eye on the salt-minion output while this happens - it'll move in non-repetitive ways as long as it's working.
+```
+$ sudo salt-key -L
+    (this should give you a list of all accepted minions and all unaccepted minions, you should see your machine under unaccepted)
+$ sudo salt-key -A
+    (this should accept all minions' requests for authentication)
+$ sudo salt-key -L
+    (note the machine that you just authenticated and make sure it's under "Accepted Keys")
+$ sudo salt '(name)' state.sls stepOne
+    (where (name) is the name of the minion you want to send, single quotes are needed in the final command)
+```
+This step takes a little bit.
 
-5) After this has finished running, you'll see a bunch of (hopefully) green and blue pop up on the master's SSH window with a list titled "Summary" with subheaders "Succeeded" and "Failed." If 0 commands failed, you're good to go. This should be foolproof, but if some failed, send Andrew Horwitz an email and tell him to fix it so you can get work done. 
+## Between the Salt files
+Salt can not handle interactive bash scripts, so we have a few that you need to take care of. After this has finished running, you'll see a bunch of (hopefully) green and blue pop up on the master's SSH window with a list titled "Summary" with subheaders "Succeeded" and "Failed." If 0 commands failed, you're good to go. This should be foolproof, but if some failed, send Andrew Horwitz an email and tell him to fix it so you can get work done. 
 
-Assuming I built that script correctly and everything succeeded, on the minion (machine you're running everything on), manually run (/opt/cappuccino/bootstrap.sh) and follow instructions on (http://www.cappuccino-project.org/learn/build-source.html). Installing using the default commands usually works. It will give you a (source ____) command to run slightly above the NOTE: at the end of execution. Run that.
+### chown
+Salt has to install most stuff as root, so right now root owns the entire /opt/ directory. 
+* <code>sudo chown -R ____ /opt</code> to get the entire directory recursively (make sure -R is capitalized) to your personal account (replace ____ with your account name), and the rest of these commands should run fine.
 
-On Ubuntu, run the command (NARWHAL_ENGINE=rhino) on the minion after the script run above completes.. This is a known issue with Ubuntu and Cappuccino, but this should solve a few issues you'd otherwise run into with installation.
+### Cappuccino install
+* On the minion, manually run <code>/opt/cappuccino/bootstrap.sh</code> and follow instructions on <code>http://www.cappuccino-project.org/learn/build-source.html</code>. Installing using the default commands should work. 
+* Run the <code>source ____</code> command that appears slightly above the NOTE: at the end of execution.
 
-6) This step's a bit odd. Salt has to install most stuff as sudo, especially on Ubuntu, so right now the entire /opt/ directory is owned by root. At this point, sudo chown -R the entire /opt/ directory (-R is recursive, make sure it's capitalized) to your personal account, and the rest of these commands should run fine.
+### Virtualenv creation
+For some reason, Salt can not create virtual environments on Mac. So...
+* Run <code>pip install virtualenv</code> and make sure you have virtualenv first.
+* Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment.
+* Activate the virtual environment by running <code>source rodan_env/bin/activate</code> from the Rodan home directory.
+* Call <code>pip install -r requirements.txt</code> from /opt/rodan. You will receive a notice that looks like this:
 
-7) On Mac only (Linux can skip this as it's already done), create a virtual environment named rodan_env at ($RODAN_HOME/rodan_env/bin/activate). This can be done by executing the command (virtualenv rodan_env), activating the virtualenvironment with (source rodan_env/bin/activate), then calling (pip install -r ../requirements.txt) from the folder ($RODAN_HOME/Rodan). You may need to (pip install virtualenv) before doing this. This will take a bit.
+```
+$> Downloading/unpacking background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
+$>   Could not find any downloads that satisfy the requirement background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
+$> No distributions at all found for background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
+$> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
+```
 
-8) On the minion, on both OS families, run:
-	#source rodan_env/bin/activate;
-		(this turns on the virtual environment we created and changes the location of your default command-line python tools so you can use Django)
-	#python /opt/Rodan/manage.py syncdb;
-	#python /opt/Rodan/manage.py migrate;
-		(these two commands create and initialize the database. this defaults to sqlite; if you want something else, edit the (/opt/Rodan/rodan/settings_production.py) file under the "DATABASES" heading to what you want - should be decently obvious how, and MySQL does work)
+PIP was not able to install a package because it does not know where to access it. To bypass the installation of this requirement, edit $RODAN_HOME/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages; there is a version automatically pulled from the Salt-Master server at /opt/requirements.txt, but it could be out of date.
 
-9) On the master, run (sudo salt '(name from above)' state.sls stepTwo). If you thought step 4 took a while, you have no idea. This will be an hour or so - feel free to let it sit overnight, or do what you did for 4.5 and keep half an eye on the salt-minion to make sure everything's running. You'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
+This will take a bit.
 
-10) On Mac:
--Go to (/opt/Rodan/client/Rodan/Resources/) and run (nib2cib *.xib). This transfers all the XCode Objective-C .xib layout files to Objective-J (.cib) files.
+###Django DB prep
+* The following commands default to SQLite for database management. If you would rather use a different system (we recommend PostgreSQL), open <code>/opt/Rodan/rodan/settings_production.py</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to what you want.
+* On the minion, run:
+```
+$ source rodan_env/bin/activate
+(this turns on the virtual environment you created and changes the location of your default command-line python tools so you can use Django)
+$ python /opt/rodan/manage.py syncdb
+(this creates database entries for the default Django applications)
+$ python /opt/rodan/manage.py schemamigration --initial rodan
+(this creates a specification for the Rodan-specific tables)
+$ python /opt/rodan/manage.py migrate
+(this imports that specification)
+```
 
-On Ubuntu:
--Get someone with a Mac to do the above. Seriously. It doesn't work on Linux and we can't figure out why. Sorry.
-
-nib2cib the files and tell people to do it manually
+##Second Salt script
+* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo</code>. This takes a while, like on the scale of 15-20 minutes or more. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
+* Everything should be in order now! Proceed on to the [[instructions for starting the server|Server-Startup]].
