@@ -7,6 +7,12 @@ The two components are not tightly integrated. The client application can consum
 
 For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
+## Installation instructions
+
+* [[Installation on Mac|Mac-Install]]
+* [[Installation on Ubuntu|Ubuntu-Install]]
+* [[Installation without Salt|No-Salt-Install]]
+
 ## Server documentation
 
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
