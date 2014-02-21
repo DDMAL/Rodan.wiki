@@ -152,21 +152,6 @@ Follow the instructions on https://github.com/DDMAL/libmei to download and insta
 On Mac, run nib2cib (comes with Cappuccino) on the .cib files in $RODAN_HOME/client/Rodan/Resources. This does not work on Linux; copy the files to a Mac, run the program, and then copy them back.
 
 
-Running Rodan
---------------
+##Starting the server
 
-From $RODAN_HOME, make sure to activate the virtual environment:
-
-    $> source rodan_env/bin/activate
-
-Next, start the server:
-
-    $> python manage.py runserver_plus
-
-([`runserver_plus`](http://pythonhosted.org/django-extensions/runserver_plus.html) is installed via the Django-extensions module, and has several advantages over the "regular" Django `runserver` command.)
-
-Next, start celery:
-
-    $> python manage.py celery worker --loglevel=info -E
-
-Open your browser and open `http://localhost:8000` to test your install.
+Everything should now be installed! Go [[here|Server-Startup]] for instructions on starting the server.
