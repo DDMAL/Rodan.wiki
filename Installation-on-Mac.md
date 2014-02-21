@@ -1,19 +1,14 @@
 ## Salt-Minion and various dependencies.
 * Follow http://docs.saltstack.com/topics/installation/osx.html. 
-
-** We recommend using python and zmq installed via homebrew so that your account owns all the files involved.
+* We recommend using python and zmq installed via homebrew so that your account owns all the files involved.
 * Install dependencies and run <code>pip install salt</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
 
-2) On both OSes: 
--Make sure that the file (/etc/salt/minion) exists. If it does not, grab an example configuration file from (http://docs.saltstack.com/ref/configuration/minion.html).
--Open /etc/salt/minion, uncomment the "master:" line (about 10th line of the file) and replace it with (master: 132.206.14.141) or whatever the master's IP is. I don't forsee it changing, but you can ssh in as the user (ddmaluser) to check.
+### Salt Configuration
+* Make sure that the file <code>/etc/salt/minion</code> exists. If it does not, grab an example configuration file from <code>http://docs.saltstack.com/ref/configuration/minion.html</code>.
+* Open <code>/etc/salt/minion</code>, uncomment the "master:" line (about 10th line of the file) and replace it with <code>master: 132.206.14.141</code> or whatever the master's current IP is. I don't forsee it changing, but you can ssh in as the user <code>ddmaluser</code> to check.
 
-3) On Ubuntu:
--Stop the salt-minion daemon using (sudo service salt-minion stop).
--Restart it manually in command-line to get debug statements using (sudo salt-minion --log-level=debug).
-
-On Mac:
--Enter (sudo salt-minion --log-level=debug) in the command line to get debug statements.
+### Starting Salt
+* Enter <code>sudo salt-minion --log-level=debug</code> in a new Terminal tab to get debug statements.
 
 Starting the salt-minion with the master IP in its conf file will immediately send an authentication request to the master to let it know that a new machine is listening.
 
