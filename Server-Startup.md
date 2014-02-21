@@ -1,5 +1,3 @@
-Running Rodan
---------------
 
 From $RODAN_HOME, make sure to activate the virtual environment:
 
