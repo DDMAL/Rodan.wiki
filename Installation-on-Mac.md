@@ -1,16 +1,18 @@
 ## Installing Rodan
-Clone a copy of the git repository while in `/opt/`. If done correctly, `/opt/rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into /opt/rodan/client and a few other directories should follow suit.
+Clone a copy of the git repository while in `/opt/`. If done correctly, `/opt/rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into `/opt/rodan/client` and a few other directories should follow suit. To perform a recursive clone:
+
+`git clone --recursive git@github.com:DDMAL/Rodan.git rodan`
 
 ## RabbitMQ
-Rodan uses Celery for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
+Rodan uses Celery for performing all workflow operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
 
 ## Salt-Minion and various dependencies
-* Follow http://docs.saltstack.com/topics/installation/osx.html. 
+* Follow `http://docs.saltstack.com/topics/installation/osx.html`. 
 * We recommend using python and zmq installed via homebrew so that your account owns all the files involved.
 * Install dependencies and run <code>pip install salt</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
 
 ### Salt configuration
-* Make sure that the file <code>/etc/salt/minion</code> exists. If it does not, grab an example configuration file from <code>http://docs.saltstack.com/ref/configuration/examples.html#configuration-examples-minion</code> - more information on the syntax, if you're curious, is available at <code>http://docs.saltstack.com/ref/configuration/minion.html</code>.
+* Make sure that the file `/etc/salt/minion` exists. If it does not, grab an example configuration file from <code>http://docs.saltstack.com/ref/configuration/examples.html#configuration-examples-minion</code> - more information on the syntax, if you're curious, is available at <code>http://docs.saltstack.com/ref/configuration/minion.html</code>.
 * Open <code>/etc/salt/minion</code>, uncomment the "master:" line (about 10th line of the file) and replace it with <code>master: 132.206.14.141</code> or whatever the master's current IP is. I don't forsee it changing, but you can ssh in as the user <code>ddmaluser</code> to check.
 
 ### Starting Salt-Minion
