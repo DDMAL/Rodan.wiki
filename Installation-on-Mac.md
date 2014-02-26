@@ -1,5 +1,5 @@
 ## Installing Rodan
-Clone a copy of the git repository while in <code>/opt/</code>. If done correctly, /opt/rodan/manage.py should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into /opt/rodan/client and a few other directories should follow suit.
+Clone a copy of the git repository while in `/opt/`. If done correctly, `/opt/rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into /opt/rodan/client and a few other directories should follow suit.
 
 ## RabbitMQ
 Rodan uses Celery for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
