@@ -56,7 +56,7 @@ $ python /opt/rodan/manage.py syncdb
 (this creates database entries for the default Django applications)
 $ python /opt/rodan/manage.py schemamigration --initial rodan
 (this creates a specification for the Rodan-specific tables)
-$ python /opt/rodan/manage.py migrate rodan
+$ python /opt/rodan/manage.py migrate
 (this imports that specification)
 ```
 
