@@ -84,5 +84,5 @@ $ python /opt/rodan/manage.py migrate
 ```
 
 ##Second Salt script
-* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
+* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
 * Everything should be in order now! Proceed on to the [[instructions for starting the server|Server-Startup]].
