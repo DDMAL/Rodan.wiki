@@ -86,7 +86,8 @@ $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 
 ### Django DB prep
 * Django is our webserver! Our webserver needs a database to store the information in, and Django defaults to SQLite for database management. We recommend using PostgreSQL - if you do not have it on your computer yet, run <code>brew install postgresql</code> and install. Create a user and password that you are okay storing in plaintext (something like 'ddmal' or 'rodan' is fine for the password), create a database for Rodan (name is arbitrary), and start the server.
-* Open <code>$DEV_FOLDER/rodan/rodan/settings_production.py</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
+* Open <code>$DEV_FOLDER/rodan/rodan/settings_production.py.example</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
+* Copy (cp origin destination) this file to <code>$DEV_FOLDER/rodan/rodan/settings_production.py</code> (removing the <code>.example</code> at the end)
 * On the minion, run:
 ```
 $ source $DEV_FOLDER/rodan/rodan_env/bin/activate
