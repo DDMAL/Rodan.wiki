@@ -7,7 +7,8 @@ Clone a copy of the git repository while in `/opt/`. If done correctly, `/opt/ro
 Rodan uses Celery for performing all workflow operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
 
 ## Salt-Minion and various dependencies
-* There are installation instructions available at `http://docs.saltstack.com/topics/installation/osx.html`, but these seem to not work recently as saltstack seems to have been removed from Homebrew. That in mind...
+* Salt is an open-source remote access program. Sending one command to a properly-designed Salt Master (read: server) can send the same command out to a certain batch of Salt Minions (read: clients) to remotely install or execute the command on all the machines. We use the "script" functionality where a bunch of pre-written commands can be sent in sequence to a set of minions; it just so happens that we'll be sending them to one minion at a time, but it makes your life a lot easier.
+* There are installation instructions for Salt itself available at `http://docs.saltstack.com/topics/installation/osx.html`, but these seem to not work recently as saltstack seems to have been removed from Homebrew. That in mind...
 * Install python, zmq, and swig using Homebrew (order may be important). If you're using a lab machine, Python may already be installed using Homebrew; speak to either Andrew to make sure you transfer ownership correctly. Install zmq using `brew install zeromq --with-python`. Install swig with `brew install swig`.
 * Install dependencies and run <code>pip install salt==0.16.0</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
 
@@ -19,6 +20,7 @@ Rodan uses Celery for performing all workflow operations. Celery uses the Rabbit
 ### Starting Salt-Minion
 * Enter <code>sudo salt-minion --log-level=debug</code> in a new Terminal tab to get debug statements.
 Starting the salt-minion with the master IP in its conf file will immediately send an authentication request to the master to let it know that a new machine is listening.
+* If this spits out an error about salt-minion not being found, that just means that salt-minion wasn't in your $PATH variable and Terminal couldn't find it. Good news is that it should exist - run <code>sudo /usr/local/share/python/salt-minion --log-level=debug</code> instead and you should be in business.
 
 ### Acknowledging the minion and starting the first step
 * SSH into the master (account name is <code>ddmaluser</code>, ask someone for the password) and run the following commands:
@@ -39,7 +41,7 @@ $ sudo salt '(name)' state.sls stepOne(your username)
 ```
 The final command should look relatively like <code>sudo salt 'Jellyroll.local' state.sls stepOneahorwitz</code> - note that the parentheses are removed.
 
-This step takes a little bit.
+Twiddle your thumbs for a little bit here.
 
 ## Between the Salt files
 After stepOne.sls has finished running, there are two things that could happen:
@@ -55,11 +57,12 @@ Salt has to install most of these programs/libraries as root, so right now root 
 * <code>sudo chown -R ____ /opt</code> to get the entire directory to your personal account (replace ____ with your account name), and the rest of these commands should run fine. The -R (recursive) tag is case-sensitive.
 
 ### Cappuccino install
-* On the minion, manually run <code>/opt/cappuccino/bootstrap.sh</code> and follow instructions on <code>http://www.cappuccino-project.org/learn/build-source.html</code>. Installing using the default commands should work. 
+* Cappuccino is what our client is designed with. Put short, it's an interface between Objective-C and Javascript that allows for some really cool functionality on webpages.
+* To install, on the minion, manually run <code>/opt/cappuccino/bootstrap.sh --clone-http --github-ref MASTER</code> and follow instructions on <code>http://www.cappuccino-project.org/learn/build-source.html</code>. Installing using the default commands should work. 
 * Run the <code>source ____</code> command that appears slightly above the NOTE: at the end of execution.
 
 ### Virtualenv creation
-For some reason, Salt can not create virtual environments on Mac. So...
+If you've never worked with one before, a virtual environment can be described as a Python sandbox - activating the virtual environment overrides your default Python commands and lets you install extra/different/newer modules without affecting the system Python. For some reason, Salt can not create virtual environments on Mac. So...
 * Run <code>pip install virtualenv</code> and make sure you have the program.
 * Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment. (name is imperative as the second Salt script depends on it)
 * Activate the virtual environment by running <code>source rodan_env/bin/activate</code> from the Rodan home directory.
@@ -72,14 +75,14 @@ $> No distributions at all found for background-estimation==2.2.0pre2 (from -r r
 $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 ```
 
-* PIP was not able to install a package because it does not know where to access it. To bypass the installation of this requirement, edit /opt/Rodan/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
+* PIP was not able to install a package because it does not know where to download it from; this is because our custom packages are not in Python's databases. To bypass the installation of this requirement, edit /opt/Rodan/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
 
 * There is a version automatically pulled from the Salt-Master server at /opt/requirements.txt, but it could be out of date; use this or the hashmarks from this at your own risk.
 
-* This step takes a little bit.
+* Twiddle your thumbs for a bit longer this time, but you at least get to watch it happen.
 
 ### Django DB prep
-* Django defaults to SQLite for database management. We recommend using PostgreSQL - if you do not have it on your computer yet, run <code>brew install postgresql</code> and install. Create a user and password that you are okay storing in plaintext (something like 'ddmal' or 'rodan' is fine), create a database for Rodan (name is arbitrary), and start the server.
+* Django is our webserver! Our webserver needs a database to store the information in, and Django defaults to SQLite for database management. We recommend using PostgreSQL - if you do not have it on your computer yet, run <code>brew install postgresql</code> and install. Create a user and password that you are okay storing in plaintext (something like 'ddmal' or 'rodan' is fine for the password), create a database for Rodan (name is arbitrary), and start the server.
 * Open <code>/opt/rodan/rodan/settings_production.py</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
 * On the minion, run:
 ```
@@ -94,5 +97,6 @@ $ python /opt/rodan/manage.py migrate
 ```
 
 ##Second Salt script
-* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight; either way, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again and ask me what went wrong. 
+* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight. 
+* The results will be similar to stepOne and may appear blank. You can do the same things as before to check the success, and if the server doesn't start in the next steps, try rerunning it and see what it says. If you do get results, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again with the output and ask me what went wrong. 
 * Everything should be in order now! Proceed on to the [[instructions for starting the server|Server-Startup]].
