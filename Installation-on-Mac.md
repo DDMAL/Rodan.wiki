@@ -7,9 +7,9 @@ Clone a copy of the git repository while in `/opt/`. If done correctly, `/opt/ro
 Rodan uses Celery for performing all workflow operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
 
 ## Salt-Minion and various dependencies
-* Follow `http://docs.saltstack.com/topics/installation/osx.html`. 
-* We recommend using python and zmq installed via homebrew so that your account owns all the files involved.
-* Install dependencies and run <code>pip install salt</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
+* There are installation instructions available at `http://docs.saltstack.com/topics/installation/osx.html`, but these seem to not work recently as saltstack seems to have been removed from Homebrew. That in mind...
+* Install python, zmq, and swig using Homebrew (order may be important). If you're using a lab machine, Python may already be installed using Homebrew; speak to either Andrew to make sure you transfer ownership correctly. Install zmq using `brew install zeromq --with-python`. Install swig with `brew install swig`.
+* Install dependencies and run <code>pip install salt==0.16.0</code> to get both the Salt-Master and Salt-Minion packages. You will not need Salt-Master, but there's no way to only install minion.
 
 ### Salt configuration
 * Make sure that the file `/etc/salt/minion` exists. If it does not, grab a minion example configuration file from <code>http://docs.saltstack.com/ref/configuration/examples.html#configuration-examples-minion</code> - more information on the syntax, if you're curious, is available at <code>http://docs.saltstack.com/ref/configuration/minion.html</code>.
