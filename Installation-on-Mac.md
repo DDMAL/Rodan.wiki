@@ -22,7 +22,7 @@ Starting the salt-minion with the master IP in its conf file will immediately se
 * If this spits out an error about salt-minion not being found, that just means that salt-minion wasn't in your $PATH variable and Terminal couldn't find it. Good news is that it should exist - run <code>sudo /usr/local/share/python/salt-minion --log-level=debug</code> instead and you should be in business.
 
 ### Acknowledging the minion and starting the first step
-* SSH into the master (account name is <code>ddmaluser</code>, ask someone for the password) and run the following commands:
+* SSH into the master (132.206.14.141, account name is <code>ddmaluser</code>, ask someone for the password) and run the following commands:
 
 ```
 $ sudo service salt-master status
