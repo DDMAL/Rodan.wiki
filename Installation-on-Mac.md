@@ -15,7 +15,6 @@ Rodan uses Celery for performing all workflow operations. Celery uses the Rabbit
 ### Salt configuration
 * Make sure that the file `/etc/salt/minion` exists. If it does not, create it and insert the line <code>master: 132.206.14.141</code> (or whatever the master's current IP is).
   * You may need to sudo this command.
-* The old instructions here used to tell you to grab a minion example configuration file from <code>http://docs.saltstack.com/ref/configuration/examples.html#configuration-examples-minion</code>. This file seems to not work with Salt anymore and we're not sure why. If you do download a full one (or if we need to change the config for any reason), simply uncomment the "master:" line (about 10th line of the file) and replace it with the same info above.
 
 ### Starting Salt-Minion
 * Enter <code>sudo salt-minion --log-level=debug</code> in a new Terminal tab to get debug statements.
