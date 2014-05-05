@@ -54,9 +54,7 @@ After stepOne.sls has finished running, there are two things that could happen:
 If none failed, the reason why this is in two chunks is that Salt can not handle interactive bash scripts. There are a few that you need to take care of, but first...
 
 ### chown
-This may not be necessary anymore. An older version of this script installed everything to /opt/, where on Mac, any new files default to being owned by root. Run <code>ls -laR $DEV_FOLDER | grep root</code> and see if anything pops up - this will filter out any files under your dev folder that are still owned by root. If nothing is, you're all set.
-* If files are owned by root and are ones relevant to this installation, <code>sudo chown -R ____ $DEV_FOLDER</code> to get the entire directory to your personal account (replace ____ with your account name), and the rest of these commands should run fine. The -R (recursive) tag is case-sensitive. 
-* If there are other files in your development folder that should be owned by root, execute the same command in the subdirectories you want to change.
+* Run `sudo chown -R (your username):staff *` on the directory on your machine where you had the Salt system install the dependencies. This will fix any files that may have been owned by root.
 
 ### Cappuccino install
 * Cappuccino is what our client is designed with. Put short, it's an interface between Objective-C and Javascript that allows for some really cool functionality on webpages.
@@ -67,7 +65,7 @@ This may not be necessary anymore. An older version of this script installed eve
 If you've never worked with one before, a virtual environment can be described as a Python sandbox - activating the virtual environment overrides your default Python commands and lets you install extra/different/newer modules without affecting the system Python. For some reason, Salt can not create virtual environments on Mac. So...
 * Run <code>pip install virtualenv</code> and make sure you have the program.
 * Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment. (name is imperative as the second Salt script depends on it)
-* Activate the virtual environment by running <code>source $DEV_FOLDER/rodan/rodan_env/bin/activate</code> from the Rodan home directory.
+* Activate the virtual environment by running <code>source $DEV_FOLDER/rodan_env/bin/activate</code> from the Rodan home directory.
 * Run <code>pip install -r requirements.txt</code> from $DEV_FOLDER/rodan. You will receive a few notices that looks like this:
 
 ```
