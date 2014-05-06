@@ -1,5 +1,5 @@
 ## Installing Rodan
-Clone a copy of the git repository in your desired folder. For the rest of these instructions, "your desired folder" will be referred to by $DEV_FOLDER. If done correctly, `$DEV_FOLDER/rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into `$DEV_FOLDER/rodan/client` and a few other directories should follow suit. To perform a recursive clone:
+Clone a copy of the git repository in your desired folder. For the rest of these instructions, "your desired folder" will be referred to by $DEV_FOLDER. If done correctly, `$DEV_FOLDER/Rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into `$DEV_FOLDER/Rodan/client` and a few other directories should follow suit. To perform a recursive clone:
 
 `git clone --recursive git@github.com:DDMAL/Rodan.git Rodan`
 
@@ -66,7 +66,7 @@ If you've never worked with one before, a virtual environment can be described a
 * Run <code>pip install virtualenv</code> and make sure you have the program.
 * Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment. (name is imperative as the second Salt script depends on it)
 * Activate the virtual environment by running <code>source $DEV_FOLDER/rodan_env/bin/activate</code> from the Rodan home directory.
-* Run <code>pip install -r requirements.txt</code> from $DEV_FOLDER/rodan. You will receive a few notices that looks like this:
+* Run <code>pip install -r requirements.txt</code> from $DEV_FOLDER/Rodan. You will receive a few notices that looks like this:
 
 ```
 $> Downloading/unpacking background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
@@ -75,7 +75,7 @@ $> No distributions at all found for background-estimation==2.2.0pre2 (from -r r
 $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 ```
 
-* PIP was not able to install a package because it does not know where to download it from; this is because our custom packages are not in Python's databases. To bypass the installation of this requirement, edit $DEV_FOLDER/rodan/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
+* PIP was not able to install a package because it does not know where to download it from; this is because our custom packages are not in Python's databases. To bypass the installation of this requirement, edit $DEV_FOLDER/Rodan/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
 
 * There is a version automatically pulled from the Salt-Master server at $DEV_FOLDER/requirements.txt, but it could be out of date; use this or the hashmarks from this at your own risk.
 
@@ -83,17 +83,17 @@ $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 
 ### Django DB prep
 * Django is our webserver! Our webserver needs a database to store the information in, and Django defaults to SQLite for database management. We recommend using PostgreSQL - if you do not have it on your computer yet, run <code>brew install postgresql</code> and install. Create a user and password that you are okay storing in plaintext (something like 'ddmal' or 'rodan' is fine for the password), create a database for Rodan (name is arbitrary), and start the server.
-* Open <code>$DEV_FOLDER/rodan/rodan/settings_production.py.example</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
-* Copy (cp origin destination) this file to <code>$DEV_FOLDER/rodan/rodan/settings_production.py</code> (removing the <code>.example</code> at the end)
+* Open <code>$DEV_FOLDER/Rodan/rodan/settings_production.py.example</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
+* Copy (cp origin destination) this file to <code>$DEV_FOLDER/Rodan/rodan/settings_production.py</code> (removing the <code>.example</code> at the end)
 * On the minion, run:
 ```
-$ source $DEV_FOLDER/rodan/rodan_env/bin/activate
+$ source $DEV_FOLDER/Rodan/rodan_env/bin/activate
 (this turns on the virtual environment you created)
-$ python $DEV_FOLDER/rodan/manage.py syncdb
+$ python $DEV_FOLDER/Rodan/manage.py syncdb
 (this creates database entries for the default Django applications)
-$ python $DEV_FOLDER/rodan/manage.py schemamigration --initial rodan
+$ python $DEV_FOLDER/Rodan/manage.py schemamigration --initial rodan
 (this creates a specification for the Rodan-specific tables)
-$ python $DEV_FOLDER/rodan/manage.py migrate
+$ python $DEV_FOLDER/Rodan/manage.py migrate
 (this imports that specification)
 ```
 
