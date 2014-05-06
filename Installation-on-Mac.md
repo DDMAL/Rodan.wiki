@@ -42,6 +42,8 @@ The renamer command should look like <code>sudo python saltRenamer.py ahorwitz /
 
 The state.sls command should look like <code>sudo salt 'Jellyroll.local' state.sls stepOneahorwitz</code> - note that the parentheses are removed.
 
+Keep the salt-minion window open while you run this. If nothing starts moving on the minion screen (a lot of stuff will pop up almost immediately), make sure no one else is using the master currently, then restart the master by entering `sudo service salt-master restart`. 
+
 Twiddle your thumbs for a little bit here.
 
 ## Between the Salt files
