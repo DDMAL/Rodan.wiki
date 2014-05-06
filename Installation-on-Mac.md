@@ -1,7 +1,7 @@
 ## Installing Rodan
 Clone a copy of the git repository in your desired folder. For the rest of these instructions, "your desired folder" will be referred to by $DEV_FOLDER. If done correctly, `$DEV_FOLDER/rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into `$DEV_FOLDER/rodan/client` and a few other directories should follow suit. To perform a recursive clone:
 
-`git clone --recursive git@github.com:DDMAL/Rodan.git rodan`
+`git clone --recursive git@github.com:DDMAL/Rodan.git Rodan`
 
 ## RabbitMQ
 Rodan uses Celery for performing all workflow operations. Celery uses the RabbitMQ back-end for message passing. Visit <code>http://www.rabbitmq.com/download.html</code> for instructions on installation.
