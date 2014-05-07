@@ -68,7 +68,7 @@ If you've never worked with one before, a virtual environment can be described a
 * Run <code>pip install virtualenv</code> and make sure you have the program.
 * Run <code>virtualenv rodan_env</code> from the Rodan home directory to create the virtual environment. (name is imperative as the second Salt script depends on it)
 * Activate the virtual environment by running <code>source $DEV_FOLDER/rodan_env/bin/activate</code> from the Rodan home directory.
-* Run <code>pip install -r requirements.txt</code> from $DEV_FOLDER/Rodan. You will receive a few notices that looks like this:
+* Run <code>pip install -r requirements.txt</code> from $DEV_FOLDER/Rodan. You may receive a few notices that look like this:
 
 ```
 $> Downloading/unpacking background-estimation==2.2.0pre2 (from -r requirements.txt (line 12))
@@ -79,14 +79,14 @@ $> Storing complete log in /Users/$YOUR_HOME/.pip/pip.log
 
 * PIP was not able to install a package because it does not know where to download it from; this is because our custom packages are not in Python's databases. To bypass the installation of this requirement, edit $DEV_FOLDER/Rodan/requirements.txt and comment out (#) the line with the requirement and rerun the PIP install. This will happen for multiple packages. 
 
-* There is a version automatically pulled from the Salt-Master server at $DEV_FOLDER/requirements.txt, but it could be out of date; use this or the hashmarks from this at your own risk.
+* There is a version automatically pulled from the Salt-Master server at $DEV_FOLDER/requirements.txt, but it is likely out of date; use this or the hashmarks from this at your own risk.
 
 * Twiddle your thumbs for a bit longer this time, but you at least get to watch it happen.
 
 ### Django DB prep
 * Django is our webserver! Our webserver needs a database to store the information in, and Django defaults to SQLite for database management. We recommend using PostgreSQL - if you do not have it on your computer yet, run <code>brew install postgresql</code> and install. Create a user and password that you are okay storing in plaintext (something like 'ddmal' or 'rodan' is fine for the password), create a database for Rodan (name is arbitrary), and start the server.
 * Open <code>$DEV_FOLDER/Rodan/rodan/settings_production.py.example</code> with your favorite editor and change the SQLite reference under the "DATABASES" heading to the appropriate final extension. Name should be the name of the database, user and password should be the pair from above (in plaintext!), and host and port should not need to be changed for PostgreSQL. Uncomment these four lines.
-* Copy (cp origin destination) this file to <code>$DEV_FOLDER/Rodan/rodan/settings_production.py</code> (removing the <code>.example</code> at the end)
+* Copy (`cp (origin) (destination)`) this file to <code>$DEV_FOLDER/Rodan/rodan/settings_production.py</code> (removing the <code>.example</code> at the end)
 * On the minion, run:
 ```
 $ source $DEV_FOLDER/Rodan/rodan_env/bin/activate
@@ -100,7 +100,7 @@ $ python $DEV_FOLDER/Rodan/manage.py migrate
 ```
 
 ##Second Salt script
-* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step. Feel free to let it sit overnight. 
+* On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step.
 * The results will be similar to stepOne and may appear blank. You can do the same things as before to check the success, and if the server doesn't start in the next steps, try rerunning it and see what it says. If you do get results, you'll see the same "Summary:Succeeded/Failed" output; if failed is 0, proceed, otherwise frantically email me again with the output and ask me what went wrong. 
 * Everything should be in order now! Proceed on to the [[instructions for starting the server|Server-Startup]].
 * Once you're sure the server started up correctly, be a dear and delete your custom stepOne/stepTwo files so that directory stays neat for future users. Make sure you don't delete the originals though.
