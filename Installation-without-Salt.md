@@ -100,16 +100,6 @@ Next, you must create a symlink between the Rodan client and the Django server. 
 
 Once this is done, we must install Ratatosk.
 
-#### Ratatosk
-
-[Ratatosk](https://github.com/wireload/Ratatosk) helps Cappuccino work with RESTful APIs.  You should refer to the online documentation regarding installation.  It usually is simply the following:
-
-    $> cd $RODAN_HOME/client/Rodan/Frameworks/
-    $> rm -Rf Ratatosk
-    $> git clone git://github.com/wireload/Ratatosk.git
-
-Note: when cloning Rodan recursively from Git, the Ratatosk submodule clone fails.  This populates the `Ratatosk` directory with a `.git` file.  In order to do a clean clone, we must remove (`rm -Rf Ratatosk`) before cloning.
-
 ### Gamera
 
 Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, install it with the following command:
