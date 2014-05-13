@@ -1,15 +1,26 @@
 Building Rodan
 --------------
 
-You should check out the latest version from GitHub.  Make sure to do a recursive clone. In these instructions, $RODAN_HOME is the directory where you have checked out the Rodan source code.
+### Assumptions
+These instructions assume the following:
+
+* you have **sudo** access to your machine
+* Python has been installed (ideally with the latest version BELOW 3)
+
+### Get the Rodan source
+You should check out the latest version from GitHub.  Make sure to do a recursive clone. 
+
+    $> git clone --recursive https://github.com/DDMAL/Rodan.git
+
+In these instructions, $RODAN_HOME is the directory where you have checked out the Rodan source code.
+
+### Install RabbitMQ
 
 Rodan uses [Celery](http://www.celeryproject.org) for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. You should follow the [instructions for installing RabbitMQ on your machine](http://www.rabbitmq.com/download.html).
 
-### Python Server
+### Create a Python virtual environment
 
-We're using [virtualenv](http://www.virtualenv.org/en/latest/) to manage the server environment.
-
-to install it:
+We're using [virtualenv](http://www.virtualenv.org/en/latest/) to manage the server environment.  (A virtual environment allows you to have multiple Python "environments" on the same machine.  For more info, visit the [virtualenv homepage](http://virtualenv.readthedocs.org/en/latest/)).
 
     $> sudo pip install virtualenv
 
