@@ -51,13 +51,8 @@ When this installs successfully, you should edit the `$RODAN_HOME/rodan/settings
 
 Once you have verified your settings, you can sync the Rodan models with the database. Since we are using the [South](http://south.aeracode.org) module for migrations, this is slightly different than "regular" Django.  From $RODAN_HOME:
 
-    $> python manage.py syncdb
+    $> python manage.py makemigrations
     $> python manage.py migrate
-
-If you run into errors about database key dependencies you can migrate two of the apps individually.
-
-    $> python manage.py migrate djcelery
-    $> python manage.py migrate rodan
 
 ### Celery Queue
 
@@ -97,8 +92,6 @@ Next, you must create a symlink between the Rodan client and the Django server. 
 
     $> cd $RODAN_HOME/rodan/static
     $> ln -s ../../client/Rodan .
-
-Once this is done, we must install Ratatosk.
 
 ### Gamera
 
