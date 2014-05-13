@@ -24,17 +24,20 @@ We're using [virtualenv](http://www.virtualenv.org/en/latest/) to manage the ser
 
     $> sudo pip install virtualenv
 
-Create a virtual environment:
+Create a virtual environment.
 
-In $RODAN_HOME, run
-
+    $> cd $RODAN_HOME
     $> virtualenv --no-site-packages rodan_env
 
-Activate your virtual environment:
+We just created a virtual environment - **rodan_env** is the directory in which all our Python modules we install will reside (but not our source).  The parameter **--no-site-packages** means that we did not wish to install anything at this time (but we will in a moment). 
+
+### Activate virtual environment and install requirements
+
+Activate your virtual environment.
 
     $> source rodan_env/bin/activate
 
-Install all the dependencies:
+Install all the dependencies.
 
     $> pip install -r requirements.txt
 
