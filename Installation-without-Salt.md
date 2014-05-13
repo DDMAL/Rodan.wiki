@@ -75,11 +75,11 @@ Which follows the pattern:
 The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation:
 
     $> git clone git://github.com/cappuccino/cappuccino.git
-    $> ulimit -n 1024
     $> cd cappuccino
-    $> jake sudo-install
+    $> ./bootstrap.sh
+    $> jake install
 
-This (1) grabs the source from Cappuccinos Git repo, (2) increases the number of open resources we will allow to 1024, and finally (3) does an Obj-J "make" and install on cappuccino.  Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
+Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
 
 After Cappuccino is installed, you must link the compiled Frameworks into the Rodan client:
 
