@@ -1,11 +1,20 @@
-Building Rodan
+Prerequisites
 --------------
 
 ### Assumptions
 These instructions assume the following:
 
 * you have **sudo** access to your machine
-* Python has been installed (ideally with the latest version BELOW 3)
+* Python has been installed (ideally with the latest version BELOW 3).
+
+### Notes
+
+* If you are using a Mac and wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
+
+     $> brew install postgresql
+
+Building Rodan
+--------------
 
 ### Get the Rodan source
 You should check out the latest version from GitHub.  Make sure to do a recursive clone. 
