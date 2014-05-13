@@ -38,11 +38,11 @@ Create a virtual environment.
     $> cd $RODAN_HOME
     $> virtualenv --no-site-packages rodan_env
 
-We just created a virtual environment - **rodan_env** is the directory in which all our Python modules we install will reside (but not our source).  The parameter **--no-site-packages** means that we did not wish to install anything at this time (but we will in a moment). 
+(Note: from now on, we'll assume we're in $RODAN_HOME.)
+
+We just created a virtual environment - `rodan_env` is the directory in which all our Python modules we install will reside (but not our source).  The parameter `--no-site-packages` means that we did not wish to install anything at this time (but we will in a moment). 
 
 ### Activate virtual environment
-
-Activate your virtual environment.
 
     $> source rodan_env/bin/activate
 
@@ -50,15 +50,23 @@ Note that your prompt looks like the following:
     
     (rodan_env)$>
 
+Whatever Python modules are installed from now on will only be available while in this virtual environment.  (To exit your virtual environment, simply use the command `deactivate`.)
+
 ### Install dependencies
 
 Install all the dependencies.
 
     (rodan_env)$> pip install -r requirements.txt
 
+`pip` is a Python program that lets you install Python modules with (relative) ease.  The contents of `requirements.txt` contain all the Python modules we can install using `pip`.
+
 ### Write settings file
 
-When this installs successfully, you should edit the `$RODAN_HOME/rodan/settings_production.py` file to correspond with your environment. For beginning development, the default sqlite3 database settings should be fine; however, you may wish to move to a more complete database system like Postgresql.  sqlite3 settings will look like this:
+The Rodan source comes with an example settings file called `settings_production.py.example`.  First, make a copy of this file as `settings_production.py`.
+
+    (rodan_env)$> cp rodan/settings_production.py.example rodan/settings_production.py
+
+You should edit the `rodan/settings_production.py` file to correspond with your environment. For beginning development, the default sqlite3 database settings should be fine; however, you may wish to move to a more complete database system like Postgresql.  sqlite3 settings will look like this:
 
     $>DATABASES = {
     $>    'default': {
@@ -71,10 +79,10 @@ When this installs successfully, you should edit the `$RODAN_HOME/rodan/settings
     $>    }
     $>}
 
-Once you have verified your settings, you can sync the Rodan models with the database. Since we are using the [South](http://south.aeracode.org) module for migrations, this is slightly different than "regular" Django.  From $RODAN_HOME:
+Once you have verified your settings, you can sync the Rodan models with the database.
 
-    $> python manage.py makemigrations
-    $> python manage.py migrate
+    (rodan_env)$> python manage.py makemigrations
+    (rodan_env)$> python manage.py migrate
 
 ### Celery Queue
 
