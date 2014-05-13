@@ -9,10 +9,9 @@ These instructions assume the following:
 
 ### Notes
 
-* If you are using a Mac and wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
+If you are using a Mac and wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
 
     $> brew install postgresql
-    $> git clone --recursive https://github.com/DDMAL/Rodan.git
 
 Building Rodan
 --------------
