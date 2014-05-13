@@ -82,7 +82,7 @@ You should edit the `rodan/settings_production.py` file to correspond with your 
 Once you have verified your settings, you can sync the Rodan models with the database.
 
     (rodan_env)$> python manage.py makemigrations
-    (rodan_env)$> python manage.py migrate
+    (rodan_env)$> python manage.py syncdb
 
 ### Celery Queue
 
