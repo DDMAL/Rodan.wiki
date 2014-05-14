@@ -160,6 +160,10 @@ Each module needs to know where the Gamera include files exist in order to build
     (rodan_env)$> cd $HOME/rodan_plugins
     (rodan_env)$> CFLAGS="-I/$HOME/gamera/include" python setup.py install
 
+If compilation fails on Mac OSX Mavericks, try using:
+
+    (rodan_env)$> CFLAGS="-stdlib=libstdc++ -mmacosx-version-min=10.6 -I/$HOME/gamera/include" python setup.py install
+
 which assumes that Gamera was installed in `$HOME/gamera/'.  The install line above should work with all modules.
 
 ### LibMEI
