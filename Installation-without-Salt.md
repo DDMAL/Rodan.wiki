@@ -138,6 +138,13 @@ Next, you must create a symlink between the Rodan client and the Django server. 
 Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, run the install.  (We assume that you downloaded the gamera source to `$HOME/gamera`.)
 
     (rodan_env)$> cd $HOME/gamera
+
+If installing on Mac OSX Mavericks, you may have to do the following if you see a compile error:
+
+    (rodan_env)$> export CFLAGS="-stdlib=libstdc++ -mmacosx-version-min=10.6"
+
+Build then install.
+
     (rodan_env)$> python setup.py install --nowx
 
 This command installs Gamera without the GUI, since we are only interested in the Gamera image processing modules. Once you have installed this, you can install a number of optional Gamera modules.
