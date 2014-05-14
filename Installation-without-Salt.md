@@ -4,7 +4,7 @@ Prerequisites
 ### Assumptions
 These instructions assume the following:
 
-* you have **sudo** access to your machine
+* you have `sudo` access to your machine
 * Python has been installed (ideally with the latest version BELOW 3).
 
 ### Notes
