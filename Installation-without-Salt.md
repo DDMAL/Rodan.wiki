@@ -87,7 +87,7 @@ Once you have verified your settings, you can sync the Rodan models with the dat
 
 When prompted, create a superuser.  Make sure to remember your password!
 
-### Celery Queue
+### Setup Celery Queue
 
 You should set up Celery and RabbitMQ as necessary. If you just want the default account information that comes with Rodan, you should set up RabbitMQ like this:
 
@@ -103,7 +103,7 @@ Which follows the pattern:
 
     amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
 
-### Cappuccino client
+### Install Cappuccino client
 
 The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation (and make sure to respond `yes` or default to the questions asked):
 
@@ -133,29 +133,27 @@ Next, you must create a symlink between the Rodan client and the Django server. 
     (rodan_env)$> cd $RODAN_HOME/rodan/static
     (rodan_env)$> ln -s ../../client/Rodan .
 
-### Gamera
+### Install Gamera
 
 Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, run the install.  (We assume that you downloaded the gamera source to `$HOME/gamera`.)
 
     (rodan_env)$> cd $HOME/gamera
     (rodan_env)$> python setup.py install --nowx
 
-This command installs Gamera without the GUI, since we are only interested in the Gamera image processing modules. Once you have installed this, you can install a number of optional Gamera modules:
+This command installs Gamera without the GUI, since we are only interested in the Gamera image processing modules. Once you have installed this, you can install a number of optional Gamera modules.
 
-#### The Musicstaves toolkit
+* [Musicstaves toolkit](http://gamera.informatik.hsnr.de/addons/musicstaves/) contains a number of functions for working with printed music scores.
+* [Document Preprocessing Toolkits](http://github.com/DDMAL/document-preprocessing-toolkit) are four modules that offer some further document processing functionality.
+* [Rodan plugins module](http://github.com/DDMAL/rodan_plugins) is a set of Gamera plugins that replace built-in Gamera modules to allow them to operate with input/output, rather than modifying an image in-place.
 
-The [Musicstaves toolkit](http://gamera.informatik.hsnr.de/addons/musicstaves/) contains a number of functions for working with printed music scores. To install it you will need to download it and install it within your Rodan virtualenv. If you get an error about a missing header file, you will need to add a CFLAGS option to your installation command that contains a reference to the `includes` folder in your Gamera source. Thus, you might install it like this:
+You will want to download these to your $USER directory and install each individually. In the case of the [Document Preprocessing Toolkits](http://github.com/DDMAL/document-preprocessing-toolkit), there are four separate modules within the toolkit directory.  Install each individually, making sure to install the `lyric_extraction` toolkit LAST (as it depends on the other three modules).
 
-    $> cd $MUSICSTAVES_DOWNLOAD_LOCATION
-    $> CFLAGS="-I/path/to/gamera/gamera/includes" python setup.py install
+Each module needs to know where the Gamera include files exist in order to build, so you will have to define an include path when installing.  For example, when installing the `rodan_plugins', you would do the following:
 
-#### Document Preprocessing Toolkits
+    (rodan_env)$> cd $HOME/rodan_plugins
+    (rodan_env)$> CFLAGS="-I/$HOME/gamera/include" python setup.py install
 
-These are four modules that offer some further document processing functionality. [Check out the code](http://github.com/DDMAL/document-preprocessing-toolkit), and then install each of the four modules individually. You will also likely need to install using the CFLAGS option demonstrated above. You should also make sure you install the `lyric_extraction` module last, since it depends on functions in other modules.
-
-#### Rodan plugins
-
-Finally, you should install the [Rodan plugins module](http://github.com/DDMAL/rodan_plugins), a set of Gamera plugins that replace built-in Gamera modules to allow them to operate with input/output, rather than modifying an image in-place. Install this in the same way as the previous modules.
+which assumes that Gamera was installed in `$HOME/gamera/'.  The install line above should work with all modules.
 
 ### LibMEI
 
