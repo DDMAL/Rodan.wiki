@@ -111,6 +111,12 @@ The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.or
     (rodan_env)$> git clone git://github.com/cappuccino/cappuccino.git
     (rodan_env)$> cd cappuccino
     (rodan_env)$> ./bootstrap.sh
+
+Close and reopen your shell, then runt the install.  Make sure to enter your virtual environment.  (It doesn't really matter for Cappuccino, but we'll need to be in it later.)
+
+    $> cd $HOME
+    $> source $RODAN_HOME/rodan_env/bin/activate
+    (rodan_env)$> cd cappuccino
     (rodan_env)$> jake install
 
 Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
