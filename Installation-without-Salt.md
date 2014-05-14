@@ -9,6 +9,8 @@ These instructions assume the following:
 
 ### Notes
 
+These installation instructions were compiled with a Mac in mind.  For other systems, instructions may vary.
+
 If you are using a Mac and wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
 
     $> brew install postgresql
