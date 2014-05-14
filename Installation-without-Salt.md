@@ -84,15 +84,17 @@ Once you have verified your settings, you can sync the Rodan models with the dat
     (rodan_env)$> python manage.py makemigrations
     (rodan_env)$> python manage.py syncdb
 
+When prompted, create a superuser.  Make sure to remember your password!
+
 ### Celery Queue
 
 You should set up Celery and RabbitMQ as necessary. If you just want the default account information that comes with Rodan, you should set up RabbitMQ like this:
 
-    $> rabbitmqctl add_user rodanuser DDMALrodan
-    $> rabbitmqctl add_vhost DDMAL
-    $> rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
+    (rodan_env)$> rabbitmqctl add_user rodanuser DDMALrodan
+    (rodan_env)$> rabbitmqctl add_vhost DDMAL
+    (rodan_env)$> rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
 
-This corresponds to the following default setting in `settings_production.py`.
+This corresponds to the following default setting in `rodan/settings_production.py`.
 
     BROKER_URL = 'amqp://rodanuser:DDMALrodan@localhost:5672/DDMAL'
 
@@ -104,30 +106,33 @@ Which follows the pattern:
 
 The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation:
 
-    $> git clone git://github.com/cappuccino/cappuccino.git
-    $> cd cappuccino
-    $> ./bootstrap.sh
-    $> jake install
+    (rodan_env)$> git clone git://github.com/cappuccino/cappuccino.git
+    (rodan_env)$> cd cappuccino
+    (rodan_env)$> ./bootstrap.sh
+    (rodan_env)$> jake install
+    (rodan_env)$> cd ..
 
 Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
 
 After Cappuccino is installed, you must link the compiled Frameworks into the Rodan client:
 
-    $> cd $RODAN_HOME/client
-    $> capp gen -l -f Rodan
+    (rodan_env)$> cd client
+    (rodan_env)$> capp gen -l -f Rodan
+    (rodan_env)$> cd ..
 
 This will create symlinks inside of the `Frameworks` folder to the compiled versions of the Cappuccino frameworks.
 
 Next, you must create a symlink between the Rodan client and the Django server. (This is for development; in production, the client interface may be served separately from the Django web application).
 
-    $> cd $RODAN_HOME/rodan/static
-    $> ln -s ../../client/Rodan .
+    (rodan_env)$> cd rodan/static
+    (rodan_env)$> ln -s ../../client/Rodan .
+    (rodan_env)$> cd ../..
 
 ### Gamera
 
 Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, install it with the following command:
 
-    $> python setup.py install --nowx
+    (rodan_env)$> python setup.py install --nowx
 
 This command installs Gamera without the GUI, since we are only interested in the Gamera image processing modules. Once you have installed this, you can install a number of optional Gamera modules:
 
