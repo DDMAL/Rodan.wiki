@@ -17,11 +17,12 @@ Building Rodan
 --------------
 
 ### Get the Rodan source
-You should check out the latest version from GitHub.  Make sure to do a recursive clone. 
+You should check out the latest version from GitHub.  Make sure to do a recursive clone.  We'll assume that your home directory's absolute path is $HOME.
 
+    $> cd $HOME
     $> git clone --recursive https://github.com/DDMAL/Rodan.git
 
-In these instructions, $RODAN_HOME is the directory where you have checked out the Rodan source code.
+In these instructions, $RODAN_HOME is the absolute path where you have checked out the Rodan source code.
 
 ### Install RabbitMQ
 
@@ -106,32 +107,31 @@ Which follows the pattern:
 
 The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation:
 
+    (rodan_env)$> cd $HOME
     (rodan_env)$> git clone git://github.com/cappuccino/cappuccino.git
     (rodan_env)$> cd cappuccino
     (rodan_env)$> ./bootstrap.sh
     (rodan_env)$> jake install
-    (rodan_env)$> cd ..
 
 Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
 
 After Cappuccino is installed, you must link the compiled Frameworks into the Rodan client:
 
-    (rodan_env)$> cd client
+    (rodan_env)$> cd $RODAN_HOME/client
     (rodan_env)$> capp gen -l -f Rodan
-    (rodan_env)$> cd ..
 
 This will create symlinks inside of the `Frameworks` folder to the compiled versions of the Cappuccino frameworks.
 
 Next, you must create a symlink between the Rodan client and the Django server. (This is for development; in production, the client interface may be served separately from the Django web application).
 
-    (rodan_env)$> cd rodan/static
+    (rodan_env)$> cd $RODAN_HOME/rodan/static
     (rodan_env)$> ln -s ../../client/Rodan .
-    (rodan_env)$> cd ../..
 
 ### Gamera
 
-Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, install it with the following command:
+Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, run the install.  (We assume that you downloaded the gamera source to $USER_HOME/gamera.)
 
+    (rodan_env)$> cd $USER_HOME/gamera
     (rodan_env)$> python setup.py install --nowx
 
 This command installs Gamera without the GUI, since we are only interested in the Gamera image processing modules. Once you have installed this, you can install a number of optional Gamera modules:
