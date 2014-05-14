@@ -105,7 +105,7 @@ Which follows the pattern:
 
 ### Cappuccino client
 
-The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation:
+The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation (and make sure to respond `yes` or default to the questions asked):
 
     (rodan_env)$> cd $HOME
     (rodan_env)$> git clone git://github.com/cappuccino/cappuccino.git
