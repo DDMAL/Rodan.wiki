@@ -98,6 +98,11 @@ $ python $DEV_FOLDER/Rodan/manage.py schemamigration --initial rodan
 $ python $DEV_FOLDER/Rodan/manage.py migrate
 (this imports that specification)
 ```
+### CALL HORWITZ OVER TO YOUR MACHINE AT THIS POINT
+If you are the first person to get here, call Horwitz and have him come over to your machine and watch what you're doing.
+
+Install boost using "brew install boost --with-python".
+
 
 ##Second Salt script
 * On the master, run <code>sudo salt '(name from above)' state.sls stepTwo(your username)</code>. This takes a while, usually longer than any other step.
