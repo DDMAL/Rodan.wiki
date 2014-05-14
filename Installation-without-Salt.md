@@ -157,19 +157,9 @@ These are four modules that offer some further document processing functionality
 
 Finally, you should install the [Rodan plugins module](http://github.com/DDMAL/rodan_plugins), a set of Gamera plugins that replace built-in Gamera modules to allow them to operate with input/output, rather than modifying an image in-place. Install this in the same way as the previous modules.
 
-### PyBagIt
-
-The pybagit module is needed for packaging results. Clone it from https://github.com/ahankinson/pybagit to somewhere and run python setup.py install. Make sure you're in the rodan virtual environment.
-
-    $> git clone https://github.com/ahankinson/pybagit
-    $> cd pybagit
-    $> python setup.py install
-
-
 ### LibMEI
 
 Follow the instructions on https://github.com/DDMAL/libmei to download and install the LibMEI suite.
-
 
 ### nib2cib
 
