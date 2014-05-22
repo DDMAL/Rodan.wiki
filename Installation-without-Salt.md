@@ -155,7 +155,7 @@ This command installs Gamera without the GUI, since we are only interested in th
 * [Document Preprocessing Toolkits](http://github.com/DDMAL/document-preprocessing-toolkit) are four modules that offer some further document processing functionality.
 * [Rodan plugins module](http://github.com/DDMAL/rodan_plugins) is a set of Gamera plugins that replace built-in Gamera modules to allow them to operate with input/output, rather than modifying an image in-place.
 
-You will want to download these to your $USER directory and install each individually. In the case of the [Document Preprocessing Toolkits](http://github.com/DDMAL/document-preprocessing-toolkit), there are four separate modules within the toolkit directory.  Install each individually, making sure to install the `lyric_extraction` toolkit LAST (as it depends on the other three modules), but ignore matlab completely.
+You will want to download these to your $HOME directory and install each individually. In the case of the [Document Preprocessing Toolkits](http://github.com/DDMAL/document-preprocessing-toolkit), there are four separate modules within the toolkit directory.  Install each individually, making sure to install the `lyric_extraction` toolkit LAST (as it depends on the other three modules), but ignore matlab completely.
 
 Each module needs to know where the Gamera include files exist in order to build, so you will have to define an include path when installing.  For example, when installing the `rodan_plugins', you would do the following:
 
