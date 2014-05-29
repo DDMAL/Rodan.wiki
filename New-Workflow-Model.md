@@ -13,14 +13,14 @@ This is the CURRENT model:
 ## Jobs and Input/Output Ports
 Originally, `Job.input_types` specified types of image formats that are accepted.  I suggest we change this to `Job.input_ports`.  So, what's an `input_port`?
 
-### `input_port`
+### `input_ports`
 
 An `input_port` is just a tuple that has two things:
 * `resource_type` (type list)
 * `name` (unique to the particular `Job.input_ports` to which it is associated)
 * `multiple` (true|false)
 
-### `output_port`
+### `output_ports`
 
 An `output_port` is similar to an `input_port` (except it's associated with output rather than input...duh).
 
