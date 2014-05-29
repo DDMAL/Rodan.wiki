@@ -37,8 +37,8 @@ For example, in the current model, a `Page` is (somewhat) analogous to a `Resour
 
 When adding a `Resource` to a `Project`, a `resource_type` must be associated with it.  This could be automatically done by Rodan OR manually defined by the user (I think we should offer this option).
 
-
 ## Workflow Execution
+
 
 
 ## Celery
