@@ -45,7 +45,7 @@ When adding a `Resource` to a `Project`, a `resource_type` must be associated wi
 
 An `output_port` is similar to an `input_port`, except that `output_port`s are added to `WorkflowJob`s at the time of a `Workflow`s definition.
 
-[[http://imgur.com/EmEcUdE]]
+((http://imgur.com/EmEcUdE))
 
 ## Workflow Execution
 
