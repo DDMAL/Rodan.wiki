@@ -14,18 +14,29 @@ This is the CURRENT model:
 Originally, `Job.input_types` specified types of image formats that are accepted.  I suggest we change this to `Job.input_ports`.  So, what's an `input_port`?
 
 An `input_port` is just a duple that has two things:
-* resource type
-* name/id (unique to the particular `Job.input_ports` to which it is associated)
+* `resource_type`
+* `id` (unique to the particular `Job.input_ports` to which it is associated)
 
-The name/id is obvious.  The resource type must be one of a pre-defined list that is defined in the workflow system.  For example, this list could include:
+The `id` is obvious.  The `resource_type` must be one of a pre-defined list that is defined in the workflow system.  For example, this list could include:
 
 * XML
 * image file types
 * audio file types
+* JSON
 
-Note that the resource type is merely a label as the workflow system sees it.  That is, an `input_port` doesn't know what an XML file IS; rather, it knows that it needs to intake a resource that is of type XML.
+Note that the `resource_type` is merely.  That is, an `input_port` doesn't know what an XML file IS; rather, it knows that it needs to intake a resource that is of type XML.
 
-Since we have resource types, we must have resources!  
+Since we have `resource_type`s, we must have resources!  What's a resource?
+
+A `Resource` would be any file that a `RunJob` can input or output.  `Resource`s have:
+
+* `resource_type`
+* `uuid`
+
+For example, in the current model, a `Page` is (somewhat) analogous to a `Resource`.  For the new model, we can move beyond simple image files as `Resource`s (although I imagine the bulk of our work will be done with images, naturally).
+
+When adding a `Resource` to a `Project`, a `resource_type` must be associated with it.  This could be automatically done by Rodan OR manually defined by the user (I think we should offer this option).
+
 
 ## Workflow Execution
 
