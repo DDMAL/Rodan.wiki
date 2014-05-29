@@ -52,7 +52,7 @@ When adding a `Resource` to a `Project`, a `resource_type` must be associated wi
 
 ![Example Jobs](images/jobs.jpg)
 
-
+![Example Workflow](images/workflow.jpg)
 
 ## Workflow Execution
 
