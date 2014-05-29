@@ -15,11 +15,20 @@ Originally, `Job.input_types` specified types of image formats that are accepted
 
 ### `input_port`
 
-An `input_port` is just a duple that has two things:
-* `resource_type`
-* `id` (unique to the particular `Job.input_ports` to which it is associated)
+An `input_port` is just a tuple that has two things:
+* `resource_type` (type list)
+* `name` (unique to the particular `Job.input_ports` to which it is associated)
+* `multiple` (true|false)
 
-The `id` is obvious.  The `resource_type` must be one of a pre-defined list that is defined in the workflow system.  For example, this list could include:
+### `output_port`
+
+An `output_port` is similar to an `input_port` (except it's associated with output rather than input...duh).
+
+* `resource_type` (type list)
+* `name` (unique to the particular `Job.input_ports` to which it is associated)
+* `multiple` (true|false)
+
+The `name` is obvious.  The `resource_type` must be one of a pre-defined list that is defined in the workflow system.  For example, this list could include:
 
 * XML
 * image file types
@@ -28,7 +37,7 @@ The `id` is obvious.  The `resource_type` must be one of a pre-defined list that
 
 Note that the `resource_type` is merely.  That is, an `input_port` doesn't know what an XML file IS; rather, it knows that it needs to intake a resource that is of type XML.
 
-Since we have `resource_type`s, we must have resources!  What's a resource?
+`multiple` means that the particular `Job` may have more than one of the provided `input_port` or `output_port` defined when creating the `Workflow`.  For example, a segmentation job may produce X number of different segments, each requiring a different Job to process them.  So, the segmentation job will need multiple outputs.  Also, these different segments will have to be recompiled into one image after they are each individually processed.  So, a compile job might exist that takes in multiple inputs.
 
 ### `Resource`
 
@@ -41,11 +50,9 @@ For example, in the current model, a `Page` is (somewhat) analogous to a `Resour
 
 When adding a `Resource` to a `Project`, a `resource_type` must be associated with it.  This could be automatically done by Rodan OR manually defined by the user (I think we should offer this option).
 
-### `output_port`
+![Example Jobs](images/jobs.jpg)
 
-An `output_port` is similar to an `input_port`, except that `output_port`s are added to `WorkflowJob`s at the time of a `Workflow`s definition.
 
-![Jobs](http://imgur.com/EmEcUdE)
 
 ## Workflow Execution
 
