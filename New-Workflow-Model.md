@@ -15,6 +15,8 @@ This is the CURRENT model:
 ## `Resource`
 A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
 
+![Resource](images/Resource.jpg)
+
 ### `type`
 A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.  When a `Resource` is associated with a `Project`, its `type` MUST be defined.
 
