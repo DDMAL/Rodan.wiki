@@ -12,6 +12,12 @@ This is the CURRENT model:
 
 # Workflow Specification
 
+## `Resource`
+A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
+
+### `type`
+A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.  When a `Resource` is associated with a `Project`, its `type` MUST be defined.
+
 ## `Job`
 `Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
 
@@ -20,7 +26,10 @@ This is the CURRENT model:
 ### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: INT, debug: BOOLEAN]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
 
-### input_port_types[]
+### 'input_port_types[]'
+These are the possible `input_port_type` definitions associated with a `Job`.  Each `Job` may have 0 or more `input_port_type`s defined.  An `input_port_type` consists of:
 
-
------
+* name (string): a name unique to the other `input_port_type`s in the `Job`
+* resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
+* minimum (non-zero integer): the minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
+* maximum (non-zero integer): the maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
