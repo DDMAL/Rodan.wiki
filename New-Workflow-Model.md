@@ -67,3 +67,11 @@ A `WorkflowJob` with its `job` parameter set to `Job A`'s uuid (or however `Work
 * debug: true.
 
 The `WorkflowJob.settings[]` must contain a key/value pair for each corresponding entry in the associated `Job.settings[]`.
+
+### `input_ports[]`
+`input_ports[]` is the array of `input_port`s.  An `input_port` is simply a duple consisting of a `name` unique to the other `input_port`s of the `WorkflowJob` and a reference to an `input_port_type` of the associated `Job`.
+
+* name (string): a name unique to the other `input_port`s in the `WorkflowJob`
+* input_port_type (ref): reference to associated `input_port_type`
+
+Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take.
