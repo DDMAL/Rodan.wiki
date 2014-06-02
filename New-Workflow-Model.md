@@ -24,6 +24,8 @@ A `type` is one of several pre-defined type-labels.  For example, types could in
 
 (`Job`s are used to create `WorkflowJob`s.  A `WorkflowJob` is an "instance" of a `Job` with `Job.settings[]` values set and associated `input_port`s and `output_port`s.  These are described later.)
 
+![Job](images/Job.jpg)
+
 ### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: INT, debug: BOOLEAN]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
 
