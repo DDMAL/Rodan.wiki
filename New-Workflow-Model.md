@@ -7,8 +7,7 @@ We need a new workflow model to facilitate:
 
 There are a LOT of extra things we could do (e.g. conditional inputs, cyclic workflows, time-based execution), but we're gonna keep it simple for now.
 
-This is the CURRENT model:
-![Rodan ERD](https://f.cloud.github.com/assets/163183/445940/c3c581fa-b1c8-11e2-89a6-a5999492a63a.jpg)
+This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/445940/c3c581fa-b1c8-11e2-89a6-a5999492a63a.jpg)
 
 # Workflow Specification
 
