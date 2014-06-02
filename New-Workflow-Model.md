@@ -27,7 +27,7 @@ A `type` is one of several pre-defined type-labels.  For example, types could in
 ![Job](images/Job.jpg)
 
 ### `settings[]`
-These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: INT, debug: BOOLEAN]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
+These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
 
 ### `input_port_types[]`
 These are the possible `input_port_type` definitions associated with a `Job`.  Each `Job` may have 0 or more `input_port_type`s defined.  An `input_port_type` consists of:
@@ -46,3 +46,22 @@ These are the possible `output_port_type` definitions associated with a `Job`.  
 * resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
 
 `output_port_type`s define what kind of data (i.e. `Resource`s) this particular job will output.
+
+## `WorkflowJob`
+A `WorkflowJob` is an "instance" of a `Job'.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
+
+### `job`
+This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
+
+### `settings[]`
+These are key/value pairs that correspond to the associated `Job`'s `settings[]`.  For example, suppose we have `Job A` with `settings[]`s defined as follows:
+
+* threshold: non-negative integer
+* debug: Boolean.
+
+A `WorkflowJob` with its `job` parameter set to `Job A`'s uuid (or however `WorkflowJob`s will point to their associated `Job`s) could have `settings[]` as follows:
+
+* threshold: 10
+* debug: true.
+
+The `WorkflowJob.settings[]` must contain a key/value pair for each corresponding entry in the associated `Job.settings[]`.
