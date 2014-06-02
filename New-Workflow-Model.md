@@ -74,4 +74,14 @@ The `WorkflowJob.settings[]` must contain a key/value pair for each correspondin
 * name (string): a name unique to the other `input_port`s in the `WorkflowJob`
 * input_port_type (ref): reference to associated `input_port_type`
 
-Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take.
+Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take when it is executed. 
+
+Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
+
+### `output_ports[]`
+`output_ports[]` is the array of `output_port`s.  An `output_port` is simply a duple consisting of a `name` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
+
+* name (string): a name unique to the other `output_port`s in the `WorkflowJob`
+* input_port_type (ref): reference to associated `output_port_type`
+
+Where an `output_port_type` defined what a `Job` CAN provide, an `input_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
