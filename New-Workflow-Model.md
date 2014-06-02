@@ -85,3 +85,8 @@ Note: the number of `input_port`s for a particular `input_port_type` must be wit
 * input_port_type (ref): reference to associated `output_port_type`
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `input_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
+
+## Workflow
+A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to those `WorkflowJob`s that have input not associated with the output of another `WorkflowJob`.
+
+# Example
