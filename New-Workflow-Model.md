@@ -50,6 +50,8 @@ These are the possible `output_port_type` definitions associated with a `Job`.  
 ## `WorkflowJob`
 A `WorkflowJob` is an "instance" of a `Job'.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
 
+![WorkflowJob](images/WorkflowJob.jpg)
+
 ### `job`
 This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
 
