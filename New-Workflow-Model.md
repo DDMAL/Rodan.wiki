@@ -11,6 +11,8 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 
 # Workflow Specification
 
+Note: only those entity parameters that are not intuitively obvious are discussed (for now).
+
 ## `Resource`
 A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
 
