@@ -33,3 +33,13 @@ These are the possible `input_port_type` definitions associated with a `Job`.  E
 * resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
 * minimum (non-zero integer): the minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
 * maximum (non-zero integer): the maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
+
+`input_port_type`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters above imply that some inputs may not be needed, or that a particular input must be included more than once.
+
+### `output_port_types[]`
+These are the possible `output_port_type` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `output_port_type`s defined.  An `output_port_type` consists of:
+
+* name (string): a name unique to the other `output_port_type`s in the `Job`
+* resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
+
+`output_port_type`s define what kind of data (i.e. `Resource`s) this particular job will output.
