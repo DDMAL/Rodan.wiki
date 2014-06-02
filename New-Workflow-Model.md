@@ -26,7 +26,7 @@ A `type` is one of several pre-defined type-labels.  For example, types could in
 ### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: INT, debug: BOOLEAN]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
 
-### 'input_port_types[]'
+### `input_port_types[]`
 These are the possible `input_port_type` definitions associated with a `Job`.  Each `Job` may have 0 or more `input_port_type`s defined.  An `input_port_type` consists of:
 
 * name (string): a name unique to the other `input_port_type`s in the `Job`
