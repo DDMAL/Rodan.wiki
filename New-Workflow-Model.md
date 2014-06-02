@@ -12,9 +12,15 @@ This is the CURRENT model:
 
 # Workflow Specification
 
-## Job
+## `Job`
 `Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
 
-### Parameters
+(`Job`s are used to create `WorkflowJob`s.  A `WorkflowJob` is an "instance" of a `Job` with `Job.settings[]` values set and associated `input_port`s and `output_port`s.  These are described later.)
+
+### `settings[]`
+These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: INT, debug: BOOLEAN]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
+
+### input_port_types[]
+
 
 -----
