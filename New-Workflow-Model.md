@@ -146,9 +146,40 @@ name | resource_type | minimum | maximum
 ----|------|----|----
 image | image_png_onebit  | 1 | 1
 
-
 * output_port_types:
 
 name | resource_type | minimum | maximum
 ----|------|----|----
 image | image_png_onebit  | 0 | inf
+
+## classification_lute_tab
+* interactive: false
+* settings: none
+* input_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+image | image_png_onebit  | 1 | 1
+classifier | xml  | 1 | 1
+
+* output_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+classifier_result | xml  | 1 | 1
+
+## classification_voice
+* interactive: false
+* settings: none
+* input_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+image | image_png_onebit  | 1 | 1
+classifier | xml  | 1 | 1
+
+* output_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+classifier_result | xml  | 1 | 1
