@@ -104,8 +104,8 @@ Let's assume that these tasks can be taken care of by four different jobs.
 
 **binarization**
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
+dog | bird 
+----|------
+foo | foo  
+bar | bar  
+baz | baz  
