@@ -106,7 +106,6 @@ Let's assume that these tasks can be taken care of by four different jobs.
 * interactive: false
 * settings: none
 * input_port_types:
-
 name | resource_type | minimum | maximum
 ----|------|----|----
 image | image_png  | 1 | 1
