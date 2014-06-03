@@ -103,8 +103,12 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 Let's assume that these tasks can be taken care of by four different jobs.
 
 **binarization**
+* interactive: false
+* settings: none
+* input_port_types:
 
-dog | bird 
-interactive | false  
-settings | none  
-baz | baz  
+name | resource_type | minimum
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
