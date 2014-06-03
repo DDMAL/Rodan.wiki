@@ -115,7 +115,7 @@ image | image_png_color  | 1 | 1
 
 name | resource_type
 ----|------
-image | image_png_color
+image | image_png_onebit
 
 ## border cropping
 * interactive: true
@@ -131,3 +131,24 @@ image | image_png_onebit  | 1 | 1
 name | resource_type
 ----|------
 image | image_png_onebit
+
+## segmentation
+* interactive: true
+* settings:
+
+key | range
+----|------
+segment_labels | string (comma-delimited list of possible segment labels)
+
+* input_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+image | image_png_onebit  | 1 | 1
+
+
+* output_port_types:
+
+name | resource_type | minimum | maximum
+----|------|----|----
+image | image_png_onebit  | 0 | inf
