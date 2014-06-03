@@ -50,7 +50,7 @@ These are the possible `output_port_type` definitions associated with a `Job`.  
 `output_port_type`s define what kind of data (i.e. `Resource`s) this particular job will output.
 
 ## `WorkflowJob`
-A `WorkflowJob` is an "instance" of a `Job'.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
+A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
 
 ![WorkflowJob](images/WorkflowJob.jpg)
 
