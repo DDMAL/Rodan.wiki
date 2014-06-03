@@ -103,6 +103,8 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 Let's assume that these tasks can be taken care of by four different jobs.
 
 ## binarization
+* name: binarization
+* description: Given a colour PNG, returns a onebit PNG.
 * interactive: false
 * settings: none
 * input_port_types:
@@ -118,6 +120,8 @@ name | resource_type
 image | image_png_onebit
 
 ## border cropping
+* name: border_cropping
+* description: Given a onebit PNG, an interactive job is launched that allows to mask a square of the given image, leaving the remaining border white.
 * interactive: true
 * settings: none
 * input_port_types:
@@ -133,12 +137,9 @@ name | resource_type
 image | image_png_onebit
 
 ## segmentation
+* segmentation
+* description: Given a onebit PNG, an interactive job is launched that allows the user to denote areas of the image with one of three labels.  The possible labels are "lute", "voice", and "perc".
 * interactive: true
-* settings:
-
-key | range
-----|------
-segment_labels | string (comma-delimited list of possible segment labels)
 
 * input_port_types:
 
@@ -148,9 +149,11 @@ image | image_png_onebit  | 1 | 1
 
 * output_port_types:
 
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_onebit  | 0 | inf
+name | resource_type
+----|------
+lute | image_png_onebit
+voice | image_png_onebit
+perc | image_png_onebit
 
 ## classification_lute_tab
 * interactive: false
