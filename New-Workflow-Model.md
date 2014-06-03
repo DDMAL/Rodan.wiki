@@ -102,11 +102,15 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 
 Let's assume that these tasks can be taken care of by four different jobs.
 
-## binarization
+## Binarization
 * name: binarization
 * description: Given a colour PNG, returns a onebit PNG.
 * interactive: false
-* settings: none
+* settings: 
+key | range
+----|------
+threshold | non-negative integer
+
 * input_port_types:
 
 name | resource_type | minimum | maximum
@@ -119,7 +123,7 @@ name | resource_type
 ----|------
 image | image_png_onebit
 
-## border cropping
+## Border Cropping
 * name: border_cropping
 * description: Given a onebit PNG, an interactive job is launched that allows to mask a square of the given image, leaving the remaining border white.
 * interactive: true
@@ -136,11 +140,11 @@ name | resource_type
 ----|------
 image | image_png_onebit
 
-## segmentation
-* segmentation
+## Segmentation
+* name: segmentation
 * description: Given a onebit PNG, an interactive job is launched that allows the user to denote areas of the image with one of three labels.  The possible labels are "lute", "voice", and "perc".
 * interactive: true
-
+* settings: none
 * input_port_types:
 
 name | resource_type | minimum | maximum
@@ -155,7 +159,9 @@ lute | image_png_onebit
 voice | image_png_onebit
 perc | image_png_onebit
 
-## classification_lute_tab
+## Lute Tab Classification
+* name: classification_lute_tab
+* description: Given a onebit PNG and XML classifier file for lute tab, returns an XML classifier result file.
 * interactive: false
 * settings: none
 * input_port_types:
@@ -167,11 +173,13 @@ classifier | xml  | 1 | 1
 
 * output_port_types:
 
-name | resource_type | minimum | maximum
-----|------|----|----
-classifier_result | xml  | 1 | 1
+name | resource_type
+----|------
+classifier_result | xml
 
-## classification_voice
+## Voice Classification
+* name: classification_voice
+* description: Given a onebit PNG and XML classifier file for voice, returns an XML classifier result file.
 * interactive: false
 * settings: none
 * input_port_types:
@@ -183,6 +191,6 @@ classifier | xml  | 1 | 1
 
 * output_port_types:
 
-name | resource_type | minimum | maximum
-----|------|----|----
-classifier_result | xml  | 1 | 1
+name | resource_type
+----|------
+classifier_result | xml
