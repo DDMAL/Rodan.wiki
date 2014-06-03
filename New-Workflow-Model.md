@@ -202,6 +202,9 @@ Given the above jobs, we can construct the appropriate `WorkflowJobs` which will
 ![Workflow Example](images/workflow_jobs.jpg)
 
 ## WorkflowJob 1
+
+![WorkflowJob 1](images/WorkflowJob1.jpg)
+
 * job: binarization
 * settings: none
 * input_ports:
@@ -217,6 +220,9 @@ label | output_port_type
 output1-1 | image
 
 ## WorkflowJob 2
+
+![WorkflowJob 2](images/WorkflowJob2.jpg)
+
 * job: border_cropping
 * settings: none
 * input_ports:
@@ -232,6 +238,9 @@ label | output_port_type
 output2-1 | image
 
 ## WorkflowJob 3
+
+![WorkflowJob 3](images/WorkflowJob3.jpg)
+
 * job: segmentation
 * settings: none
 * input_ports:
@@ -248,6 +257,9 @@ output3-1 | lute
 output3-2 | voice
 
 ## WorkflowJob 4
+
+![WorkflowJob 4](images/WorkflowJob4.jpg)
+
 * job: classification_lute_tab
 * settings: none
 * input_ports:
@@ -264,6 +276,9 @@ label | output_port_type
 output4-1 | classifier_result
 
 ## WorkflowJob 5
+
+![WorkflowJob 5](images/WorkflowJob5.jpg)
+
 * job: classification_voice
 * settings: none
 * input_ports:
