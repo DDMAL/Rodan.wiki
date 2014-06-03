@@ -102,8 +102,13 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 
 Let's assume that these tasks can be taken care of by four different jobs.
 
-* **binarization**
-** interactive: false
-** settings
-** input_port_types
-** output_port_types
+**binarization**
+* interactive: false
+* settings
+* * none
+* input_port_types
+* * name: input_image
+* * type: image_png
+* * minimum: 1
+* * maximum: 1
+* output_port_types
