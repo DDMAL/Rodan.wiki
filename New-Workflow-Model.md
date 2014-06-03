@@ -107,6 +107,7 @@ Let's assume that these tasks can be taken care of by four different jobs.
 * description: Given a colour PNG, returns a onebit PNG.
 * interactive: false
 * settings: 
+
 key | range
 ----|------
 threshold | non-negative integer
