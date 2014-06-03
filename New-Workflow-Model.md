@@ -105,7 +105,6 @@ Let's assume that these tasks can be taken care of by four different jobs.
 **binarization**
 
 dog | bird 
-----|------
 interactive | false  
 settings | none  
 baz | baz  
