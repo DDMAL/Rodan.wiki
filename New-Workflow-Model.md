@@ -81,7 +81,7 @@ Where an `input_port_type` defined what a `Job` CAN take, an `input_port` define
 Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
 
 ### `output_ports[]`
-`output_ports[]` is the array of `output_port`s.  An `output_port` is simply a duple consisting of a `name` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
+`output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `name` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
 * name (string): a name unique to the other `output_port`s in the `WorkflowJob`
 * input_port_type (ref): reference to associated `output_port_type`
