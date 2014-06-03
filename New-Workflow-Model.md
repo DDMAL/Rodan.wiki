@@ -94,10 +94,11 @@ A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s t
 # Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
 
-* binarization
-* cropping (manual)
-* segmentation (manual)
-* classification for lute tablature
-* classification for voice
+1. binarization
+1. cropping (manual)
+1. segmentation (manual)
+1. classification for lute tablature
+1. classification for voice
 
 Let's assume that these tasks can be taken care of by four different jobs.
+
