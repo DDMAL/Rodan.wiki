@@ -71,9 +71,9 @@ A `WorkflowJob` with its `job` parameter set to `Job A`'s uuid (or however `Work
 The `WorkflowJob.settings[]` must contain a key/value pair for each corresponding entry in the associated `Job.settings[]`.
 
 ### `input_ports[]`
-`input_ports[]` is the array of `input_port`s.  An `input_port` is simply a duple consisting of a `name` unique to the other `input_port`s of the `WorkflowJob` and a reference to an `input_port_type` of the associated `Job`.
+`input_ports[]` is the array of `input_port`s.  An `input_port` is simply a duple consisting of an optional `label` unique to the other `input_port`s of the `WorkflowJob` and a reference to an `input_port_type` of the associated `Job`.
 
-* name (string): a name unique to the other `input_port`s in the `WorkflowJob`
+* label (string): an optional name unique to the other `input_port`s in the `WorkflowJob`  (really only for the user)
 * input_port_type (ref): reference to associated `input_port_type`
 
 Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take when it is executed. 
@@ -81,12 +81,12 @@ Where an `input_port_type` defined what a `Job` CAN take, an `input_port` define
 Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
 
 ### `output_ports[]`
-`output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `name` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
+`output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
-* name (string): a name unique to the other `output_port`s in the `WorkflowJob`
+* label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user)
 * input_port_type (ref): reference to associated `output_port_type`
 
-Where an `output_port_type` defined what a `Job` CAN provide, an `input_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
+Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
 ## Workflow
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to those `WorkflowJob`s that have input not associated with the output of another `WorkflowJob`.
@@ -200,3 +200,81 @@ classifier_result | xml
 Given the above jobs, we can construct the appropriate `WorkflowJobs` which will then form a complete `Workflow`.
 
 ![Workflow Example](images/workflow_jobs.jpg)
+
+## WorkflowJob 1
+* job: binarization
+* settings: none
+* input_ports:
+
+label | input_port_type
+----|------
+input1-1 | image
+
+* output_ports:
+
+label | output_port_type
+----|------
+output1-1 | image
+
+## WorkflowJob 2
+* job: border_cropping
+* settings: none
+* input_ports:
+
+label | input_port_type
+----|------
+input2-1 | image
+
+*output_ports:
+
+label | output_port_type
+----|------
+output2-1 | image
+
+## WorkflowJob 3
+* job: segmentation
+* settings: none
+* input_ports:
+
+label | input_port_type
+----|------
+input3-1 | image
+
+*output_ports:
+
+label | output_port_type
+----|------
+output3-1 | lute
+output3-2 | voice
+
+## WorkflowJob 4
+* job: classification_lute_tab
+* settings: none
+* input_ports:
+
+label | input_port_type
+----|------
+input4-1 | lute
+input4-2 | classifier
+
+* output_ports:
+
+label | output_port_type
+----|------
+output4-1 | classifier_result
+
+## WorkflowJob 5
+* job: classification_voice
+* settings: none
+* input_ports:
+
+label | input_port_type
+----|------
+input5-1 | voice
+input5-2 | classifier
+
+* output_ports:
+
+label | output_port_type
+----|------
+output5-1 | classifier_result
