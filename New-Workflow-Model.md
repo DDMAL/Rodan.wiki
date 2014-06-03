@@ -92,3 +92,12 @@ Where an `output_port_type` defined what a `Job` CAN provide, an `input_port` de
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to those `WorkflowJob`s that have input not associated with the output of another `WorkflowJob`.
 
 # Example
+Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
+
+* binarization
+* cropping (manual)
+* segmentation (manual)
+* classification for lute tablature
+* classification for voice
+
+Let's assume that these tasks can be taken care of by four different jobs.
