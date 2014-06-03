@@ -103,6 +103,16 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 Let's assume that these tasks can be taken care of by four different jobs.
 
 **binarization**
+{|
+|Orange
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice cream 
+|}
 * interactive: false
 * settings
 * * none
