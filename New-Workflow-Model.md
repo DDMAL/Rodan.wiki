@@ -195,3 +195,8 @@ classifier | xml  | 1 | 1
 name | resource_type
 ----|------
 classifier_result | xml
+
+# `Workflow` Example
+Given the above jobs, we can construct the appropriate `WorkflowJobs` which will then form a complete `Workflow`.
+
+![Workflow Example](images/workflow_jobs.jpg)
