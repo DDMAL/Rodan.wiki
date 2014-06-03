@@ -100,7 +100,7 @@ Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Tabl
 1. classification for lute tablature
 1. classification for voice
 
-Let's assume that these tasks can be taken care of by four different jobs.
+Let's assume that these tasks can be taken care of by five different jobs.
 
 ## Binarization
 * name: binarization
