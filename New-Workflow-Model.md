@@ -19,7 +19,7 @@ A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resou
 ![Resource](images/Resource.jpg)
 
 ### `type`
-A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.  When a `Resource` is associated with a `Project`, its `type` MUST be defined.
+A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.
 
 ## `Job`
 `Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
