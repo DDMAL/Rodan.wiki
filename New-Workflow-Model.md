@@ -109,8 +109,5 @@ settings: none
 input_port_types:
 output_port_types:
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
+interactive | false
+settings | none
