@@ -225,7 +225,7 @@ label | input_port_type
 ----|------
 input2-1 | image
 
-*output_ports:
+* output_ports:
 
 label | output_port_type
 ----|------
@@ -240,7 +240,7 @@ label | input_port_type
 ----|------
 input3-1 | image
 
-*output_ports:
+* output_ports:
 
 label | output_port_type
 ----|------
