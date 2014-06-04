@@ -97,7 +97,7 @@ A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s t
 A `Workflow` must:
 * not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
 * contain at least one `WorkflowJob` 
-* contain at least one `WorkflowJob` from which every other `WorkflowJob` in the `Workflow` is [reachable](http://en.wikipedia.org/wiki/Reachability)
+* contain at least one `WorkflowJob` from which it is possible to reach, by treating the arcs as undirected, every other `WorkflowJob` in the `Workflow`
 * have at least one `Resource` for each initially unsatisfied `input_port`
 
 
@@ -115,7 +115,7 @@ needs_input is a boolean which, if `true`, indicates that the job is interactive
 The inputs of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its input should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
 
 ### outputs
-A  `RunJob`'s `output`s are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
+A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 # `Job` Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
