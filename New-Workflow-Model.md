@@ -11,6 +11,14 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 
 # Workflow Specification
 
+* [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#resource)
+* [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#job)
+* [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowjob)
+* [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflow)
+* [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#runjob)
+* [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowrun)
+* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#examples)
+
 Note: only those entity parameters that are not intuitively obvious are discussed (for now).
 
 ## `Resource`
@@ -80,6 +88,9 @@ Where an `input_port_type` defined what a `Job` CAN take, an `input_port` define
 
 Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
 
+###### Satisfication:
+Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A satisfied `input_port` has at least one `Resource` associated with it, while an unsatisfied one has no `Resource`s. Any `WorkflowJob` with one or more unsatisfied `input_port`s is also called unsatisfied.
+
 ### `output_ports[]`
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
@@ -88,193 +99,33 @@ Note: the number of `input_port`s for a particular `input_port_type` must be wit
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
-## Workflow
-A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to those `WorkflowJob`s that have input not associated with the output of another `WorkflowJob`.
+## `Workflow`
+A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
-# `Job` Example
-Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
+A `Workflow` must:
+* not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
+* contain at least one `WorkflowJob` 
+* contain at least one `WorkflowJob` from which it is possible to reach, by treating the arcs as undirected, every other `WorkflowJob` in the `Workflow`
+* have at least one `Resource` for each initially unsatisfied `input_port`
 
-1. binarization
-1. border cropping (manual)
-1. segmentation (manual)
-1. classification for lute tablature
-1. classification for voice
+## `RunJob`
+A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are kept track of in the `RunJob`. The `RunJob` specifies the exact individual resources the job is going to be applied to. A `RunJob` has several properties:
 
-Let's assume that these tasks can be taken care of by five different jobs.
+### job_settings
+The job_settings are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
 
-## Binarization
-* name: binarization
-* description: Given a colour PNG, returns a onebit PNG.
-* interactive: false
-* settings: 
+### needs_input
+needs_input is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
-key | range
-----|------
-threshold | non-negative integer
+### inputs
+The inputs of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its input should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
 
-* input_port_types:
+### outputs
+A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_color  | 1 | 1
+## `WorkflowRun`
+ 
 
-* output_port_types:
 
-name | resource_type
-----|------
-image | image_png_onebit
-
-## Border Cropping
-* name: border_cropping
-* description: Given a onebit PNG, an interactive job is launched that allows to mask a square of the given image, leaving the remaining border white.
-* interactive: true
-* settings: none
-* input_port_types:
-
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_onebit  | 1 | 1
-
-* output_port_types:
-
-name | resource_type
-----|------
-image | image_png_onebit
-
-## Segmentation
-* name: segmentation
-* description: Given a onebit PNG, an interactive job is launched that allows the user to denote areas of the image with one of three labels.  The possible labels are "lute", "voice", and "perc".
-* interactive: true
-* settings: none
-* input_port_types:
-
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_onebit  | 1 | 1
-
-* output_port_types:
-
-name | resource_type
-----|------
-lute | image_png_onebit
-voice | image_png_onebit
-perc | image_png_onebit
-
-## Lute Tab Classification
-* name: classification_lute_tab
-* description: Given a onebit PNG and XML classifier file for lute tab, returns an XML classifier result file.
-* interactive: false
-* settings: none
-* input_port_types:
-
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_onebit  | 1 | 1
-classifier | xml  | 1 | 1
-
-* output_port_types:
-
-name | resource_type
-----|------
-classifier_result | xml
-
-## Voice Classification
-* name: classification_voice
-* description: Given a onebit PNG and XML classifier file for voice, returns an XML classifier result file.
-* interactive: false
-* settings: none
-* input_port_types:
-
-name | resource_type | minimum | maximum
-----|------|----|----
-image | image_png_onebit  | 1 | 1
-classifier | xml  | 1 | 1
-
-* output_port_types:
-
-name | resource_type
-----|------
-classifier_result | xml
-
-# `Workflow` Example
-Given the above jobs, we can construct the appropriate `WorkflowJobs` which will then form a complete `Workflow`.
-
-![Workflow Example](images/workflow_jobs.jpg)
-
-## WorkflowJob 1
-* job: binarization
-* settings: none
-* input_ports:
-
-label | input_port_type
-----|------
-input1-1 | image
-
-* output_ports:
-
-label | output_port_type
-----|------
-output1-1 | image
-
-## WorkflowJob 2
-* job: border_cropping
-* settings: none
-* input_ports:
-
-label | input_port_type
-----|------
-input2-1 | image
-
-* output_ports:
-
-label | output_port_type
-----|------
-output2-1 | image
-
-## WorkflowJob 3
-* job: segmentation
-* settings: none
-* input_ports:
-
-label | input_port_type
-----|------
-input3-1 | image
-
-* output_ports:
-
-label | output_port_type
-----|------
-output3-1 | lute
-output3-2 | voice
-
-## WorkflowJob 4
-* job: classification_lute_tab
-* settings: none
-* input_ports:
-
-label | input_port_type
-----|------
-input4-1 | lute
-input4-2 | classifier
-
-* output_ports:
-
-label | output_port_type
-----|------
-output4-1 | classifier_result
-
-## WorkflowJob 5
-* job: classification_voice
-* settings: none
-* input_ports:
-
-label | input_port_type
-----|------
-input5-1 | voice
-input5-2 | classifier
-
-* output_ports:
-
-label | output_port_type
-----|------
-output5-1 | classifier_result
+## Examples
+Please see [[New Workflow Model Examples]]
