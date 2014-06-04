@@ -1,3 +1,8 @@
+Jump to:
+* [`Job` Example](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples#job-example)
+* [`Workflow` Example](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples#workflow-example)
+* [`WorkflowJob` Example](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples#workflowjob-example)
+
 # `Job` Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
 
@@ -107,6 +112,8 @@ classifier_result | xml
 Given the above jobs, we can construct the appropriate `WorkflowJobs` which will then form a complete `Workflow`.
 
 ![Workflow Example](images/workflow_jobs.jpg)
+
+# `WorkflowJob` Example
 
 ## WorkflowJob 1
 
