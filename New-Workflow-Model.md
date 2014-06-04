@@ -97,7 +97,7 @@ A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s t
 A `Workflow` must:
 * not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
 * contain at least one `WorkflowJob` 
-* (if containing more than one `WorkflowJob`) contain only `WorkflowJob`s with at least one **direct successor** or **direct predecessor** which is also in the `Workflow`
+* contain at least one `WorkflowJob` from which every other `WorkflowJob` in the `Workflow` is [reachable](http://en.wikipedia.org/wiki/Reachability)
 * have at least one `Resource` for each initially unsatisfied `input_port`
 
 
