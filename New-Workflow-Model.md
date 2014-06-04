@@ -118,4 +118,4 @@ The inputs of a `RunJob` are the `Resource`s associated with that particular `Ru
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## Examples
-Please see [[New Workflow Model Example]]
+Please see [[New Workflow Model Examples]]
