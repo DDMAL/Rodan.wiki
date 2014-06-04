@@ -112,10 +112,10 @@ The job_settings are the settings associated with the `WorkflowJob` that is bein
 needs_input is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
 ### inputs
-The inputs of a `RunJob` are the resources associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its input should be one of the original resources associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
+The inputs of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its input should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
 
 ### outputs
-A  `RunJob`'s `output`s are the results of performing a job on the specific input resources. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
+A  `RunJob`'s `output`s are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 # `Job` Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
