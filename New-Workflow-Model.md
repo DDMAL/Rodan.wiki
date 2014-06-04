@@ -111,7 +111,7 @@ A `Workflow` must:
 ## `RunJob`
 A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are kept track of in the `RunJob`. The `RunJob` specifies the exact individual resources the job is going to be applied to. A `RunJob` has several properties:
 
-### job_settings
+### job_settings[]
 The job_settings are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
 
 ### needs_input
@@ -124,7 +124,7 @@ The inputs of a `RunJob` are the `Resource`s associated with that particular `Ru
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## `WorkflowRun`
- 
+In order for a `Workflow` to be executed, a `WorkflowRun` must be created.
 
 
 ## Examples
