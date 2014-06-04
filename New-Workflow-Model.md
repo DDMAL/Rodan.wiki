@@ -11,15 +11,15 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 
 # Workflow Specification
 
-Note: only those entity parameters that are not intuitively obvious are discussed (for now).
-
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#job)
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowjob)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflow)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#runjob)
-* `WorkflowRun`
+* [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowrun)
+* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#examples)
 
+Note: only those entity parameters that are not intuitively obvious are discussed (for now).
 
 ## `Resource`
 A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
