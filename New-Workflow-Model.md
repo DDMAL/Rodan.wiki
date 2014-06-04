@@ -92,13 +92,13 @@ Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
 ## `Workflow`
-A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any *unsatisfied* `WorkflowJob`s.
+A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
 A `Workflow` must:
 * not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
 * contain at least one `WorkflowJob` 
 * (if containing more than one `WorkflowJob`) contain only `WorkflowJob`s with at least one **direct successor** or **direct predecessor** which is also in the `Workflow`
-* have at least one `Resource` for each initially unsatisfied `input_port`.
+* have at least one `Resource` for each initially unsatisfied `input_port`
 
 
 
