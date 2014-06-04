@@ -80,7 +80,7 @@ Where an `input_port_type` defined what a `Job` CAN take, an `input_port` define
 
 Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
 
-#### Satisfication
+###### Satisfication:
 Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A satisfied `input_port` has at least one `Resource` associated with it, while an unsatisfied one has no `Resource`s. Any `WorkflowJob` with one or more unsatisfied `input_port`s is also called unsatisfied.
 
 ### `output_ports[]`
@@ -95,9 +95,10 @@ Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` d
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any *unsatisfied* `WorkflowJob`s.
 
 A `Workflow` must:
-* not have more than one unsatisfied `input_port` with multiple (more than one) associated `Resource`s
+* not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
 * contain at least one `WorkflowJob` 
 * (if containing more than one `WorkflowJob`) contain only `WorkflowJob`s with at least one **direct successor** or **direct predecessor** which is also in the `Workflow`
+* have at least one `Resource` for each initially unsatisfied `input_port`.
 
 
 
@@ -110,9 +111,11 @@ The job_settings are the settings associated with the `WorkflowJob` that is bein
 ### needs_input
 needs_input is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
-### input_resources
+### inputs
+The `input`s of a `RunJob` are the resources associated with that particular `RunJob`. There must be one `input` in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original resources associated with the `Workflow`, not an `output` of another `RunJob`, as is the case otherwise.
 
-### output_resources
+### outputs
+A  `RunJob`'s `output`s are the results of performing a job on the specific `input` resources. There must be one `output` for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 # `Job` Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
