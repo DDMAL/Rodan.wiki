@@ -103,7 +103,7 @@ A `Workflow` must:
 
 
 ## `RunJob`
-A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are kept track of in the `RunJob`. A `RunJob` has several properties:
+A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are kept track of in the `RunJob`. The `RunJob` specifies the exact individual resources the job is going to be applied to. A `RunJob` has several properties:
 
 ### job_settings
 The job_settings are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
