@@ -88,8 +88,10 @@ Note: the number of `input_port`s for a particular `input_port_type` must be wit
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
-## Workflow
+## `Workflow`
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to those `WorkflowJob`s that have input not associated with the output of another `WorkflowJob`.
+
+## `RunJob`
 
 # `Job` Example
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
