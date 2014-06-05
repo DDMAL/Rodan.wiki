@@ -95,21 +95,29 @@ Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A 
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
 * label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user)
-* input_port_type (ref): reference to associated `output_port_type`
+* output_port_type (ref): reference to associated `output_port_type`
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
 ## `Workflow`
+
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
-A `Workflow` must:
-* not have more than one initially unsatisfied `input_port` with multiple (more than one) associated `Resource`s
-* contain at least one `WorkflowJob` 
-* contain at least one `WorkflowJob` from which it is possible to reach, by treating the arcs as undirected, every other `WorkflowJob` in the `Workflow`
-* have at least one `Resource` for each initially unsatisfied `input_port`
+![Workflow](images/workflow_node.jpg)
+
+A `Workflow` must have:
+* at least one `WorkflowJob` 
+* at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s arcs as undirected)
+* at least one `Resource` for each initially unsatisfied `input_port`
+* at most one initially unsatisfied `input_port` with more than one associated `Resource`
 
 ## `RunJob`
-A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are kept track of in the `RunJob`. The `RunJob` specifies the exact individual resources the job is going to be applied to. A `RunJob` has several properties:
+
+A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are also kept track of in the `RunJob`. The `RunJob` specifies the exact individual `Resource`s the job is going to be applied to.
+
+![RunJob](images/RunJob.jpg)
+
+ A `RunJob` has several properties:
 
 ### job_settings[]
 The job_settings are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
@@ -124,7 +132,23 @@ The inputs of a `RunJob` are the `Resource`s associated with that particular `Ru
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## `WorkflowRun`
-In order for a `Workflow` to be executed, a `WorkflowRun` must be created.
+In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, the server will return a 400 BAD REQUEST response. 
+
+
+### workflow
+The `WorkflowRun`'s workflow property is a reference to the `Workflow` object that will be executed.
+
+### creator
+The creator is the `User` who sent the initial POST request to create the `WorkflowRun`.
+
+### run
+The run is an integer that keeps track of how many times the `WorkflowRun` has been executed.
+
+### test_run
+I'm actually not sure how test runs will work in the new model. Currently a `True` value here means that the user has to specify one single `Page` to run the workflow on. I guess we'll have to find if there is an input_port that has more than one original `Resource` associated with it and make the user pick one of those to run the test run on..
+
+### cancelled
+This is a boolean that keeps track of whether the `WorkflowRun` has been cancelled or not.
 
 
 ## Examples
