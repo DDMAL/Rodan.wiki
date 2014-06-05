@@ -132,8 +132,7 @@ The inputs of a `RunJob` are the `Resource`s associated with that particular `Ru
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## `WorkflowRun`
-In order for a `Workflow` to be executed, a `WorkflowRun` must be created.
-
+In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked.
 
 ## Examples
 Please see [[New Workflow Model Examples]]
