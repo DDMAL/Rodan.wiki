@@ -1,3 +1,5 @@
+#### [[Home]]
+
 #### Installation instructions
 * [[Installation on Mac]]
 * [[Installation on Ubuntu]]
