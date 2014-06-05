@@ -132,7 +132,7 @@ The inputs of a `RunJob` are the `Resource`s associated with that particular `Ru
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## `WorkflowRun`
-In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, the server will return a 400 BAD REQUEST response. 
+In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, Rodan will return a 400 BAD REQUEST response. 
 
 ![WorkflowRun](images/WorkflowRun.jpg)
 
