@@ -10,6 +10,7 @@
 * [[Rodan Server API]]
 * [[Rodan ERD]]
 * [[Introduction to job modules]]
+* [[Examples]]
 
 #### Client documentation
 * [[Cappuccino Development Resources]]
