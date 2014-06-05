@@ -103,13 +103,19 @@ Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` d
 
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
-![Workflow](images/workflow_node.jpg)
-
 A `Workflow` must have:
 * at least one `WorkflowJob` 
 * at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s arcs as undirected)
 * at least one `Resource` for each initially unsatisfied `input_port`
 * at most one initially unsatisfied `input_port` with more than one associated `Resource`
+
+![Workflow](images/workflow_node.jpg)
+
+### workflow_jobs
+This is where the `WorkflowJob`s associated with the `Workflow` are referenced.
+
+### initial_resources
+The initial_resources is the collection of `Resource`s that the user chooses to associate with the `Workflow`. They must be associated with the appropriate input_ports of the unsatisfied `WorkflowJob`s.
 
 ## `RunJob`
 
