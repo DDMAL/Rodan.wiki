@@ -17,7 +17,7 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflow)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#runjob)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowrun)
-* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#examples)
+* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 
 Note: only those entity parameters that are not intuitively obvious are discussed (for now).
 
