@@ -95,7 +95,7 @@ Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A 
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
 * label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user)
-* input_port_type (ref): reference to associated `output_port_type`
+* output_port_type (ref): reference to associated `output_port_type`
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
