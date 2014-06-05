@@ -134,6 +134,7 @@ A  `RunJob`'s outputs are the results of performing a job on the specific input 
 ## `WorkflowRun`
 In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, the server will return a 400 BAD REQUEST response. 
 
+![WorkflowRun](images/WorkflowRun.jpg)
 
 ### workflow
 The `WorkflowRun`'s workflow property is a reference to the `Workflow` object that will be executed.
@@ -149,7 +150,6 @@ I'm actually not sure how test runs will work in the new model. Currently a `Tru
 
 ### cancelled
 This is a boolean that keeps track of whether the `WorkflowRun` has been cancelled or not.
-
 
 ## Examples
 Please see [[New Workflow Model Examples]]
