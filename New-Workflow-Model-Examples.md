@@ -152,6 +152,7 @@ label | output_port_type
 output2-1 | image
 
 ## WorkflowJob 3
+Notice how, for this `WorkflowJob` there are only two `output_port`s, despite the associated `Job` (segmentation) have three `output_port_type`s. Segmentation CAN provide "lute", "voice", and "perc" outputs, but WorkflowJob 3 will deliver only the "lute" and "voice" parts.
 
 ![WorkflowJob 3](images/WorkflowJob3.jpg)
 
