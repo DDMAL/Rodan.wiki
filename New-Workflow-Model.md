@@ -14,7 +14,7 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#job)
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowjob)
-* [`Connection`]()
+* [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#connection)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflow)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#runjob)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowrun)
@@ -117,7 +117,7 @@ An `input_port` is a reference to the specific `input_port` of the `input_workfl
 This is a reference to the the `WorkflowJob` where the `input_port` is located.
 
 ### `output_port`
-The `output_port`, similarly, is the precise `output_port` of the outputting `WorkflowJob` (referenced in `output_workflow_job`.
+The `output_port`, similarly, is the precise `output_port` of the outputting `WorkflowJob` (referenced in `output_workflow_job`).
 
 ### `output_workflow_job`
 This is the `WorkflowJob` that is outputting a `Resource` in the connection.
