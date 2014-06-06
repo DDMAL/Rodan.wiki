@@ -14,6 +14,7 @@ This is the CURRENT model: [Rodan ERD](https://f.cloud.github.com/assets/163183/
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#job)
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowjob)
+* [`Connection`]()
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflow)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#runjob)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model#workflowrun)
@@ -37,7 +38,7 @@ A `type` is one of several pre-defined type-labels.  For example, types could in
 ![Job](images/Job.jpg)
 
 ### `settings[]`
-These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.)
+These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.) Default values for the `settings[]` must be set in the `Job` model.
 
 ### `input_port_types[]`
 These are the possible `input_port_type` definitions associated with a `Job`.  Each `Job` may have 0 or more `input_port_type`s defined.  An `input_port_type` consists of:
@@ -81,7 +82,7 @@ The `WorkflowJob.settings[]` must contain a key/value pair for each correspondin
 ### `input_ports[]`
 `input_ports[]` is the array of `input_port`s.  An `input_port` is simply a duple consisting of an optional `label` unique to the other `input_port`s of the `WorkflowJob` and a reference to an `input_port_type` of the associated `Job`.
 
-* label (string): an optional name unique to the other `input_port`s in the `WorkflowJob`  (really only for the user)
+* label (string): an optional name unique to the other `input_port`s in the `WorkflowJob`  (really only for the user) - the default label of an `input_port` is the name of its associated `input_port_type`
 * input_port_type (ref): reference to associated `input_port_type`
 
 Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take when it is executed. 
@@ -94,28 +95,33 @@ Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A 
 ### `output_ports[]`
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
 
-* label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user)
+* label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user) - the default label of an `output_port` is the name of its associated `output_port_type`
 * output_port_type (ref): reference to associated `output_port_type`
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
+
+### `resource_assignment[]`
+For fully sastisfied `WorkflowJob`s, this will be empty. Each `resource_assignment` in the list is composed of:
+* input_port: a reference to a specific `WorkflowJob`'s input_port
+* resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
 
 ## `Workflow`
 
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
-A `Workflow` must have:
+In order to be valid, a `Workflow` must have:
 * at least one `WorkflowJob` 
-* at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s arcs as undirected)
+* at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
 * at least one `Resource` for each initially unsatisfied `input_port`
 * at most one initially unsatisfied `input_port` with more than one associated `Resource`
 
 ![Workflow](images/workflow_node.jpg)
 
-### workflow_jobs
+### `workflow_jobs`
 This is where the `WorkflowJob`s associated with the `Workflow` are referenced.
 
-### initial_resources
-The initial_resources is the collection of `Resource`s that the user chooses to associate with the `Workflow`. They must be associated with the appropriate input_ports of the unsatisfied `WorkflowJob`s.
+### `resources[]`
+The `resources[]` are a collection of `Resource`s that the user chooses to associate with the `Workflow`. They must be associated with the appropriate input_ports of the unsatisfied `WorkflowJob`s.
 
 ## `RunJob`
 
@@ -125,16 +131,16 @@ A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. Th
 
  A `RunJob` has several properties:
 
-### job_settings[]
-The job_settings are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
+### `job_settings[]`
+The `job_settings` are the settings associated with the `WorkflowJob` that is being executed in the `RunJob`.
 
-### needs_input
-needs_input is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
+### `needs_input`
+`needs_input` is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
-### inputs
-The inputs of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its input should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
+### `inputs[]`
+The `inputs[]` of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
 
-### outputs
+### `outputs[]`
 A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
 
 ## `WorkflowRun`
