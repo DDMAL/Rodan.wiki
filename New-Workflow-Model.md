@@ -105,8 +105,27 @@ For fully sastisfied `WorkflowJob`s, this will be empty. Each `resource_assignme
 * input_port: a reference to a specific `WorkflowJob`'s input_port
 * resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
 
-## `Workflow`
+## `Connection`
+A `Connection` object describes exactly how `WorkflowJob`s are connected together.
 
+![Connection](images/connection.jpg)
+
+### `input_port`
+An `input_port` is a reference to the specific `input_port` of the `input_workflow_job` that is on the "input" end of the connection.
+
+### `input_workflow_job`
+This is a reference to the the `WorkflowJob` where the `input_port` is located.
+
+### `output_port`
+The `output_port`, similarly, is the precise `output_port` of the outputting `WorkflowJob` (referenced in `output_workflow_job`.
+
+### `output_workflow_job`
+This is the `WorkflowJob` that is outputting a `Resource` in the connection.
+
+### `workflow`
+A reference to the `Workflow` which the `WorkflowJob`s are a part of.
+
+## `Workflow`
 A `Workflow` is a collection of `WorkflowJob`s and a collection of `Resource`s that will serve as input to any unsatisfied `WorkflowJob`s.
 
 In order to be valid, a `Workflow` must have:
@@ -117,11 +136,14 @@ In order to be valid, a `Workflow` must have:
 
 ![Workflow](images/workflow_node.jpg)
 
-### `workflow_jobs`
+### `workflow_jobs[]`
 This is where the `WorkflowJob`s associated with the `Workflow` are referenced.
 
 ### `resources[]`
 The `resources[]` are a collection of `Resource`s that the user chooses to associate with the `Workflow`. They must be associated with the appropriate input_ports of the unsatisfied `WorkflowJob`s.
+
+### `connections[]`
+This is a list of `Connection` objects associated with the `Workflow`, describing exactly how the `workflow_jobs` are related.
 
 ## `RunJob`
 
@@ -138,29 +160,33 @@ The `job_settings` are the settings associated with the `WorkflowJob` that is be
 `needs_input` is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
 ### `inputs[]`
-The `inputs[]` of a `RunJob` are the `Resource`s associated with that particular `RunJob`. There must be one input in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original `Resource`s associated with the `Workflow`, not an output of another `RunJob`, as is the case otherwise.
+The `inputs[]` of a `RunJob` are duples containing the `input_port`s and their associated `Resource`s for that particular `RunJob`. There must be one `input` in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original `Resource`s associated with the `Workflow`, not an `output` of another `RunJob`, as is the case otherwise.
+* port: a reference to one of the `WorkflowJob`'s `input_port`s
+* resource: the precise `Resource` that this `RunJob` will act on
 
 ### `outputs[]`
-A  `RunJob`'s outputs are the results of performing a job on the specific input `Resource`s. There must be one output for each `output_port` in the `RunJob`'s associated `WorkflowJob`.
+A  `RunJob`'s `outputs[]` are the results of performing a job on the specific input `Resource`s. There must be one `output` for each `output_port` in the `RunJob`'s associated `WorkflowJob`. These are also duples.
+* port: a reference to one of the `WorkflowJob`'s `output_port`s
+* resource: the precise `Resource` emitted by the `RunJob` at that output_port
 
 ## `WorkflowRun`
 In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, Rodan will return a 400 BAD REQUEST response. 
 
 ![WorkflowRun](images/WorkflowRun.jpg)
 
-### workflow
+### `workflow`
 The `WorkflowRun`'s workflow property is a reference to the `Workflow` object that will be executed.
 
-### creator
-The creator is the `User` who sent the initial POST request to create the `WorkflowRun`.
+### `creator`
+The `creator` is the `User` who sent the initial POST request to create the `WorkflowRun`.
 
-### run
-The run is an integer that keeps track of how many times the `WorkflowRun` has been executed.
+### `run`
+The `run` is an integer that keeps track of how many times the `WorkflowRun` has been executed.
 
-### test_run
+### `test_run`
 I'm actually not sure how test runs will work in the new model. Currently a `True` value here means that the user has to specify one single `Page` to run the workflow on. I guess we'll have to find if there is an input_port that has more than one original `Resource` associated with it and make the user pick one of those to run the test run on.
 
-### cancelled
+### `cancelled`
 This is a boolean that keeps track of whether the `WorkflowRun` has been cancelled or not.
 
 ## Examples
