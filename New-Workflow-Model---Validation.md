@@ -19,7 +19,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
    * return *invalid*
 * for each `setting` of the associated `Job`'s `settings[]`
  * if the associated `WorkflowJob` `setting` DNE OR its value is outside the specified range OR is not of the correct type
-  * return *invalid*
+   * return *invalid*
 * return *valid*
 
 `Workflow` Validation
@@ -30,6 +30,6 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
  * if the `WorkflowJob` is not *valid*
    * return *invalid*
  * for each `input_port` in the `WorkflowJob`
-  * if the `input_port` has no associated `Connection` OR no associated entry in the `resource_assignment`
+   * if the `input_port` has no associated `Connection` OR no associated entry in the `resource_assignment`
  * if the `WorkflowJob` has an `output_port` with no associated `input_port`, associate it with **child_list**
 * 
