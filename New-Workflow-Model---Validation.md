@@ -57,9 +57,10 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
  * add the associated `WorkflowJob` to **start_points**
 * for each `WorkflowJob` in **start_points**
    * if a node (i.e. `WorkflowJob`) has already been visited
-     * continue * traverse the implicit graph downwards (i.e. `output_port` to `input_port`
-   * if a node (i.e. `WorkflowJob`) visit returns False
-     * return False
+     * continue
+   * traverse the implicit graph downwards (i.e. `output_port` to `input_port`
+     * if a node (i.e. `WorkflowJob`) visit returns False
+       * return False
 * if there exists a `WorkflowJob` or `Connection` that has not been visited
  * return False
 * return True
