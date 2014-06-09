@@ -1,4 +1,3 @@
-# Purpose
 We need a new workflow model to facilitate:
 
 * branching workflows
