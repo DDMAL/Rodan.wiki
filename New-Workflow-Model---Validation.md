@@ -12,5 +12,5 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 # Validation Algorithm
 
 * For each `WorkflowJob`:
-*  asdf
-*  asdf
+**  asdf
+**  asdf
