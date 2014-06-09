@@ -3,16 +3,32 @@
 * create `WorkflowRun`
 * if `Workflow` is not valid
   * return error
-* **runjobs_ready** <- []
-* **runjobs_notready** <- []
 * for each `WorkflowJob`
   * create `RunJob`
   * if `RunJob` has no `input`s
-     * add `RunJob` to **runjobs_ready**
-  * else if `RunJob.input`s exist where each `input.resource` field is not null
+     * set state *ready*
+  * else if `input`s exist where each `input.resource` field is not null
      * create `RunJob` for each `Resource` combination
-     * add `RunJob` to **runjobs_ready**
+     * set state *ready*
   * else
-     * add `RunJob` to **runjobs_notready**
-* for each `RunJob` in **runjobs_ready**
- 
+     * set state *not ready*
+  * set notification callback to tell Rodan engine that `RunJob` has completed
+
+# RunJob notification callback
+* set state of `RunJob` accordingly
+* if number of `RunJob`s with state *not ready* == 0
+ * `WorkflowRun` completed
+ * return
+* for each `RunJob` in `WorkflowRun` with state *not ready*
+ * **ready** <-- True
+ * for each `input` where `port` is not null
+   * if associated `output` has not been created in finished `RunJob`
+      * **ready** <-- False
+      * break
+ * if **ready**
+   * set state of `RunJob` to *ready*
+
+# WorkflowRun Execution
+* for each `RunJob` in `WorkflowRun` with state *ready*
+  * queue `RunJob` in Celery for execution
+  * set `RunJob` state as *queued*
