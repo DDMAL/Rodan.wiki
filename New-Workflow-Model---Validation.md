@@ -20,6 +20,26 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
    * return False
 * return True
 
+`WorkflowJob` "visit"
+---
+* if this `WorkflowJob` has been visited
+  * return True
+* if `WorkflowJob` is not *valid*
+ * return False
+* for each `input_port`
+  * if there exists a `Connection` that satisfies the `input_port`
+    * if the `Connection` has been visited
+      * return False
+    * visit `Connection`
+  * else if there exists a `resource_assignment` that satisfies the `input_port`
+    * if the `resource_assignment` has been visited
+      * return False
+    * visit `resource_assignment`
+  * else
+    * return False
+* `WorkflowJob` has been visited
+* return True  
+
 `Workflow` Validation
 ---
 * if the number of `WorkflowJob`s is 0
