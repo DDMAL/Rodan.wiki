@@ -29,7 +29,3 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 * for each `WorkflowJob`
  * if the `WorkflowJob` is not *valid*
    * return *invalid*
- * for each `input_port` in the `WorkflowJob`
-   * if the `input_port` has no associated `Connection` OR no associated entry in the `resource_assignment`
- * if the `WorkflowJob` has an `output_port` with no associated `input_port`, associate it with **child_list**
-* 
