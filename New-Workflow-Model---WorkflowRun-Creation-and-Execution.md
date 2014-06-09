@@ -6,10 +6,10 @@
 * **satisfied_workflowjobs** <-- []
 * while **workflowjob_refs** is not empty
  * for each `WorkflowJob` in **workflowjob_refs** 
-   * if `WoriflowJob' has no `input_port`s
-       * CREATE
-   * if `WorkflowJob`s `input_port`s are all satisfied
-       * CREATE
+   * if `WorkflowJob' has no `input_port`s or `WorkflowJob`s `input_port`s are all satisfied (i.e. the `input` is listed in the `resource_assignments` or an `output` has been created from an earlier `RunJob`
+       * create `RunJob`s for all possible `input` combinations
+       * remove `Workflow` from **workflowjob_refs**
+       * add `Workflow` to **satisfied_workflowjobs**
 
 
 # RunJob notification callback
