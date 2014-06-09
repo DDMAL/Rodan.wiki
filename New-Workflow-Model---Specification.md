@@ -4,7 +4,7 @@ test# Workflow Specification
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#job)
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowjob)
 * [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#connection)
-* [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow)
+* [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow-1)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#runjob)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowrun)
 * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
