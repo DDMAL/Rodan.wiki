@@ -26,10 +26,14 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 ---
 * if the number of `WorkflowJob`s is 0
  * return *invalid*
+
+## Check the Resources.
 * **multiple_resources_found** <= False
 * for each `resource_assignment` in `resource_assignments[]`
  * if the count of `resource_assignment.resource_list` > 1 
    * if **multiple_resources_found** == True
      * return *invalid*
-       * **multiple_resources_found** <= True
+   * **multiple_resources_found** <= True
  * for each `resource` in `resource_assignment.resource_list`
+   * if the `Resource` cannot be found in the `Workflow`
+     * return *invalid*
