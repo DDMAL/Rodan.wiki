@@ -38,5 +38,8 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
    * return False
  * add the associated `WorkflowJob` to **start_points**
 * for each `WorkflowJob` in **start_points**
- * if `WorkflowJob` is not **valid**
+ * traverse the implicit tree; if a node (i.e. `WorkflowJob`) visit returns False
    * return False
+ * if there exists a `WorkflowJob` or `Connection` that has not been visited
+   * return False
+* return True
