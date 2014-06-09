@@ -48,7 +48,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
   * if the count of `resource_assignment.resource_list` > 1 
     * if **multiple_resources_found** == True
       * return False
-   * **multiple_resources_found** <= True
+     * **multiple_resources_found** <= True
  * for each `resource` in `resource_assignment.resource_list`
    * if the `Resource` cannot be found in the `Workflow`
      * return False
