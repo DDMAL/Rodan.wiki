@@ -32,6 +32,9 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 ---
 * if the number of `WorkflowJob`s is 0
  * return *invalid*
+* for each `Connection`
+ * if `Connection` is *invalid*
+   * return *invalid*
 * for each `WorkflowJob`
  * if the `WorkflowJob` is not *valid*
    * return *invalid*
