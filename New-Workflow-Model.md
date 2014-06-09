@@ -100,11 +100,6 @@ Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. An
 
 Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
-### `resource_assignment[]`
-For fully sastisfied `WorkflowJob`s, this will be empty. Each `resource_assignment` in the list is composed of:
-* input_port: a reference to a specific `WorkflowJob`'s input_port
-* resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
-
 ## `Connection`
 A `Connection` object describes exactly how `WorkflowJob`s are connected together.
 
@@ -144,6 +139,14 @@ The `resources[]` are a collection of `Resource`s that the user chooses to assoc
 
 ### `connections[]`
 This is a list of `Connection` objects associated with the `Workflow`, describing exactly how the `workflow_jobs` are related.
+
+### `resource_assignment[]`
+This is a list of `resource_assignment`s associated with the `Workflow`.  Each `resource_assignment` in the list is composed of:
+
+* input_port: a reference to a specific `WorkflowJob`'s input_port
+* resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
+
+Put another way, a `resource_assignment` assigns `Resource`s with those `input_port`s that are `unsatisfied` because they receive no input from another `WorkflowJob`s `output_port`s.
 
 ## `RunJob`
 
