@@ -90,7 +90,7 @@ Where an `input_port_type` defined what a `Job` CAN take, an `input_port` define
 Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
 
 ###### Satisfication:
-Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. A satisfied `input_port` has at least one `Resource` associated with it, while an unsatisfied one has no `Resource`s. Any `WorkflowJob` with one or more unsatisfied `input_port`s is also called unsatisfied.
+Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. An `input_port` is *satisfied* iff a `Resource` associated with it. Any `WorkflowJob` with one or more *unsatisfied* `input_port`s is also called *unsatisfied*.
 
 ### `output_ports[]`
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
