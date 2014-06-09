@@ -1,6 +1,6 @@
 # WorkflowRun Creation
 
-*Note: this assumes the `Workflow` is valid.*
+This assumes the `Workflow` is valid.
 
 * **workflowjob_refs** <-- references to all `WorkflowJob`s (array)
 * **satisfied_workflowjobs** <-- []
@@ -11,6 +11,7 @@
        * remove `Workflow` from **workflowjob_refs**
        * add `Workflow` to **satisfied_workflowjobs**
 
+*Note: the implementation of this algorithm will have to keep track of what `output`s are available so as to check whether a potential `RunJob`'s `input`s are.  It might be wise to have a temporary 2D array that maps a `Workflow` to its associated `RunJob`s.*
 
 # RunJob notification callback
 * set state of `RunJob` accordingly
