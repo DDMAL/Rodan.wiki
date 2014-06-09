@@ -26,7 +26,6 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 ---
 * if the number of `WorkflowJob`s is 0
  * return False
-
 * **multiple_resources_found** <= False
 * **start_points** <= []
 * for each `resource_assignment` in `resource_assignments[]`
