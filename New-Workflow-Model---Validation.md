@@ -37,3 +37,6 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
  * if the associated `input_port` cannot be found
    * return False
  * add the associated `WorkflowJob` to **start_points**
+* for each `WorkflowJob` in **start_points**
+ * if `WorkflowJob` is not **valid**
+   * return False
