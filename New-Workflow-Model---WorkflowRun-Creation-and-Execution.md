@@ -1,22 +1,16 @@
 # WorkflowRun Creation
 
-*Note: this is almost identical to the `Workflow` Validation algorithm in [[New-Workflow-Model---Validation]].*
+*Note: this assumes the `Workflow` is valid.*
 
-* if `Workflow` is not valid
- * return Error
+* **workflowjob_refs** <-- references to all `WorkflowJob`s (array)
 * **satisfied_workflowjobs** <-- []
-* for each `WorkflowJob` that has no `input_port`s
- * add `WorkflowJob` to **satisfied_workflowjobs**
-* for each `WorkflowJob` whose `input_port`s are all satisfied by `resource_assignment`s
- * add `WorkflowJob` to **satisfied_workflowjobs**
- * if this `WorkflowJob` has an `input_port` that is assigned a collection of `Resource`s
-   * **satisfied_workflowjobs** <-- this `WorkflowJob`
+* while **workflowjob_refs** is not empty
+ * for each `WorkflowJob` in **workflowjob_refs** 
+   * if `WoriflowJob' has no `input_port`s
+       * CREATE
+   * if `WorkflowJob`s `input_port`s are all satisfied
+       * CREATE
 
-* for each `WorkflowJob` in **start_points**
- * traverse the implicit graph downwards (i.e. `output_port` to `input_port`) and do the following on each node (in order):
-   * if a node (i.e. WorkflowJob) has already been visited
-       * continue traversal, disregarding visited node's subtree
-   * visit the node
 
 # RunJob notification callback
 * set state of `RunJob` accordingly
