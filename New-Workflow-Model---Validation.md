@@ -60,7 +60,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
    * if a node (i.e. `WorkflowJob`) visit returns False
      * return False
    * if a node (i.e. `WorkflowJob`) has already been visited
-     * break
+     * continue
 * if there exists a `WorkflowJob` or `Connection` that has not been visited
  * return False
 * return True
