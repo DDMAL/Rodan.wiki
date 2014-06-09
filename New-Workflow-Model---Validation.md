@@ -16,7 +16,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
  * if the number of `input_port`s does not meet the `input_port_type` requirements
    * return False
 * for each `setting` of the associated `Job`'s `settings[]`
- * if the associated `WorkflowJob` `setting` DNE OR its value is outside the specified range OR is not of the correct type
+ * if the associated `WorkflowJob` `setting` DNE or its value is outside the specified range or is not of the correct type
    * return False
 * return True
 
