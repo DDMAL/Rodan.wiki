@@ -1,5 +1,3 @@
-A `Workflow` is considered *valid* if:
-
 In order to be valid, a `Workflow` must have:
 
 * at least one `WorkflowJob`
