@@ -22,6 +22,11 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
    * return *invalid*
 * return *valid*
 
+`Connection` Validation
+---
+* if either the `input_port OR `output_port` do not match a `WorkflowJob`
+  * return *invalid*
+
 `Workflow` Validation
 ---
 * if the number of `WorkflowJob`s is 0
