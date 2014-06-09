@@ -4,7 +4,6 @@
 
 * if `Workflow` is not valid
  * return Error
-
 * **satisfied_workflowjobs** <-- []
 * for each `WorkflowJob` that has no `input_port`s
  * add `WorkflowJob` to **satisfied_workflowjobs**
