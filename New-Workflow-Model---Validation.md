@@ -10,17 +10,6 @@ In order to be valid, a `Workflow` must have:
 Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 
 # Validation Algorithm
-
-`Workflow` Validation
----
-* if the number of `WorkflowJob`s is 0
- * return *invalid*
-* for each `WorkflowJob`
- * for each `input_port` in the `WorkflowJob`
-  * if the `input_port` has no associated `Connection` OR no associated entry in the `resource_assignment`
- * if the `WorkflowJob` has an `output_port` with no associated `input_port`, associate it with **child_list**
-* 
-
 `WorkflowJob` Validation
 ---
 * if there exists 0 `output_port`s
@@ -32,3 +21,13 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
  * if the associated `WorkflowJob` `setting` DNE OR its value is outside the specified range OR is not of the correct type
   * return *invalid*
 return *valid*
+
+`Workflow` Validation
+---
+* if the number of `WorkflowJob`s is 0
+ * return *invalid*
+* for each `WorkflowJob`
+ * for each `input_port` in the `WorkflowJob`
+  * if the `input_port` has no associated `Connection` OR no associated entry in the `resource_assignment`
+ * if the `WorkflowJob` has an `output_port` with no associated `input_port`, associate it with **child_list**
+* 
