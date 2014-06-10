@@ -11,9 +11,9 @@
  * add `WorkflowJob` to **satisfied_workflowjobs**
 * for each `WorkflowJob` in **start_points**
  * traverse the implicit graph downwards (i.e. `output_port` to `input_port`) and do the following on each node (in order):
-   * if a node (i.e. WorkflowJob) has already been visited
+   * if a node (i.e. `WorkflowJob`) has already been visited (i.e. associated `RunJob`s created)
        * continue traversal, disregarding visited node's subtree
-   * visit the node
+   * create `RunJob`s
 
 # RunJob notification callback
 * set state of `RunJob` accordingly
