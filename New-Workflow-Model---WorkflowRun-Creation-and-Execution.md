@@ -22,10 +22,12 @@
    * add `input` for this `input_port`, using the information from the appropriate `output` of `RunJob` B
  * for each `input_port` with associated `resource_assignment`
    * add `input` for this `input_port`, using the information from the appropriate `resource_assignment`
- * add `WorkflowJob` A <-> `RunJob` A to **workflowjob_runjob_map** 
-   
+ * add `WorkflowJob` A <-> `RunJob` A to **workflowjob_runjob_map**
 
-
-
+# Create `WorkflowRun`
 * **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
 * **singleton_workflowjobs** <-- Get "Singleton" `WorkflowJob`s
+* **workflowjob_runjob_map** <-- []
+* for each **endpoint_workflowjobs**
+ * run Create `RunJob` on `WorkflowJob`
+ * clear **workflowjob_runjob_map** of those entries associated with `WorkflowJob`s that do not exist in **singleton_workflowjobs**
