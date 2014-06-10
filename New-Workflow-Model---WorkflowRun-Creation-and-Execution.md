@@ -9,8 +9,6 @@
  * add `WorkflowJob` to **satisfied_workflowjobs**
 * for each `WorkflowJob` whose `input_port`s are all satisfied by `resource_assignment`s
  * add `WorkflowJob` to **satisfied_workflowjobs**
- * if this `WorkflowJob` has an `input_port` that is assigned a collection of `Resource`s
-   * **satisfied_workflowjobs** <-- this `WorkflowJob`
 
 * for each `WorkflowJob` in **start_points**
  * traverse the implicit graph downwards (i.e. `output_port` to `input_port`) and do the following on each node (in order):
