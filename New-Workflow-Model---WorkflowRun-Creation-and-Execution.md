@@ -8,6 +8,7 @@
    * add the associated `WorkflowJob` to **start_points**
 * for each `WorkflowJob` that has no `input_port`s and is not already in **start_points**
  * add `WorkflowJob` to **start_points**
+* return **start_points** and **multiple_resources_start_point**
 
 # Travers Multi-resource Start Point Graph
 * traverse the implicit graph downwards (i.e. `output_port` to `input_port`) from **multiple_resources_start_point** and do the following on each node (in order):
