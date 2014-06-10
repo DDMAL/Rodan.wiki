@@ -13,3 +13,5 @@
 
 # Create `RunJob`s
 *Note: this algorithm assumes a single `Resource` for each `input_port` that gets a `Resource` via a `resource_assignment`.*
+
+* **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
