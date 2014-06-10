@@ -11,7 +11,21 @@
    * add `WorkflowJob` to **endpoint_workflowjobs**
 * return **endpoint_workflowjobs**
 
-# Create `RunJob`s
-*Note: this algorithm assumes a single `Resource` for each `input_port` that gets a `Resource` via a `resource_assignment`.*
+# Create `RunJob`
+* if `WorkflowJob` A has no associated `RunJob` in **workflowjob_runjob_map**
+ * create `RunJob` A
+ * create `Resource` entries (setting `origin` accordingly) for `RunJob` A's `outputs[]` and add to `RunJob.outputs[]`
+ * for each `input_port` with associated `Connection` that points to `WorkflowJob` B's `output_port`
+   * if `WorkflowJob` B has no associated `RunJob` in **workflowjob_runjob_map**
+      * run Create `RunJob` on `Workflow` B
+   * get `RunJob` for `Workflow` B (call it `RunJob` B)
+   * add `input` for this `input_port`, using the information from the appropriate `output` of `RunJob` B
+ * for each `input_port` with associated `resource_assignment`
+   * add `input` for this `input_port`, using the information from the appropriate `resource_assignment`
+ * add `WorkflowJob` A <-> `RunJob` A to **workflowjob_runjob_map** 
+   
+
+
 
 * **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
+* **singleton_workflowjobs** <-- Get "Singleton" `WorkflowJob`s
