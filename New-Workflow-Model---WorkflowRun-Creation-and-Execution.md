@@ -12,4 +12,4 @@
 * return **endpoint_workflowjobs**
 
 # Create `RunJob`s
-*Note: this algorithm assumes a single `Resource` for each `input_port` that gets a `Resource` via a `resource_assignment`
+*Note: this algorithm assumes a single `Resource` for each `input_port` that gets a `Resource` via a `resource_assignment`.*
