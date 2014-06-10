@@ -19,6 +19,12 @@ A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resou
 ### `type`
 A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.
 
+### `origin`
+The `origin` is a duple representing the source of the `Resource`.  `Resource`s can be created in two ways:
+
+1. Uploaded by a user into the project.  In this case, `origin` is **null**.
+2. Created as the result of a `RunJob`.  In this case, `origin` has {`runjob`: ref to `RunJob`, `output`: `name` of associated `output` in `RunJob`}
+
 ## `Job`
 `Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
 
