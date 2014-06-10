@@ -159,12 +159,12 @@ The `job_settings` are the settings associated with the `WorkflowJob` that is be
 
 ### `inputs[]`
 The `inputs[]` of a `RunJob` are duples containing the `input_port`s and their associated `Resource`s for that particular `RunJob`. There must be one `input` in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original `Resource`s associated with the `Workflow`, not an `output` of another `RunJob`, as is the case otherwise.
-* port: a reference to one of the `WorkflowJob`'s `input_port`s
+* input_port: a reference to one of the `WorkflowJob`'s `input_port`s
 * resource: the precise `Resource` that this `RunJob` will act on
 
 ### `outputs[]`
 A  `RunJob`'s `outputs[]` are the results of performing a job on the specific input `Resource`s. There must be one `output` for each `output_port` in the `RunJob`'s associated `WorkflowJob`. These are also duples.
-* port: a reference to one of the `WorkflowJob`'s `output_port`s
+* output_port: a reference to one of the `WorkflowJob`'s `output_port`s
 * resource: the precise `Resource` emitted by the `RunJob` at that output_port
 
 ## `WorkflowRun`
