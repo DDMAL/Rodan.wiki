@@ -2,7 +2,6 @@
 
 This assumes the `Workflow` is valid.
 
-* **satisfied_workflowjobs** <-- []
 * for each `WorkflowJob`
  * if `WorkflowJob` has no `input_port`s or `WorkflowJob`s `input_port`s are all satisfied (i.e. the `input` is listed in the `resource_assignments` or an `output` has been created from an earlier `RunJob`)
     * create `RunJob`s for all possible `input` combinations
