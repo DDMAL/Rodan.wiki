@@ -10,3 +10,6 @@
  * if an `output_port` is not referenced in `Connections`
    * add `WorkflowJob` to **endpoint_workflowjobs**
 * return **endpoint_workflowjobs**
+
+# Create `RunJob`s
+*Note: this algorithm assumes a single `Resource` for each `input_port` that gets a `Resource` via a `resource_assignment`
