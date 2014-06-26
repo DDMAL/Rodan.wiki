@@ -32,7 +32,7 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Installing Dependencies]]
 * [[Classifier Interface]]
 
-#### New Workflow Model
+## New Workflow Model
 * [Specification](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification)
 * [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
 * [WorkflowRun Creation and Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation-and-Execution)
