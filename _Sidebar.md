@@ -11,6 +11,7 @@
 * [[Rodan ERD]]
 * [[Introduction to job modules]]
 * [[Examples]]
+* [[Tests]]
 
 #### Client documentation
 * [[Cappuccino Development Resources]]
