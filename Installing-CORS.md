@@ -21,8 +21,7 @@ This tells Django what headers to expose in responses.  The headers `Set-Cookie`
 ## Configuring your web server
 Little needs to be done for the web server to be setup for CORS.  The example provided below is a site-specific for nginx on `rodan-dev.simssa.ca`.  
 
-`
-upstream rodan {
+`upstream rodan {
     server unix:/tmp/rodan.sock fail_timeout=0;
 }
 
