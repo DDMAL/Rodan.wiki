@@ -59,4 +59,3 @@ Little needs to be done for the web server to be setup for CORS.  The example pr
             alias /mnt/rodan/rodan-dev.simssa.ca/data;
         }
     }
-`
