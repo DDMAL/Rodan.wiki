@@ -4,7 +4,7 @@
 * [[Installation on Mac]]
 * [[Installation on Ubuntu]]
 * [[Installation without Salt]]
-* [[Setting up CORS functionality]]
+* [[Installing CORS]]
 * [[Server Startup]]
 
 #### Server documentation
