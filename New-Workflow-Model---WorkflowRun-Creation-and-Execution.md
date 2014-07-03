@@ -28,9 +28,13 @@ This recursively creates `RunJob`s.  Assume the input `WorkflowJob` is A.
  * add `WorkflowJob` A <-> `RunJob` A to **workflowjob_runjob_map**
 
 # Create `WorkflowRun`
+This goes through the end-points and builds `RunJob`s upwards. Those `WorkflowJob`s that are "singletons" have references kept for them so they are not recreated.
+
+The outer loop iterates over a `resource_assignment` that has multiple `Resource`s.
 * **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
 * **singleton_workflowjobs** <-- Get "Singleton" `WorkflowJob`s
 * **workflowjob_runjob_map** <-- []
+* if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resource_list[]` > 1, execute the following loop using a unique `Resource` from the `resource_list[]` at each iteration; else, execute the loop as is
 * for each **endpoint_workflowjobs**
  * run Create `RunJob` on `WorkflowJob`
  * clear **workflowjob_runjob_map** of those entries associated with `WorkflowJob`s that do not exist in **singleton_workflowjobs**
