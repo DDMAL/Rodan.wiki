@@ -21,7 +21,7 @@ This recursively creates `RunJob`s.  Assume the input `WorkflowJob` is A.
  * for each `input_port` with associated `Connection` that points to a `WorkflowJob`'s (call it B) `output_port`
     * if `WorkflowJob` B has no associated `RunJob` in **workflowjob_runjob_map**
         * run Create `RunJob` on `Workflow` B
-    * get `RunJob` for `Workflow` B (call it `RunJob` B)
+    * get `RunJob` for `WorkflowJob` B (call it `RunJob` B)
     * add `input` for this `input_port`, using the information from the appropriate `output` of `RunJob` B
  * for each `input_port` with associated `resource_assignment`
    * add `input` for this `input_port`, using the information from the appropriate `resource_assignment`
