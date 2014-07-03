@@ -5,7 +5,8 @@ A "singleton" in this context is a `WorkflowJob` that will have exactly one `Run
  * traverse down graph (i.e. from `input_port` to `output_port`); for each node (i.e. `WorkflowJob`) visited, remove it from **singleton_workflowjobs**
 * return **singleton_workflowjobs**
 
-# Get "End-point" `WorkflowJob`s
+# Get "end-point" `WorkflowJob`s
+An "end-point" is simply a stopping point in the execution path.  End-points are used as the starting place for building `RunJob`s.
 * **endpoint_workflowjobs** <-- []
 * for each `WorkflowJob`
  * if an `output_port` is not referenced in `Connections`
