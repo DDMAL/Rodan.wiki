@@ -1,4 +1,5 @@
 # Get "Singleton" `RunJob`s
+A "singleton" in this context is a `WorkflowJob` that will have exactly one `RunJob` associated with it in a `WorkflowRun`.  That is, it does not exist in an execution path that is involved with a `resource_assignment` that has multiple `Resource`s. The `output` of this singleton will be used as many times as required for the `WorkflowRun`.
 * **singleton_workflowjobs** <-- all `WorkflowJob`s
 * if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resource_list[]` > 1
  * traverse down graph (i.e. from `input_port` to `output_port`); for each node (i.e. `WorkflowJob`) visited, remove it from **singleton_workflowjobs**
