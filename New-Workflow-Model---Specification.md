@@ -1,4 +1,5 @@
-test# Workflow Specification
+# Workflow Specification
+**This specification is out of date. Probably don't try to glean any information from it right now.**
 
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#job)
@@ -16,14 +17,11 @@ A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resou
 
 ![Resource](images/Resource.jpg)
 
-### `type`
-A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.
+### `resource_type`
+A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc. When a `Resource` is uploaded the `resource_type` is automatically detected using Python's `mimetypes` library.
 
 ### `origin`
-The `origin` is a duple representing the source of the `Resource`.  `Resource`s can be created in two ways:
-
-1. Uploaded by a user into the project.  In this case, `origin` is **null**.
-2. Created as the result of a `RunJob`.  In this case, `origin` has {`runjob`: ref to `RunJob`, `output`: `name` of associated `output` in `RunJob`}
+The `origin` field is a reference to the `Output` model associated with the `RunJob` that produced the `Resource`. This can be null, if the `Resource` was uploaded by user, and not produced as an output of a job.
 
 ## `Job`
 `Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
