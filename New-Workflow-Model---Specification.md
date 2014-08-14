@@ -28,7 +28,7 @@ The `origin` field is a reference to the `Output` model associated with the `Run
 
 (`Job`s are used to create `WorkflowJob`s.  A `WorkflowJob` is an "instance" of a `Job` with `Job.settings[]` values set and associated `input_port`s and `output_port`s.  These are described later.)
 
-### `settings[]`
+#### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.) Default values for the `settings[]` must be set in the `Job` model.
 
 The list of `InputPortTypes` and `OutputPortTypes` associated with a `Job` are serialized with the `Job` object. 
@@ -36,36 +36,36 @@ The list of `InputPortTypes` and `OutputPortTypes` associated with a `Job` are s
 These are the possible `InputPortType` definitions associated with a `Job`.  Each `Job` may have 0 or more `InputPortType`s defined. `InputPortType`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters below imply that some inputs may not be needed, or that a particular input may need to be included more than once.
 An `InputPortType` has the following fields:
 
-###`job`
+####`job`
 The `Job` that this `InputPortType` is associated with.
-###`name`
+####`name`
 A name unique to the other `InputPortType`s in the `Job`
-###`resource_type`
+####`resource_type`
 A list of integers which correspond to the types defined in `rodan.settings`.
-###`minimum`
+####`minimum`
 The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
-###`maximum`
+####`maximum`
 The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
 ## `OutputPortType`
 These are the possible `OutputPortType` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `OutputPortType`s defined. `OutputPortType`s define what kind of data (i.e. `Resource`s) this particular job will output. An `OutputPortType` has these fields:
 
-###`job`
+####`job`
 Foreign key to the `Job` that this `OutputPortType` is associated with.
-###`name`
+####`name`
 A name unique to the other `OutputPortType`s in the `Job`
-###`resource_type`
+####`resource_type`
 A list of integers which correspond to the types defined in `rodan.settings`.
-###`minimum`
+####`minimum`
 The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
-###`maximum`
+####`maximum`
 The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
 
 ## `WorkflowJob`
 A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
 
-### `job`
+#### `job`
 This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
 
 The list of `InputPort`s and `OutputPort`s associated with a `WorkflowJob` are serialized with the `WorkflowJob` object (i.e. there is an `input_ports[]` field and an `output_ports[]` field in the `WorkflowJobSerializer`).
@@ -73,11 +73,11 @@ The list of `InputPort`s and `OutputPort`s associated with a `WorkflowJob` are s
 ## `InputPort`
 An `InputPort` is a model consisting of an optional `label` unique to the other `InputPort`s of the `WorkflowJob`, a reference to an `InputPortType` and a reference to a `WorkflowJob`.
 
-###`workflow_job`
+####`workflow_job`
 Foreign key reference to the associated `WorkflowJob`
-###`input_port_type`
+####`input_port_type`
 Foreign key reference to associated `InputPortType`
-###`label`
+####`label`
 An optional name unique to the other `InputPort`s in the `WorkflowJob`  (really only for the user) - the default label of an `InputPort` is the name of its associated `InputPortType`
 
 Where an `InputPortType` defined what a `Job` CAN take, an `InputPort` defines what a `WorkflowJob` WILL take when it is executed. 
@@ -87,32 +87,34 @@ Note: the number of `InputPort`s for a particular `InputPortType` must be within
 ###### Satisfication:
 Any given `InputPort` is in one of two states: *satisfied* or *unsatisfied*. An `InputPort` is *satisfied* iff a `Resource` associated with it. `InputPort`s get assigned `Resource`s by being associated with a `Connection` object (see below). Any `WorkflowJob` with one or more *unsatisfied* `InputPort`s is also called *unsatisfied*.
 
-### `output_ports[]`
-`output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
+## `OutputPort`
+Each `WorkflowJob` MUST have at least one `OutputPort`, although it is not necessary for an `OutputPort` to exist for each `OutputPortType`.
 
-* label (string): an optional name unique to the other `output_port`s in the `WorkflowJob` (also only for the user) - the default label of an `output_port` is the name of its associated `output_port_type`
-* output_port_type (ref): reference to associated `output_port_type`
+####`workflow_job`
+Foreign key reference to the associated `WorkflowJob`
+####`output_port_type`
+Foreign key reference to associated `OutputPortType`
+####`label`
+An optional name unique to the other `OutputPort`s in the `WorkflowJob`  (really only for the user) - the default label of an `OutputPort` is the name of its associated `OutputPortType`
 
-Where an `output_port_type` defined what a `Job` CAN provide, an `output_port` defines what a `WorkflowJob` WILL provide when it is finished executing.
+Where an `OutputPortType` defined what a `Job` CAN provide, an `OutputPort` defines what a `WorkflowJob` WILL provide when it is finished executing.
 
 ## `Connection`
 A `Connection` object describes exactly how `WorkflowJob`s are connected together.
 
-![Connection](images/connection.jpg)
+#### `input_port`
+An `input_port` is a reference to the specific `InputPort` that is on the "input" end of the connection.
 
-### `input_port`
-An `input_port` is a reference to the specific `input_port` of the `input_workflow_job` that is on the "input" end of the connection.
+#### `input_workflow_job`
+This is a reference to the the `WorkflowJob` associated with the `input_port`.
 
-### `input_workflow_job`
-This is a reference to the the `WorkflowJob` where the `input_port` is located.
+#### `output_port`
+The `output_port`, similarly, is the precise `OutputPort` of the outputting `WorkflowJob`..
 
-### `output_port`
-The `output_port`, similarly, is the precise `output_port` of the outputting `WorkflowJob` (referenced in `output_workflow_job`).
+#### `output_workflow_job`
+This is the `WorkflowJob` associated with the `output_port`.
 
-### `output_workflow_job`
-This is the `WorkflowJob` that is outputting a `Resource` in the connection.
-
-### `workflow`
+#### `workflow`
 A reference to the `Workflow` which the `WorkflowJob`s are a part of.
 
 ## `Workflow`
@@ -123,20 +125,6 @@ In order to be valid, a `Workflow` must have:
 * at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
 * at least one `Resource` for each initially unsatisfied `input_port`
 * at most one initially unsatisfied `input_port` with more than one associated `Resource`
-
-![Workflow](images/workflow_node.jpg)
-
-### `workflow_jobs[]`
-This is where the `WorkflowJob`s associated with the `Workflow` are referenced.
-
-### `resources[]`
-The `resources[]` are a collection of `Resource`s that the user chooses to associate with the `Workflow`. They must be associated with the appropriate input_ports of the unsatisfied `WorkflowJob`s.
-
-### `connections[]`
-This is a list of `Connection` objects associated with the `Workflow`, describing exactly how the `workflow_jobs` are related.
-
-### `resource_assignment[]`
-This is a list of `resource_assignment`s associated with the `Workflow`.  Each `resource_assignment` in the list is composed of:
 
 * input_port: a reference to a specific `WorkflowJob`'s input_port
 * resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
