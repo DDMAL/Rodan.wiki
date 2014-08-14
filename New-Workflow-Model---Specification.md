@@ -15,10 +15,8 @@ Note: only those entity parameters that are not intuitively obvious are discusse
 ## `Resource`
 A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
 
-![Resource](images/Resource.jpg)
-
 ### `resource_type`
-A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc. When a `Resource` is uploaded the `resource_type` is automatically detected using Python's `mimetypes` library.
+A `type` is one of several pre-defined type-labels.  For example, types could include different image formats, XML, binary, text formats, etc.
 
 ### `origin`
 The `origin` field is a reference to the `Output` model associated with the `RunJob` that produced the `Resource`. This can be null, if the `Resource` was uploaded by user, and not produced as an output of a job.
@@ -28,55 +26,55 @@ The `origin` field is a reference to the `Output` model associated with the `Run
 
 (`Job`s are used to create `WorkflowJob`s.  A `WorkflowJob` is an "instance" of a `Job` with `Job.settings[]` values set and associated `input_port`s and `output_port`s.  These are described later.)
 
-![Job](images/Job.jpg)
-
 ### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.) Default values for the `settings[]` must be set in the `Job` model.
 
-### `input_port_types[]`
-These are the possible `input_port_type` definitions associated with a `Job`.  Each `Job` may have 0 or more `input_port_type`s defined.  An `input_port_type` consists of:
+## `InputPortType`
+These are the possible `InputPortType` definitions associated with a `Job`.  Each `Job` may have 0 or more `InputPortType`s defined.  An `InputPortType` has the following fields:
 
-* name (string): a name unique to the other `input_port_type`s in the `Job`
-* resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
-* minimum (non-negative integer): the minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
-* maximum (non-negative integer): the maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
+###`job`
+The `Job` that this `InputPortType` is associated with.
+###`name`
+A name unique to the other `InputPortType`s in the `Job`
+###`resource_type`
+A list of integers which correspond to the types defined in `rodan.settings`.
+###`minimum`
+The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
+###`maximum`
+The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
-`input_port_type`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters above imply that some inputs may not be needed, or that a particular input must be included more than once.
+`InputPortType`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters above imply that some inputs may not be needed, or that a particular input must be included more than once.
 
-### `output_port_types[]`
-These are the possible `output_port_type` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `output_port_type`s defined.  An `output_port_type` consists of:
+## `OutputPortType`
+These are the possible `OutputPortType` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `OutputPortType`s defined.  An `OutputPortType` has these fields:
 
-* name (string): a name unique to the other `output_port_type`s in the `Job`
-* resource_type (enum): the type of `Resource` the `Job` expects; this coincides with `Resource.type`
+###`job`
+Foreign key to the `Job` that this `OutputPortType` is associated with.
+###`name`
+A name unique to the other `OutputPortType`s in the `Job`
+###`resource_type`
+A list of integers which correspond to the types defined in `rodan.settings`.
+###`minimum`
+The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' must use in order to meet the execution requirements
+###`maximum`
+The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
-`output_port_type`s define what kind of data (i.e. `Resource`s) this particular job will output.
+`OutputPortType`s define what kind of data (i.e. `Resource`s) this particular job will output.
 
 ## `WorkflowJob`
 A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
 
-![WorkflowJob](images/WorkflowJob.jpg)
-
 ### `job`
 This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
 
-### `settings[]`
-These are key/value pairs that correspond to the associated `Job`'s `settings[]`.  For example, suppose we have `Job A` with `settings[]`s defined as follows:
+## `InputPort`
+An `InputPort` is a model consisting of an optional `label` unique to the other `InputPort`s of the `WorkflowJob`, a reference to an `InputPortType` and a reference to a `WorkflowJob`.
 
-* threshold: non-negative integer
-* debug: Boolean.
 
-A `WorkflowJob` with its `job` parameter set to `Job A`'s uuid (or however `WorkflowJob`s will point to their associated `Job`s) could have `settings[]` as follows:
-
-* threshold: 10
-* debug: true.
-
-The `WorkflowJob.settings[]` must contain a key/value pair for each corresponding entry in the associated `Job.settings[]`.
-
-### `input_ports[]`
-`input_ports[]` is the array of `input_port`s.  An `input_port` is simply a duple consisting of an optional `label` unique to the other `input_port`s of the `WorkflowJob` and a reference to an `input_port_type` of the associated `Job`.
-
-* label (string): an optional name unique to the other `input_port`s in the `WorkflowJob`  (really only for the user) - the default label of an `input_port` is the name of its associated `input_port_type`
-* input_port_type (ref): reference to associated `input_port_type`
+###`InputPortType`
+Reference to associated `InputPortType`
+###`label`
+An optional name unique to the other `InputPort`s in the `WorkflowJob`  (really only for the user) - the default label of an `InputPort` is the name of its associated `InputPortType`
 
 Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take when it is executed. 
 
