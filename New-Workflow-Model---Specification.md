@@ -8,7 +8,9 @@
 * `InputPort`/`OutputPort`
 * [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#connection)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow-1)
+* `ResourceAssignment`
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#runjob)
+* `Input`/`Output`
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowrun)
 * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 
@@ -126,10 +128,21 @@ In order to be valid, a `Workflow` must have:
 * at least one `Resource` for each initially unsatisfied `input_port`
 * at most one initially unsatisfied `input_port` with more than one associated `Resource`
 
-* input_port: a reference to a specific `WorkflowJob`'s input_port
-* resource_list: an array with each entry referencing one of the `Resource`s associated with the `Workflow`
+##`ResourceAssignment`
+A `ResourceAssignment` assigns `Resource`s to those `InputPort`s that are `unsatisfied` because they receive no input from another `WorkflowJob`'s `OutputPort`s. These are the fields on a `ResourceAssignment`:
 
-Put another way, a `resource_assignment` assigns `Resource`s with those `input_port`s that are `unsatisfied` because they receive no input from another `WorkflowJob`s `output_port`s.
+####`input_port`
+A reference to a specific `InputPort`
+
+####`resources`
+A `ManyToMany` field referencing zero or more `Resource`s
+
+####`workflow`
+A reference to the `Workflow` where the `ResourceAssignment` drama is unfolding
+
+####`workflow_job`
+A reference to the `WorkflowJob` where the `input_port` above is located
+
 
 ## `RunJob`
 
@@ -145,15 +158,27 @@ The `job_settings` are the settings associated with the `WorkflowJob` that is be
 ### `needs_input`
 `needs_input` is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
-### `inputs[]`
-The `inputs[]` of a `RunJob` are duples containing the `input_port`s and their associated `Resource`s for that particular `RunJob`. There must be one `input` in the `RunJob` for each `input_port` in the `WorkflowJob`. If there is an unsatisfied `input_port` present, then its `input` should be one of the original `Resource`s associated with the `Workflow`, not an `output` of another `RunJob`, as is the case otherwise.
-* input_port: a reference to one of the `WorkflowJob`'s `input_port`s
-* resource: the precise `Resource` that this `RunJob` will act on
+The list of `Input`s and `Output`s associated with a `RunJob` are serialized with the `RunJob` object.
 
-### `outputs[]`
-A  `RunJob`'s `outputs[]` are the results of performing a job on the specific input `Resource`s. There must be one `output` for each `output_port` in the `RunJob`'s associated `WorkflowJob`. These are also duples.
-* output_port: a reference to one of the `WorkflowJob`'s `output_port`s
-* resource: the precise `Resource` emitted by the `RunJob` at that output_port
+## `Input`
+There must be one `Input` associated with a `RunJob` for each `InputPort` in the `WorkflowJob`. If there is an unsatisfied `InputPort` present, then its `Input` should contain a reference to one of the original `Resource`s associated with the `Workflow`, not an `Output` of another `RunJob`, as is the case otherwise.
+
+####`input_port`
+A reference to an `InputPort`
+####`resource`
+A field containing a reference to the precise `Resource` that this `RunJob` will act on.
+####`run_job`
+Reference to the `RunJob` that will be executed
+
+## `Output`
+An `Output` is the result of performing a job on the specific input `Resource`s. There must be one `Output` for each `OutputPort` in the `RunJob`'s associated `WorkflowJob`.
+
+####`output_port`
+A reference to an `OutputPort`
+####`resource`
+The precise `Resource` that is output by the `RunJob` at the above-referenced `OutputPort`
+####`run_job`
+A reference to the `RunJob` associated with this `Output`
 
 ## `WorkflowRun`
 In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, Rodan will return a 400 BAD REQUEST response. 
