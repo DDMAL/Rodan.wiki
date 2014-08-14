@@ -3,14 +3,14 @@
 
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#job)
-* `InputPortType`/`OutputPortType`
+* [`InputPortType`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#inputporttype)/[`OutputPortType`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#outputporttype)
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowjob)
-* `InputPort`/`OutputPort`
+* [`InputPort`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#inputport)/[`OutputPort`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#outputport)
 * [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#connection)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow-1)
 * `ResourceAssignment`
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#runjob)
-* `Input`/`Output`
+* [`Input`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#input)/[`Output`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#output)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowrun)
 * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 
