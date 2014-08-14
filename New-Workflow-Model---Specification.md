@@ -3,7 +3,9 @@
 
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#job)
+* `InputPortType`/`OutputPortType`
 * [`WorkflowJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowjob)
+* `InputPort`/`OutputPort`
 * [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#connection)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow-1)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#runjob)
@@ -22,15 +24,17 @@ A `type` is one of several pre-defined type-labels.  For example, types could in
 The `origin` field is a reference to the `Output` model associated with the `RunJob` that produced the `Resource`. This can be null, if the `Resource` was uploaded by user, and not produced as an output of a job.
 
 ## `Job`
-`Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.  
+`Job`s are the templates that make up the executable tasks in a `Workflow`.  `Job`s themselves are not executed.  Rather, they are analogous to OOP classes in that they have parameters with well-defined ranges and input/output ports.
 
 (`Job`s are used to create `WorkflowJob`s.  A `WorkflowJob` is an "instance" of a `Job` with `Job.settings[]` values set and associated `input_port`s and `output_port`s.  These are described later.)
 
 ### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.) Default values for the `settings[]` must be set in the `Job` model.
 
+The list of `InputPortTypes` and `OutputPortTypes` associated with a `Job` are serialized with the `Job` object. 
 ## `InputPortType`
-These are the possible `InputPortType` definitions associated with a `Job`.  Each `Job` may have 0 or more `InputPortType`s defined.  An `InputPortType` has the following fields:
+These are the possible `InputPortType` definitions associated with a `Job`.  Each `Job` may have 0 or more `InputPortType`s defined. `InputPortType`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters below imply that some inputs may not be needed, or that a particular input may need to be included more than once.
+An `InputPortType` has the following fields:
 
 ###`job`
 The `Job` that this `InputPortType` is associated with.
@@ -43,10 +47,8 @@ The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' mu
 ###`maximum`
 The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
-`InputPortType`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters above imply that some inputs may not be needed, or that a particular input must be included more than once.
-
 ## `OutputPortType`
-These are the possible `OutputPortType` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `OutputPortType`s defined.  An `OutputPortType` has these fields:
+These are the possible `OutputPortType` definitions associated with a `Job`.  Each `Job` MUST have 1 or more `OutputPortType`s defined. `OutputPortType`s define what kind of data (i.e. `Resource`s) this particular job will output. An `OutputPortType` has these fields:
 
 ###`job`
 Foreign key to the `Job` that this `OutputPortType` is associated with.
@@ -59,7 +61,6 @@ The minimum number of `input_port`s of this `input_port_type` a 'WorkflowJob' mu
 ###`maximum`
 The maximum number of `input_port`s of this `input_port_type` a `WorkflowJob` may use in order to meet the execution requirements
 
-`OutputPortType`s define what kind of data (i.e. `Resource`s) this particular job will output.
 
 ## `WorkflowJob`
 A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `WorkflowJob`s, and this constitutes the control flow of the associated `Workflow`.  How a `WorkflowJob` connects to another depends on their respective `input_port`s and `output_port`s.
@@ -67,21 +68,24 @@ A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `W
 ### `job`
 This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
 
+The list of `InputPort`s and `OutputPort`s associated with a `WorkflowJob` are serialized with the `WorkflowJob` object (i.e. there is an `input_ports[]` field and an `output_ports[]` field in the `WorkflowJobSerializer`).
+
 ## `InputPort`
 An `InputPort` is a model consisting of an optional `label` unique to the other `InputPort`s of the `WorkflowJob`, a reference to an `InputPortType` and a reference to a `WorkflowJob`.
 
-
-###`InputPortType`
-Reference to associated `InputPortType`
+###`workflow_job`
+Foreign key reference to the associated `WorkflowJob`
+###`input_port_type`
+Foreign key reference to associated `InputPortType`
 ###`label`
 An optional name unique to the other `InputPort`s in the `WorkflowJob`  (really only for the user) - the default label of an `InputPort` is the name of its associated `InputPortType`
 
-Where an `input_port_type` defined what a `Job` CAN take, an `input_port` defines what a `WorkflowJob` WILL take when it is executed. 
+Where an `InputPortType` defined what a `Job` CAN take, an `InputPort` defines what a `WorkflowJob` WILL take when it is executed. 
 
-Note: the number of `input_port`s for a particular `input_port_type` must be within the associated `Job.minimum` and `Job.maximum` values.
+Note: the number of `InputPort`s for a particular `InputPortType` must be within the associated `InputPortType.minimum` and `InputPortType.maximum` values.
 
 ###### Satisfication:
-Any given `input_port` is in one of two states: *satisfied* or *unsatisfied*. An `input_port` is *satisfied* iff a `Resource` associated with it. Any `WorkflowJob` with one or more *unsatisfied* `input_port`s is also called *unsatisfied*.
+Any given `InputPort` is in one of two states: *satisfied* or *unsatisfied*. An `InputPort` is *satisfied* iff a `Resource` associated with it. `InputPort`s get assigned `Resource`s by being associated with a `Connection` object (see below). Any `WorkflowJob` with one or more *unsatisfied* `InputPort`s is also called *unsatisfied*.
 
 ### `output_ports[]`
 `output_ports[]` is the array of `output_port`s.  Each `WorkflowJob` MUST have at least one `output_port`, although it is not necessary for an `output_port` to exist for each `output_port_type`.  An `output_port` is simply a duple consisting of a `label` unique to the other `output_port`s of the `WorkflowJob` and a reference to an `output_port_type` of the associated `Job`.
