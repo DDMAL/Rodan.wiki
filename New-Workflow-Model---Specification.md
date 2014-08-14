@@ -8,7 +8,7 @@
 * [`InputPort`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#inputport)/[`OutputPort`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#outputport)
 * [`Connection`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#connection)
 * [`Workflow`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflow-1)
-* `ResourceAssignment`
+* [`ResourceAssignment`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#resourceassignment)
 * [`RunJob`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#runjob)
 * [`Input`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#input)/[`Output`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#output)
 * [`WorkflowRun`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#workflowrun)
