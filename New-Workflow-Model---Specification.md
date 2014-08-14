@@ -33,7 +33,7 @@ The `origin` field is a reference to the `Output` model associated with the `Run
 #### `settings[]`
 These are key/range pairs.  For each key in `settings[]` there is a range of values.  For example, a `Job` may have `settings[threshold: non-negative integer, debug: Boolean]`.  (In a `WorkflowJob`, the `settings[]` become key/value pairs where each key has a value chosen by the user that is within the defined range.) Default values for the `settings[]` must be set in the `Job` model.
 
-The list of `InputPortTypes` and `OutputPortTypes` associated with a `Job` are serialized with the `Job` object. 
+*The list of `InputPortTypes` and `OutputPortTypes` associated with a `Job` are serialized with the `Job` object.*
 ## `InputPortType`
 These are the possible `InputPortType` definitions associated with a `Job`.  Each `Job` may have 0 or more `InputPortType`s defined. `InputPortType`s define what kind of data (i.e. `Resource`s) this particular `Job` expects to work with.  Note that the parameters below imply that some inputs may not be needed, or that a particular input may need to be included more than once.
 An `InputPortType` has the following fields:
@@ -70,7 +70,7 @@ A `WorkflowJob` is an "instance" of a `Job`.  `WorkflowJob`s connect to other `W
 #### `job`
 This is the `WorkflowJob`s associated `Job`.  If we consider a `Job` as an OOP class, then a `WorkflowJob` is an OOP instance of that class.  As such, the actual task that a `Job` claims to do will be done in the `WorkflowJob`.
 
-The list of `InputPort`s and `OutputPort`s associated with a `WorkflowJob` are serialized with the `WorkflowJob` object (i.e. there is an `input_ports[]` field and an `output_ports[]` field in the `WorkflowJobSerializer`).
+*The list of `InputPort`s and `OutputPort`s associated with a `WorkflowJob` are serialized with the `WorkflowJob` object (i.e. there is an `input_ports[]` field and an `output_ports[]` field in the `WorkflowJobSerializer`).*
 
 ## `InputPort`
 An `InputPort` is a model consisting of an optional `label` unique to the other `InputPort`s of the `WorkflowJob`, a reference to an `InputPortType` and a reference to a `WorkflowJob`.
@@ -156,7 +156,7 @@ The `job_settings` are the settings associated with the `WorkflowJob` that is be
 ### `needs_input`
 `needs_input` is a boolean which, if `true`, indicates that the job is interactive. This allows celery to know to wait for input from a user before it tries to execute the job.
 
-The list of `Input`s and `Output`s associated with a `RunJob` are serialized with the `RunJob` object.
+*The list of `Input`s and `Output`s associated with a `RunJob` are serialized with the `RunJob` object.*
 
 ## `Input`
 There must be one `Input` associated with a `RunJob` for each `InputPort` in the `WorkflowJob`. If there is an unsatisfied `InputPort` present, then its `Input` should contain a reference to one of the original `Resource`s associated with the `Workflow`, not an `Output` of another `RunJob`, as is the case otherwise.
