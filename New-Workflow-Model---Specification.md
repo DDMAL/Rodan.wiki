@@ -1,5 +1,4 @@
 # Workflow Specification
-**This specification is out of date. Probably don't try to glean any information from it right now.**
 
 * [`Resource`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#resource)
 * [`Job`](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification#job)
