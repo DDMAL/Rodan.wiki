@@ -148,8 +148,6 @@ A reference to the `WorkflowJob` where the `input_port` above is located
 
 A `RunJob` is where a `WorkflowJob` gets executed as part of a `WorkflowRun`. The settings specified in the `WorkflowJob` are also kept track of in the `RunJob`. The `RunJob` specifies the exact individual `Resource`s the job is going to be applied to.
 
-![RunJob](images/RunJob.jpg)
-
  A `RunJob` has several properties:
 
 ### `job_settings[]`
@@ -183,7 +181,6 @@ A reference to the `RunJob` associated with this `Output`
 ## `WorkflowRun`
 In order for a `Workflow` to be executed, a `WorkflowRun` must be created. The `WorkflowRun` view is where the validity of a `Workflow` is checked. For example, if a user tries to POST a `WorkflowRun` whose associated `Workflow` doesn't have any resources associated with it, Rodan will return a 400 BAD REQUEST response. 
 
-![WorkflowRun](images/WorkflowRun.jpg)
 
 ### `workflow`
 The `WorkflowRun`'s workflow property is a reference to the `Workflow` object that will be executed.
