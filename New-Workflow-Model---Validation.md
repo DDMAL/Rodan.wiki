@@ -51,7 +51,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
       * return Error
      * **multiple_resources_found** <-- True
  * for each `resource` in `resource_assignment.resource_list`
-   * if the `Resource` cannot be found in the `Workflow`
+   * if the `Resource` cannot be found in the `Project`
      * return Error
  * if the associated `input_port` cannot be found
    * return Error
