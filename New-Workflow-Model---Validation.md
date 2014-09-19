@@ -16,7 +16,7 @@ For any `Connection`:
   - the resource type of related `OutputPort` should agree with `InputPort`
 
 For any `ResourceAssignment`:
-  - the resource type of related `InputPort` should agree with its resources
+  - the resource type of related `InputPort` should agree with assigned resources
 
 
 Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
