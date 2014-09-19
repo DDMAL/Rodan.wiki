@@ -1,11 +1,11 @@
 In order to be valid, a `Workflow` must have:
 
 * at least one `WorkflowJob`
-* at least one `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
+* any `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
 * no cycles.
 * at least one `Resource` for each *unsatisfied* `input_port`
 * at most one initially *unsatisfied* `input_port` with more than one associated `Resource`
-* all related `Resource`s with processed=True
+* all related `Resource`s with `processed=True`
 
 Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 
