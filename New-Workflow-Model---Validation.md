@@ -1,25 +1,30 @@
-In order to be valid, a `Workflow` must have:
+Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`, `ResourceAssignment`) valid, and its *workflow graph* valid.
+For any `WorkflowJob` in the `Workflow`:
+* it has at least one `OutputPort`
+* the number of its `InputPort` and `OutputPort` should satisfy the requirements of `InputPortType` and `OutputPortType` of corresponding `Job`
+* each field in its `setting` should satisfy the requirements of the corresponding `Job`
 
-* at least one `WorkflowJob`
-* any `WorkflowJob` from which it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
-* no cycles.
-* at least one `Resource` for each *unsatisfied* `input_port`
-* at most one initially *unsatisfied* `input_port` with more than one associated `Resource`
-* all related `Resource`s with `processed=True`
+For any `InputPort` in the `Workflow`:
+* it should be connected to only one `Connection` or `ResourceAssignment`
 
-In addition, for any `WorkflowJob`:
-  - it has at least one `OutputPort`
-  - the number of its `InputPort`s and `OutputPort`s should satisfy the requirements of `InputPortType` and `OutputPortType` of the corresponding `Job`
-  - each field in its `setting` should satisfy the requirements of the corresponding `Job`
+`OutputPort`s do not need validation.
 
-For any `Connection`:
-  - the resource type of related `OutputPort` should agree with `InputPort`
+For any `Connection` that connects two `WorkflowJob`s in the `Workflow`:
+* the resource type of related `OutputPort` should agree with `InputPort`
 
-For any `ResourceAssignment`:
-  - the resource type of related `InputPort` should agree with assigned resources
+For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
+* its associated `Resource`s should be in the same project as `Workflow`, and with `processed=True`
+* it has at least one associated `Resource`
+* the resource type of related `InputPort` should agree with assigned resources
+
+And globally, there is at most one `ResourceAssignment` associated with two or more `Resource`s.
+
+Finally, the *workflow graph* should:
+* be nonempty (have at least one `WorkflowJob`)
+* be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob`s in the `Workflow` (treating the `Workflow`'s connections as undirected)
+* have no cycles.
 
 
-Only *valid* `Workflow`s can be used to create `WorkflowRun`s.
 
 # Validation Algorithm
 `WorkflowJob` Validation
