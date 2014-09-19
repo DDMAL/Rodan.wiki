@@ -1,4 +1,5 @@
 Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`, `ResourceAssignment`) valid, and its *workflow graph* valid.
+
 For any `WorkflowJob` in the `Workflow`:
 * it has at least one `OutputPort`
 * the number of its `InputPort` and `OutputPort` should satisfy the requirements of `InputPortType` and `OutputPortType` of corresponding `Job`
@@ -21,7 +22,7 @@ And globally, there is at most one `ResourceAssignment` associated with two or m
 
 Finally, the *workflow graph* should:
 * be nonempty (have at least one `WorkflowJob`)
-* be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob`s in the `Workflow` (treating the `Workflow`'s connections as undirected)
+* be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
 * have no cycles.
 
 
