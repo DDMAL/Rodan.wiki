@@ -6,13 +6,16 @@ In order to be valid, a `Workflow` must have:
 * at least one `Resource` for each *unsatisfied* `input_port`
 * at most one initially *unsatisfied* `input_port` with more than one associated `Resource`
 * all related `Resource`s with `processed=True`
-* For any `WorkflowJob`:
+
+In addition, for any `WorkflowJob`:
   - it has at least one `OutputPort`
   - the number of its `InputPort`s and `OutputPort`s should satisfy the requirements of `InputPortType` and `OutputPortType` of the corresponding `Job`
   - each field in its `setting` should satisfy the requirements of the corresponding `Job`
-* For any `Connection`:
+
+For any `Connection`:
   - the resource type of related `OutputPort` should agree with `InputPort`
-* For any `ResourceAssignment`:
+
+For any `ResourceAssignment`:
   - the resource type of related `InputPort` should agree with its resources
 
 
