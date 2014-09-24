@@ -11,7 +11,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 3. `OutputPort`s do not need validation.
 
 4. For any `Connection` that connects two `WorkflowJob`s in the `Workflow`:
- * the resource type of related `OutputPort` should agree with `InputPort`
+ * the `resource_type` of related `OutputPort` should agree with `InputPort`
 
 5. For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
  * its associated `Resource`s should be in the same project as `Workflow`, and with `processed=True`
