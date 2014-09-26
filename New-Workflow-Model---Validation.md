@@ -50,3 +50,11 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 **Step 3** If `U\visited_set_global ≠ ∅`, jump to **Step 2**
 
 **Step 4** Declare that the graph has no cycles.
+
+#### Proof
+
+Let `G={V, E}` denote to the connected directed graph of vertices and edges. Therefore `visited_set_global ⊆ V`.
+
+According to the algorithm, every time after **Step 2** is completed, there must be no cycles within `visited_set_global`, and there must not exist an edge from `∀v1 ∈ visited_set_global` to `∀v2 ∈ V\visited_set_global` (otherwise `v2` should belong to `visited_set_global`).
+
+Therefore, removing any `e ∈ E` related to any `v ∈ visited_set_global` does not decrease the number of cycles in the graph. Therefore, if graph `G'={V', E'}` with `V'=V\visited_set_global` has no cycles, graph `G` has no cycles.
