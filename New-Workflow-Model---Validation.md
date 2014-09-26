@@ -22,5 +22,31 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 7. Finally, the *workflow graph* should:
  * be nonempty (have at least one `WorkflowJob`)
- * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
- * have no cycles.
+ * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)  [see Workflow Graph Connectivity Check below]
+ * have no cycles.  [see Workflow Graph No Cycle Check below]
+
+
+## Workflow Graph Connectivity Check
+
+**Step 1** Initialize variable `visited_set <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
+
+**Step 2** Perform following "undirected depth-first-search" subroutine on an arbitrary `WorkflowJob`:
+ + If `WorkflowJob ∈ visited_set`, terminate current subroutine.
+ + `visited_set <- visited_set ∪ {WorkflowJob}`
+ + Find all distinct `WorkflowJob`s connected to current `WorkflowJob` (in both directions), and perform "undirected depth-first-search" subroutine on every of them.
+
+**Step 3** If `U\visited_set ≠ ∅`, the graph is NOT connected. Otherwise the graph IS connected.
+
+## Workflow Graph No Cycle Check
+
+**Step 1** Initialize variable `visited_set_global <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
+
+**Step 2** Initialize variable `visited_set <- ∅`, and perform following "directed depth-first-search" subroutine on an arbitrary `WorkflowJob` in `U\visited_set_global`:
+ + If `WorkflowJob ∈ visited_set`, the graph HAS a cycle. Terminate the whole algorithm.
+ + `visited_set_global <- visited_set_global ∪ {WorkflowJob}`
+ + `visited_set <- visited_set ∪ {WorkflowJob}`
+ + Find all distinct `WorkflowJob`s whose `input_port`s are connected to `output_port`s of current `WorkflowJob`, and perform "directed depth-first-search" subroutine on every of them.
+
+**Step 3** If `U\visited_set_global ≠ ∅`, jump to **Step 2**
+
+**Step 4** Declare that the graph has no cycles.
