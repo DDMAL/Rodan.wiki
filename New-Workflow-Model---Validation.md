@@ -43,6 +43,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 **Step 2** Initialize variable `visited_set <- ∅`, and perform following "directed depth-first-search" subroutine on an arbitrary `WorkflowJob` in `U\visited_set_global`:
  + If `WorkflowJob ∈ visited_set`, the graph HAS a cycle. Terminate the whole algorithm.
+ + If `WorkflowJob ∈ visited_set_global`, terminate current subroutine.
  + `visited_set_global <- visited_set_global ∪ {WorkflowJob}`
  + `visited_set <- visited_set ∪ {WorkflowJob}`
  + Find all distinct `WorkflowJob`s whose `input_port`s are connected to `output_port`s of current `WorkflowJob`, and perform "directed depth-first-search" subroutine on every of them.
