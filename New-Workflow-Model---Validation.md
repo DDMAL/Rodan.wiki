@@ -51,7 +51,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 
 
-## Basic Algorithm: Workflow Graph Connectivity Check
+#### Basic Algorithm: Workflow Graph Connectivity Check
 
 **Step 1** Initialize variable `visited_set <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
 
@@ -62,7 +62,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 **Step 3** If `U\visited_set ≠ ∅`, the graph is NOT connected. Otherwise the graph IS connected.
 
-## Basic Algorithm: Workflow Graph No Cycle Check
+#### Basic Algorithm: Workflow Graph No Cycle Check
 
 **Step 1** Initialize variable `visited_set_global <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
 
@@ -78,7 +78,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 **Step 4** Declare that the graph has no cycles.
 
-#### Proof
+###### Proof
 
 Let `G={V, E}` denote to the connected directed graph of vertices and edges. Therefore `visited_set_global ⊆ V`.
 
