@@ -22,8 +22,8 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 7. Finally, the *workflow graph* should:
  * be nonempty (have at least one `WorkflowJob`)
- * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)  [see Workflow Graph Connectivity Check below]
- * have no cycles.  [see Workflow Graph No Cycle Check below]
+ * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
+ * have no cycles.
 
 
 ## Workflow Graph Validity Check Algorithm
