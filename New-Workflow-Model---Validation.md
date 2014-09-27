@@ -26,7 +26,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  * have no cycles.  [see Workflow Graph No Cycle Check below]
 
 
-## Workflow Graph Connectivity Check
+## Basic Algorithm: Workflow Graph Connectivity Check
 
 **Step 1** Initialize variable `visited_set <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
 
@@ -37,7 +37,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 **Step 3** If `U\visited_set ≠ ∅`, the graph is NOT connected. Otherwise the graph IS connected.
 
-## Workflow Graph No Cycle Check
+## Basic Algorithm: Workflow Graph No Cycle Check
 
 **Step 1** Initialize variable `visited_set_global <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
 
@@ -59,3 +59,27 @@ Let `G={V, E}` denote to the connected directed graph of vertices and edges. The
 According to the algorithm, every time after **Step 2** is completed, there must be no cycles within `visited_set_global`, and there must not exist an edge from `∀v1 ∈ visited_set_global` to `∀v2 ∈ V\visited_set_global` (otherwise `v2` should belong to `visited_set_global`).
 
 Therefore, removing any `e ∈ E` related to any `v ∈ visited_set_global` does not decrease the number of cycles in the graph. Therefore, if graph `G'={V', E'}` with `V'=V\visited_set_global` has no cycles, graph `G` has no cycles.
+
+
+## Put them all together: Workflow Graph Validity Check
+
+*Note: the final algorithm is based on Workflow Graph No Cycle Check. Differences are highlighted by italic. The final algorithm uses disjoint-set data structure and its representations: http://en.wikipedia.org/wiki/Disjoint-set_data_structure.*
+
+**Step 0** If there are no `WorkflowJob`s, the graph is empty. Terminate the algorithm.
+
+**Step 1** Initialize variable `visited_set_global <- ∅`. Let `U` denotes to the universal set containing all `WorkflowJob`s.
+
+_**Step 2** Initialize disjoint-set data structure: for every `WorkflowJob` as `v`, perform `MakeSet(v)`._
+
+**Step 3** Perform following "integrated depth-first-search" subroutine on an arbitrary `WorkflowJob` in `U\visited_set_global` as `w`:
+ + If `WorkflowJob ∈ visited_set_global`, terminate current subroutine.
+ + `visited_set_global <- visited_set_global ∪ {WorkflowJob}`
+ + Find all distinct `WorkflowJob`s whose `input_port`s are connected to `output_port`s of `w`, for every of them as `v`:
+   - _if `Find(w) == Find(v)`, the graph HAS a cycle. Terminate the whole algorithm._
+   - otherwise, perform `Union(w, v)`, and perform "integrated depth-first-search" subroutine on `v`.
+
+**Step 4** If `U\visited_set_global ≠ ∅`, jump to **Step 2**
+
+_**Step 5** If `∃w, v   s.t., Find(w) ≠ Find(v)`, the graph is NOT connected. Terminate the algorithm._
+
+**Step 6** Declare that the graph is connected and has no cycles.
