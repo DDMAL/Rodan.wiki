@@ -187,9 +187,6 @@ The `WorkflowRun`'s workflow property is a reference to the `Workflow` object th
 ### `creator`
 The `creator` is the `User` who sent the initial POST request to create the `WorkflowRun`.
 
-### `run`
-The `run` is an integer that keeps track of how many times the `WorkflowRun` has been executed.
-
 ### `test_run`
 I'm actually not sure how test runs will work in the new model. Currently a `True` value here means that the user has to specify one single `Page` to run the workflow on. I guess we'll have to find if there is an input_port that has more than one original `Resource` associated with it and make the user pick one of those to run the test run on.
 
