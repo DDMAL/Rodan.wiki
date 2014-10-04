@@ -27,7 +27,7 @@
 
 #### New Workflow Model
 * [Specification](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification)
+* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 * [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
 * [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
-* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 * [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
