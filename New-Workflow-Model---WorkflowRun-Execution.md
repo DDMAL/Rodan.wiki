@@ -30,7 +30,7 @@ Workflow execution stops when it meets interactive jobs, and it is the time that
 
 ## RunJob status and celery task ID
 
-A RunJob has only five statuses:
+A RunJob has only one of the five statuses:
 
 [[images/workflow_execution__runjob_status.png]]
 
