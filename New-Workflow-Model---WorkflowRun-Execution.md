@@ -13,7 +13,7 @@ The message sending is based on a message queue (in our case RabbitMQ). Both Dja
 
 Master task is the only entrance to execute Rodan jobs. It runs purely in Celery thread.
 
-Master task takes a single parameter `workflow_run_id`. It first checks database to find `RunJob`s that are ready to run, i.e., the resources of `Input`s are all produced by previous `RunJob`s in the `WorkflowRun`, AND have received user's input (for interactive jobs). Then it calls all runnable `RunJob`s and chains another Master task. At the end of execution, Master task cannot find any more runnable `RunJob`, and will return without calling any jobs.
+Master task takes a single parameter `workflow_run_id`. It first checks database to find `RunJob`s that are ready to run, i.e., the resources of `Input`s are all produced by previous `RunJob`s in the `WorkflowRun`, AND have received user's input (for interactive jobs, see below). Then it calls all runnable `RunJob`s and chains another Master task. At the end of execution, Master task cannot find any more runnable `RunJob`, and will return without calling any jobs.
 
 A simple example:
 
