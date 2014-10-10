@@ -40,3 +40,8 @@ Its celery task ID is only assigned after putting into the Celery queue.
 ## Execution cancelling
 
 Cancelling an execution is by PATCHing `{cancelled: True}`. Django thread will terminate all running `RunJob`s, changing the statuses of running and not_running `RunJob`s to `CANCELLED`.
+
+
+## Test dummy workflow
+
+[[images/workflow_execution__complex.png]]
