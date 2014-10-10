@@ -14,7 +14,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  * the `resource_type` of related `OutputPort` should agree with `InputPort`
 
 5. For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
- * its associated `Resource`s should be in the same project as `Workflow`, and with `processed=True`
+ * its associated `Resource`s should be in the same project as `Workflow`, and with `compat_resource_file` not null
  * it has at least one associated `Resource`
  * the resource type of related `InputPort` should agree with assigned resources
 
