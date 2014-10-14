@@ -44,4 +44,6 @@ Cancelling an execution is by PATCHing `{cancelled: True}`. Django thread will t
 
 ## Test dummy workflow
 
+Test is based on dummy jobs -- one automatic and one manual. They basically copy one of the input to all outputs. If a string "fail" is in the input, the job will fail by raising an exception.
+
 [[images/workflow_execution__complex.png]]
