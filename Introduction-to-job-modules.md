@@ -2,36 +2,59 @@ Jobs are modules that do a specific task in a workflow. This can be as simple as
 
 # Code structure
 
-All job code should be contained in the rodan/jobs directory. At present there is just one sub-directory, `gamera`, but newer job packages should have their own separate module here. For example, if we wanted to integrate Aruspix, we would create an "aruspix" module, and store the code for aruspix jobs in this module.
+All job code should be contained in the rodan/jobs directory. There are several sub-directories of job packages, like `gamera`, `neon`, etc. If we wanted to integrate new toolkit, for example Aruspix, we would create an `aruspix` module, and store the code for aruspix jobs in this module.
 
 Since each package will likely need its own method of running its code, each package should be self-contained, containing all the code necessary to load and run the functions of that package.
 
 In the `rodan/jobs/__init__.py` file you will find the loading mechanism for importing jobs into Rodan. Each import statement is wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job modules are not installed.
 
-Let's look at a more concrete example.
+`rodan/jobs/master_task.py` contains the code of Rodan master task. You can find more information about master task in [workflow execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution). There is also a base task called `RodanTask` in `rodan/jobs/base.py`, which should be inherited by all Celery tasks of Rodan jobs.
 
-## Gamera Jobs
 
-In `rodan/jobs/gamera/` there are three 'helper' modules: `module_loader.py`, `argconvert.py` and `celery_task.py`. The Module Loader defines a single method, `create_jobs_from_module` which handles the conversion of Gamera jobs into something that can be used in Rodan.
+# Define a Job
 
-This method uses some introspection about a Gamera module to define a Job that then gets loaded into Rodan. The important bits of any job are:
+Every job or job package should define two Python modules: `module_loader.py` and `celery_task.py`. In `module_loader.py`, a loader function should be defined to load `Job`, `InputPortType` and `OutputPortType` into Rodan database. 
 
-* `input_types`: The file (pixel) input types that are accepted by a given job; (See the Gamera pixel types in the `settings.py` file for their definition)
-* `output_types`: The file (pixel) output types that are produced by a given job;
-* `settings`: An array of user-modifiable job settings. Typically this is something like:
+Following fields of a `Job` object should be defined:
+* `job_name`: name of the corresponding Celery task.
+* `author`: give information about who was responsible for writing the job.
+* `description`: give documentation about the job.
+* `category`: used to group and organize the jobs (e.g., in the Gamera interface).
+* `enabled`: boolean field.
+* `interactive`: boolean field, denoting whether the Job needs user input.
+* `settings`: an array of user-modifiable job settings. Typically this is something like:
 
 ```
-    {
+    [{
         default: "-1.0",          The default value of the setting. Also used as the runtime value.
         has_default: true,        Whether this has a default value or not. Settings that accept numeric arguments usually have a default.
         name: "noise_variance",   The setting's name. Used both for display, as well as the keyword argument.
         type: "real"              The value type. Could be "real" or "int", etc...
-    }
+    }, ...]
 ```
 
-As well, when a Gamera module gets "parsed" for loading into Rodan, it also gets registered as an available celery task. This is registered as the fully namespaced Gamera module name, e.g., `gamera.plugins.threshold.bernsen_threshold` or something along those lines.
+For `InputPortType` and `OutputPortType`, following fields need to be defined:
 
-Additionally, a job must define its Category, which is used to group and organize the jobs in the Gamera interface. Optionally, a `description` field may give documentation about the job, and an `author` can give information about who was responsible for writing the job.
+* `job`: a foreign key to the Job.
+* `name`: used to differentiate different types of ports.
+* `resource_type`:  an array of file types that are accepted by a given job (for `InputPortType`) or that can be produced by a given job (for `OutputPortType`).
+* `minimum` and `maximum`: restriction of number of this type of port.
+
+
+As well, when a job gets loaded into Rodan, it also gets registered as an available Celery task defined in `celery_task.py`. Celery tasks are defined as a class inherited from base class `RodanTask`, which is a subclass of Celery `Task`. Here are the attributes and methods that should be defined or implemented:
+
+* `name`: should be same as the name field of `Job`.
+* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries as `{'resource_type': ..., 'resource_path': '/some/path.ext'}`. `settings` is a Python dictionary of actual RunJob settings taken from database. Note that database operations are strictly forbidden in this method.
+* `error_information(self, exc, traceback)`: this method should a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
+
+
+Let's look at a more concrete example.
+
+## Gamera Jobs
+
+In `rodan/jobs/gamera/`, the module `module_loader.py` defines a single method, `create_jobs_from_module` which handles the conversion of Gamera jobs into something that can be used in Rodan.
+
+A Gamera Job is registered as the fully namespaced Gamera module name, e.g., `gamera.plugins.threshold.bernsen_threshold` or something along those lines.
 
 When loading a job, your module should define a `load_module()` method that does the work of preparing the Job for Rodan. For example, the image transformation module defines the following:
 
@@ -45,17 +68,3 @@ def load_module():
 ```
 
 In this instance, the `create_jobs_from_module` method is called to introspect the `image_conversion` Gamera plugin and load it into the Jobs table, as well as registering it as a task that can be run in Celery.
-
-## Gamera Celery Tasks
-
-Next, let's have a look at the `rodan/gamera/celery_task.py` file. In it, we define one class, `GameraTask`, which contains the code necessary for running Gamera modules as a celery task. It subclasses the Celery `Task` class, and contains two methods, `run` and `on_success`.
-
-When we "run" a workflow, we're essentially chaining a number of image processing modules together, with each taking the output of the previous job. When a workflow run is initiated, we create a sequence of `RunJob` instances, which represents a Job that is part of a workflow run.
-
-The first thing the GameraTask `run` method does is retrieve the RunJob instance. It then checks it to see if it's an interactive job and requires input. If it does, it puts it back in the Celery queue for future processing. If not, it will produce an image result which is saved to the database and to the filesystem.
-
-After a successful run, it will then create an image thumbnail for the result image so that we can view the result in a browser. This happens in the `on_success` handler.
-
-# Defining New Jobs
-
-Implementing new types of image processing can be quite easy, provided you follow the "protocol" established by the Job system for retrieving input, providing output, and passing in settings. The implementation of these may vary depending on the type of processing you are doing, but so long as you follow the structure of a job.
