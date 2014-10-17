@@ -19,7 +19,7 @@ Note: only those entity parameters that are not intuitively obvious are discusse
 A `Resource` is any file associated with a Rodan `Project`.  In the past, `Resource`s were simply `Page`s.  However, now it is possible to use any data resource and label it of being a specific type.  This constitutes a `Resource`.
 
 ### `resource_type`
-A `type` is one of several pre-defined type-labels, taken from Python's `mimetypes` library.  For example, types could include different image formats, XML, binary, text formats, etc.
+A `type` is one of several pre-defined type-labels, pre-defined within Rodan.  For example, types could include different image formats, XML, binary, text formats, etc.  `resource_type`s are not hierarchial - that is, a `resource_type` "greyscale" could refer to any type of image format, such as PNG, BMP. etc.  Furthermore, a `Resource` may reference more than one `resource_type`.
 
 ### `origin`
 The `origin` field is a reference to the `Output` model associated with the `RunJob` that produced the `Resource`. This can be null, if the `Resource` was uploaded by user, and not produced as an output of a job.
