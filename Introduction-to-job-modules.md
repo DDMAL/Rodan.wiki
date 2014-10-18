@@ -37,14 +37,14 @@ For `InputPortType` and `OutputPortType`, following fields need to be defined:
 
 * `job`: a foreign key to the Job.
 * `name`: used to differentiate different types of ports.
-* `resource_type`:  an array of file types that are accepted by a given job (for `InputPortType`) or that can be produced by a given job (for `OutputPortType`).
+* `resource_types`:  an array of file types that are accepted by a given job (for `InputPortType`) or that can be produced by a given job (for `OutputPortType`).
 * `minimum` and `maximum`: restriction of number of this type of port.
 
 
 As well, when a job gets loaded into Rodan, it also gets registered as an available Celery task defined in `celery_task.py`. Celery tasks are defined as a class inherited from base class `RodanTask`, which is a subclass of Celery `Task`. Here are the attributes and methods that should be defined or implemented:
 
 * `name`: should be same as the name field of `Job`.
-* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries as `{'resource_type': ..., 'resource_path': '/some/path.ext'}`. `settings` is a Python dictionary of actual RunJob settings taken from database. Note that database operations are strictly forbidden in this method.
+* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries as `{'resource_types': ['png', 'image'], 'resource_path': '/some/path.ext'}`. `settings` is a Python dictionary of actual RunJob settings taken from database. Note that database operations are strictly forbidden in this method.
 * `error_information(self, exc, traceback)`: this method should a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
 
 
