@@ -35,6 +35,7 @@ For more information about RESTful API design, you should look at [Thoughts on R
 
 ## New Workflow Model
 * [Specification](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification)
-* [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
-* [WorkflowRun Creation and Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation-and-Execution)
 * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
+* [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
+* [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
+* [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
