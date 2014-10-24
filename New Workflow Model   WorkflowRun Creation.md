@@ -17,7 +17,7 @@ An "end-point" is simply a stopping point in the execution path.  End-points are
 This recursively creates `RunJob`s.  Assume the input `WorkflowJob` is A.
 * if `WorkflowJob` A has no associated `RunJob` in **workflowjob_runjob_map**
  * create `RunJob` A
- * create `Resource` entries (setting `origin` and `resource_types` accordingly) for `RunJob` A's `outputs[]` and add to `RunJob.outputs[]`
+ * create `Resource` entries (setting `origin` and `resource_type` accordingly) for `RunJob` A's `outputs[]` and add to `RunJob.outputs[]`
  * for each `input_port` with associated `Connection` that points to a `WorkflowJob`'s (call it B) `output_port`
     * if `WorkflowJob` B has no associated `RunJob` in **workflowjob_runjob_map**
         * run Create `RunJob` on `Workflow` B
