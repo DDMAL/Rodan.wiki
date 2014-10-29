@@ -1,28 +1,25 @@
-Jobs are modules that do a specific task in a workflow. This can be as simple as converting an image into a greyscale representation, or as complex as performing shape analysis and recognition on an image. This section will serve as an introduction on how to write Jobs for Rodan so that they can be used in a workflow.
+Jobs are modules that do a specific task in a workflow. This can be as simple as converting an arbitrary image into PNG format, or as complex as performing shape analysis and recognition on an image. This section will serve as an introduction on how to write Jobs for Rodan so that they can be used in a workflow.
 
 # Code structure
 
-All job code should be contained in the rodan/jobs directory. There are several sub-directories of job packages, like `gamera`, `neon`, etc. If we wanted to integrate new toolkit, for example Aruspix, we would create an `aruspix` module, and store the code for aruspix jobs in this module.
+All job code should be contained in the rodan/jobs directory. There are several sub-directories of job packages, like `gamera`, `neon`, etc, considered of different "vendors". If we wanted to integrate new toolkit, for example Aruspix, we would create an `aruspix` package, and store the code for aruspix jobs in this package.
 
 Since each package will likely need its own method of running its code, each package should be self-contained, containing all the code necessary to load and run the functions of that package.
 
-In the `rodan/jobs/__init__.py` file you will find the loading mechanism for importing jobs into Rodan. Each import statement is wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job modules are not installed.
-
-`rodan/jobs/master_task.py` contains the code of Rodan master task. You can find more information about master task in [workflow execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution). There is also a base task called `RodanTask` in `rodan/jobs/base.py`, which should be inherited by all Celery tasks of Rodan jobs.
+In the `rodan/jobs/load.py` file you will find the loading mechanism for importing jobs into Rodan. This file only imports the top module of each package. Therefore, job vendors should import their own codes in `__init__.py` in their own packages. Vendors' import statement should be wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job requirements are not installed.
 
 
 # Define a Job
 
-Every job or job package should define two Python modules: `module_loader.py` and `celery_task.py`. In `module_loader.py`, a loader function should be defined to load `Job`, `InputPortType` and `OutputPortType` into Rodan database. 
+To define a job, the first step is to inherit base class `RodanTask` in `rodan/jobs/base.py`. Following attributes should be defined in the inherited class:
 
-Following fields of a `Job` object should be defined:
-* `job_name`: name of the corresponding Celery task.
-* `author`: give information about who was responsible for writing the job.
-* `description`: give documentation about the job.
-* `category`: used to group and organize the jobs (e.g., in the Gamera interface).
-* `enabled`: boolean field.
-* `interactive`: boolean field, denoting whether the Job needs user input.
-* `settings`: an array of user-modifiable job settings. Typically this is something like:
+* `name`: a string. Name of the corresponding Celery task.
+* `author`: a string. Name of the author.
+* `description`: a string. Give documentation about the job.
+* `category`: a string. Used to group and organize the jobs (e.g., in the Gamera interface).
+* `enabled`: a boolean.
+* `interactive`: a boolean. Denoting whether the Job needs user input.
+* `settings`: a list/tuple of descriptions of job settings. Typically like:
 
 ```
     [{
@@ -33,38 +30,25 @@ Following fields of a `Job` object should be defined:
     }, ...]
 ```
 
-For `InputPortType` and `OutputPortType`, following fields need to be defined:
+* `input_port_types` and `output_port_types`: a list/tuple of descriptions of port types. The description is a dictionary with following keys:
+    * `name`: a string. Used to differentiate different types of ports.
+    * `minimum` and `maximum`: an integer. Restriction of number of this type of port.
+    * `resource_types`:  a list of MIME-type strings, or a filter function (string -> boolean). Represents the MIME-types that are accepted by this type of input port, or that can be produced by this type of output port. Examples are `['image/rgb+png', 'image/greyscale+png']` and `lambda mime: mime.startswith('image/')`.
 
-* `job`: a foreign key to the Job.
-* `name`: used to differentiate different types of ports.
-* `resource_types`:  an array of file types that are accepted by a given job (for `InputPortType`) or that can be produced by a given job (for `OutputPortType`).
-* `minimum` and `maximum`: restriction of number of this type of port.
+These attributes serve as definitions of the job. Inheriting the base class `RodanTask` will automatically trigger the database initialization process, where `Job`, `InputPortType` and `OutputPortType` instances are created in the database according to these attributes.
 
+In the inherited class, following methods should be implemented that will be called in run time:
 
-As well, when a job gets loaded into Rodan, it also gets registered as an available Celery task defined in `celery_task.py`. Celery tasks are defined as a class inherited from base class `RodanTask`, which is a subclass of Celery `Task`. Here are the attributes and methods that should be defined or implemented:
-
-* `name`: should be same as the name field of `Job`.
-* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries as `{'resource_types': ['png', 'image'], 'resource_path': '/some/path.ext'}`. `settings` is a Python dictionary of actual RunJob settings taken from database. Note that database operations are strictly forbidden in this method.
-* `error_information(self, exc, traceback)`: this method should a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
+* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries, for example `{'resource_type': 'image/rgb+png', 'resource_path': '/some/path/to/file'}`. `settings` is a Python dictionary of actual RunJob settings that user has provided. Database operations are strictly forbidden in this method. Return value of this method is the final return value of the Celery task.
+* `error_information(self, exc, traceback)`: this method should return a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
 
 
 Let's look at a more concrete example.
 
-## Gamera Jobs
+## `rodan.jobs.conversion.to_png`
 
-In `rodan/jobs/gamera/`, the module `module_loader.py` defines a single method, `create_jobs_from_module` which handles the conversion of Gamera jobs into something that can be used in Rodan.
+This job converts arbitrary image to PNG format. In `rodan/jobs/conversion/to_png.py`, there defines a class named `to_png` inherited from base class `RodanTask`. From the attributes of this class, we can tell that it accepts a single input of any image type, and produces a single output of type `image/rgb+png`.
 
-A Gamera Job is registered as the fully namespaced Gamera module name, e.g., `gamera.plugins.threshold.bernsen_threshold` or something along those lines.
+In method `run_my_task`, it first retrieves the path of input file and output file, then opens the input file, and finally saves the result into output file.
 
-When loading a job, your module should define a `load_module()` method that does the work of preparing the Job for Rodan. For example, the image transformation module defines the following:
-
-```python
-from rodan.jobs.gamera.module_loader import create_jobs_from_module
-from gamera.plugins import image_conversion
-
-
-def load_module():
-    create_jobs_from_module(image_conversion)
-```
-
-In this instance, the `create_jobs_from_module` method is called to introspect the `image_conversion` Gamera plugin and load it into the Jobs table, as well as registering it as a task that can be run in Celery.
+This Python module is imported by `rodan/jobs/conversion/__init__.py`, which is imported by `rodan/jobs/load.py`. When Celery starts, it finds `rodan/jobs/load.py` (as indicated in `rodan.settings.CELERY_IMPORTS`), which eventually imports the module containing the class `to_png`. At the same time the class `to_png` is defined, the corresponding Celery task is registered in Celery registry, and `Job`, `InputPortType` and `OutputPortType` instances are automatically created in Rodan database if they do not exist. The automatic process is implemented by utilizing Python's metaclass mechanism, which could be found at `rodan/jobs/base.py`.
