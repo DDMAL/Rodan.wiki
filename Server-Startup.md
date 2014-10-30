@@ -2,9 +2,7 @@ From $RODAN_HOME, make sure to activate the virtual environment:
 
     $> source rodan_env/bin/activate
 
-Make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it.
-
-Next, start celery:
+Next, make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it. Then start Celery:
 
     $> ./celery_start.sh
 
