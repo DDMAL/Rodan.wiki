@@ -52,3 +52,7 @@ This job converts arbitrary image to PNG format. In `rodan/jobs/conversion/to_pn
 In method `run_my_task`, it first retrieves the path of input file and output file, then opens the input file, and finally saves the result into output file.
 
 This Python module is imported by `rodan/jobs/conversion/__init__.py`, which is imported by `rodan/jobs/load.py`. When Celery starts, it finds `rodan/jobs/load.py` (as indicated in `rodan.settings.CELERY_IMPORTS`), which eventually imports the module containing the class `to_png`. At the same time the class `to_png` is defined, the corresponding Celery task is registered in Celery registry, and `Job`, `InputPortType` and `OutputPortType` instances are automatically created in Rodan database if they do not exist. The automatic process is implemented by utilizing Python's metaclass mechanism, which could be found at `rodan/jobs/base.py`.
+
+# Interactive Jobs
+
+[TODO]
