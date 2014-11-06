@@ -6,9 +6,11 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  * each field in its `setting` should satisfy the requirements of the corresponding `Job`
 
 2. For any `InputPort` in the `Workflow`:
+ * its `InputPortType` must belong to the underlying `Job`
  * it should be connected to only one `Connection` or `ResourceAssignment`
 
-3. `OutputPort`s do not need validation.
+3. For any `OutputPort` in the `Workflow`:
+ * its `OutputPortType` must belong to the underlying `Job`
 
 4. For any `Connection` that connects two `WorkflowJob`s in the `Workflow`:
  * the `resource_type` of related `OutputPort` should agree with `InputPort`
