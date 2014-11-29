@@ -42,8 +42,10 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  + If `WorkflowJob ∈ visited_set_global`, terminate current subroutine.
  + `visited_set_global <- visited_set_global ∪ {WorkflowJob}`
  + Find all distinct `WorkflowJob`s whose `input_port`s are connected to `output_port`s of `w`, for every of them as `v`:
+   - perform "integrated depth-first-search" subroutine on `v`.
    - if `Find(w) == Find(v)`, the graph HAS a cycle. Terminate the whole algorithm.
-   - otherwise, perform `Union(w, v)`, and perform "integrated depth-first-search" subroutine on `v`.
+ + For these `v`s again:
+   - perform `Union(w, v)`.
 
 **Step 4** If `U\visited_set_global ≠ ∅`, jump to **Step 2**
 
@@ -73,8 +75,10 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  + `visited_set_global <- visited_set_global ∪ {w}`
  + `visited_set <- visited_set_global ∪ {w}`
  + Find all distinct `WorkflowJob`s whose `input_port`s are connected to `output_port`s of `w`, for every of them as `v`:
+   - perform "directed depth-first-search" subroutine on `v`.
    - if `v ∈ visited_set`, the graph HAS a cycle. Terminate the whole algorithm.
-   - otherwise, perform `visited_set <- visited_set ∪ {v}`, and perform "directed depth-first-search" subroutine on `v`.
+ + For these `v`s again:
+   - perform `visited_set <- visited_set ∪ {v}`.
 
 **Step 3** If `U\visited_set_global ≠ ∅`, jump to **Step 2**
 
