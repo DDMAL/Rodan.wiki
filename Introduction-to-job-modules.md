@@ -11,14 +11,13 @@ In the `rodan/jobs/load.py` file you will find the loading mechanism for importi
 
 # Define a Job
 
-To define a job, the first step is to inherit base class `RodanTask` in `rodan/jobs/base.py`. Following attributes should be defined in the inherited class:
+To define a job, the first step is to inherit base class `RodanAutomaticTask` or `RodanManualTask` in `rodan/jobs/base.py`. Following attributes should be defined in the inherited class:
 
 * `name`: a string. Name of the corresponding Celery task.
 * `author`: a string. Name of the author.
 * `description`: a string. Give documentation about the job.
 * `category`: a string. Used to group and organize the jobs (e.g., in the Gamera interface).
 * `enabled`: a boolean.
-* `interactive`: a boolean. Denoting whether the Job needs user input.
 * `settings`: a list/tuple of descriptions of job settings. Typically like:
 
 ```
@@ -35,24 +34,36 @@ To define a job, the first step is to inherit base class `RodanTask` in `rodan/j
     * `minimum` and `maximum`: an integer. Restriction of number of this type of port.
     * `resource_types`:  a list of MIME-type strings, or a filter function (string -> boolean). Represents the MIME-types that are accepted by this type of input port, or that can be produced by this type of output port. Examples are `['image/rgb+png', 'image/greyscale+png']` and `lambda mime: mime.startswith('image/')`.
 
-These attributes serve as definitions of the job. Inheriting the base class `RodanTask` will automatically trigger the database initialization process, where `Job`, `InputPortType` and `OutputPortType` instances are created in the database according to these attributes.
+These attributes serve as definitions of the job. Inheriting the base class `RodanAutomaticTask` or `RodanManualTask` will automatically trigger the database initialization process, where `Job`, `InputPortType` and `OutputPortType` instances are created in the database according to these attributes.
 
-In the inherited class, following methods should be implemented that will be called in run time:
+In the inherited class of `RodanAutomaticTask`, following methods should be implemented that will be called in run time:
 
-* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries, for example `{'resource_type': 'image/rgb+png', 'resource_path': '/some/path/to/file'}`. `settings` is a Python dictionary of actual RunJob settings that user has provided. Database operations are strictly forbidden in this method. Return value of this method is the final return value of the Celery task.
-* `error_information(self, exc, traceback)`: this method should return a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
+* `run_my_task(self, inputs, settings, outputs)`: the code that gets executed in Celery. This method should only take care of file operations. `inputs` and `outputs` are Python dictionaries of the name of `Input/OutputPortType` to a list of dictionaries, for example `{'resource_type': 'image/rgb+png', 'resource_path': '/some/path/to/file'}`. `settings` is a Python dictionary of actual RunJob settings that user has provided. Database operations are strictly forbidden in this method. Return value of this method is the final return value of the Celery task. This method can raise any exceptions.
+* `my_error_information(self, exc, traceback)`: this method should return a dictionary of `{'error_summary': '...', 'error_details': '...'}` to provide user-friendly messages.
+* `test_my_task(self, testcase)`: the code that tests the functionality of the task. `testcase` will have `assert*` methods and a `new_available_path()` method that returns an available path (in the temporary folder that will be automatically deleted after test). The `test_my_task` method should create the `inputs` and `outputs` dictionaries and pass them by calling `run_my_task(inputs, settings, outputs)` method, together with creating the test input files.
 
+In the inherited class of `RodanManualTask`, following methods should be implemented that will be called in run time:
+
+* `get_my_interface(self, inputs, settings)`: should return a tuple of `(template, context)` where `template` is a Django `Template` object and `context` is a dictionary. The Interactive view will call this function and render the HTML page according to the return value.
+* `save_my_user_input(self, inputs, settings, outputs, user_input)`: validate the user input and save it as the outputs. It can raise `rodan.jobs.base.ManualJobException` with an error message that will cause a 400 HTTP response to the user (rejecting user's input).
 
 Let's look at a more concrete example.
 
-## `rodan.jobs.conversion.to_png`
+## Automatic: `rodan.jobs.conversion.to_png`
 
 This job converts arbitrary image to PNG format. In `rodan/jobs/conversion/to_png.py`, there defines a class named `to_png` inherited from base class `RodanTask`. From the attributes of this class, we can tell that it accepts a single input of any image type, and produces a single output of type `image/rgb+png`.
 
 In method `run_my_task`, it first retrieves the path of input file and output file, then opens the input file, and finally saves the result into output file.
 
+In method `test_my_task`, it constructs `inputs` and `outputs` dictionaries, with `resource_path`s being the available paths that have not had files yet. Then it calls `PIL.Image.new()` to create an input image file at the `resource_path` of `inputs`, runs its task, and asserts that the format of output image is PNG.
+
 This Python module is imported by `rodan/jobs/conversion/__init__.py`, which is imported by `rodan/jobs/load.py`. When Celery starts, it finds `rodan/jobs/load.py` (as indicated in `rodan.settings.CELERY_IMPORTS`), which eventually imports the module containing the class `to_png`. At the same time the class `to_png` is defined, the corresponding Celery task is registered in Celery registry, and `Job`, `InputPortType` and `OutputPortType` instances are automatically created in Rodan database if they do not exist. The automatic process is implemented by utilizing Python's metaclass mechanism, which could be found at `rodan/jobs/base.py`.
 
-# Interactive Jobs
+# Interactive: `rodan.jobs.gamera.interactive_tasks.rdn_rotate`
 
-[TODO]
+This interactive task consists of two parts: ManualRotateTask and ApplyRotateTask. The manual task takes an input image, and outputs a text file containing angle. The automatic task takes both the same input image and the text file containing the angle, and outputs the rotated image.
+
+In method `get_my_interface` of manual task, the template file `gamera/interfaces/rdn_rotate.html` is loaded and returned. The `rodan/jobs/` directory is extended to be a folder where Django finds templates. Inside the template file, custom JavaScripts are loaded using Django's `include` template tag (this may be replaced with a custom `raw_include` tag that does not parse JavaScript code using Django's template language).
+
+In method `save_my_user_input`, `userdata` is checked to have the parameter of `angle`. If it passes validation, the value of angle will be stored into the output text file.
+
