@@ -59,7 +59,7 @@ In method `test_my_task`, it constructs `inputs` and `outputs` dictionaries, wit
 
 This Python module is imported by `rodan/jobs/conversion/__init__.py`, which is imported by `rodan/jobs/load.py`. When Celery starts, it finds `rodan/jobs/load.py` (as indicated in `rodan.settings.CELERY_IMPORTS`), which eventually imports the module containing the class `to_png`. At the same time the class `to_png` is defined, the corresponding Celery task is registered in Celery registry, and `Job`, `InputPortType` and `OutputPortType` instances are automatically created in Rodan database if they do not exist. The automatic process is implemented by utilizing Python's metaclass mechanism, which could be found at `rodan/jobs/base.py`.
 
-# Interactive: `rodan.jobs.gamera.interactive_tasks.rdn_rotate`
+## Interactive: `rodan.jobs.gamera.interactive_tasks.rdn_rotate`
 
 This interactive task consists of two parts: ManualRotateTask and ApplyRotateTask. The manual task takes an input image, and outputs a text file containing angle. The automatic task takes both the same input image and the text file containing the angle, and outputs the rotated image.
 
