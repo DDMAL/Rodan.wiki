@@ -6,8 +6,7 @@ All job code should be contained in the rodan/jobs directory. There are several 
 
 Since each package will likely need its own method of running its code, each package should be self-contained, containing all the code necessary to load and run the functions of that package.
 
-In the `rodan/jobs/load.py` file you will find the loading mechanism for importing jobs into Rodan. This file only imports the top module of each package. Therefore, job vendors should import their own codes in `__init__.py` in their own packages. Vendors' import statement should be wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job requirements are not installed.
-
+In the `rodan/jobs/load.py` file you will find the loading mechanism for importing jobs into Rodan. This file only imports the top module of each package. Therefore, job vendors should import their own codes in `__init__.py` in their own packages. Vendors' import statement should be wrapped in a `try: except ImportError:` block, which allows Rodan to start up even if the job requirements are not installed, or use `rodan.jobs.module_loader(module_name_string, callback_func)` function which automatically wraps the import statement in a `try...except` block.
 
 # Define a Job
 
