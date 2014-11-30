@@ -2,12 +2,12 @@
 
 * All resources are identified using plurals for lists, and singular for discrete items. For example, `http://localhost:8000/projects/` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
 * All resources are identified using a UUID. This is to reduce the possibility of collisions, as well as make it easier to uniquely identify resources without relying on serial database keys.
-* All resources may be browsed at `http://localhost:8000/browse/`
+* APIs can be browsed at `http://localhost:8000/`
 * Four HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
 * At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
 * Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
-* Some query parameter values will be processed if they are set, regardless of their value. For example, `by_page=true` will have the same effect as `by_page=false`, since the check is only whether the `by_page` parameter is set or not.
+* Querying list views returns the result by page.
 * You can order your results by most fields. To do that, pass in `ordering=$FIELD_NAME` as a query parameter for ascending order, and `ordering=-$FIELD_NAME` for descending order. Not all fields can be ordered against. If you find a field for which that you need server-side ordering but we don't currently offer it, please raise an issue.
 
 Some [[examples|Examples]] of the Rodan REST API.
@@ -44,7 +44,11 @@ Currently the Rodan client web application uses Session authentication. If you a
 
 If you are browsing the JSON API in your browser, your session authentication credentials will be used for this. If you attempt to visit a URL and are not authenticated, you will be denied access.
 
+
+
 # Resources
+
+**WARNING: the following content may be out-of-date. Please see corresponding Browsable API for latest description.**
 
 All endpoints support the `OPTIONS` and `HEAD` methods. Although the server currently replies with support for the `PUT` method, this should not be used.
 
