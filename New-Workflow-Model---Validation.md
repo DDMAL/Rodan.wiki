@@ -92,3 +92,23 @@ According to the algorithm, every time after **Step 2** is completed, there must
 
 Therefore, removing any `e ∈ E` related to any `v ∈ visited_set_global` does not decrease the number of cycles in the graph. Therefore, if graph `G'={V', E'}` with `V'=V\visited_set_global` has no cycles, graph `G` has no cycles.
 
+
+## Some test cases
+
+### Legend
+![legend](images/legend.jpg)
+
+
+
+### `test_loop()`
+![loop test](images/test_loop.jpg)
+
+
+
+### `test_merging_workflow()`
+![merge test](images/test_merging_workflow.jpg)
+
+
+
+### `test_branching_workflow()`
+![branch test](images/test_branching_workflow.jpg)
