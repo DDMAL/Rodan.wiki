@@ -2,11 +2,13 @@ From $RODAN_HOME, make sure to activate the virtual environment:
 
     $> source rodan_env/bin/activate
 
-Next, make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it. Then start Celery:
+Next, make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it.
+
+And start Celery first because it will populate the initial Rodan jobs into the database:
 
     $> ./celery_start.sh
 
-Next, start the server:
+Finally, start the server:
 
     $> python manage.py runserver_plus
 
