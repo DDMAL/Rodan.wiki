@@ -34,7 +34,7 @@ The outer loop iterates over a `resource_assignment` that has multiple `Resource
 * **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
 * **singleton_workflowjobs** <-- Get "Singleton" `WorkflowJob`s
 * **workflowjob_runjob_map** <-- []
-* if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resource_list[]` > 1, execute the following loop using a unique `Resource` from the `resource_list[]` at each iteration; else, execute the loop as is
+* if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resources` > 1, execute the following loop using a unique `Resource` from the `resources` at each iteration; else, execute the loop as is
   * for each **endpoint_workflowjobs**
      * run Create `RunJob` on `WorkflowJob`
   * clear **workflowjob_runjob_map** of those entries associated with `WorkflowJob`s that do not exist in **singleton_workflowjobs**
