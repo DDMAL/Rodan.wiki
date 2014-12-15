@@ -1,4 +1,4 @@
-Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`, `ResourceAssignment`) valid, and its *workflow graph* valid.
+Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`, `ResourceAssignment`, `ResourceCollection`) valid, and its *workflow graph* valid.
 
 1. For any `WorkflowJob` in the `Workflow`:
  * it has at least one `OutputPort`
@@ -13,14 +13,16 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  * its `OutputPortType` must belong to the underlying `Job`
 
 4. For any `Connection` that connects two `WorkflowJob`s in the `Workflow`:
- * the `resource_type` of related `OutputPort` should agree with `InputPort`
+ * the `resource_type` of related `OutputPort` should agree with `InputPort` (which is validated when creating the `Connection` object.)
 
-5. For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
- * its associated `Resource`s should be in the same project as `Workflow`, and with `compat_resource_file` not null
- * it has at least one associated `Resource`
- * the resource type of related `InputPort` should agree with assigned resources
+5. For `ResourceCollection`s in the `Workflow`:
+ * no empty `ResourceCollection` is allowed.
+ * There should be only one `ResourceCollection` who has more than one `Resource`s.
 
-6. And globally, there is at most one `ResourceAssignment` associated with two or more `Resource`s.
+6. For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
+ * it should associate only one `Resource` (in the same `Project` as `InputPort`) or `ResourceCollection` (in the same `Workflow` as `InputPort`) (which is validated when creating the `ResourceAssignment` object).
+ * the resource must be ready (`has compat_resource_file`)
+ * the resource type of related `InputPort` should agree with assigned `Resource` or `ResourceCollection`.
 
 7. Finally, the *workflow graph* should:
  * be nonempty (have at least one `WorkflowJob`)
