@@ -1,7 +1,7 @@
 # Get "Singleton" `RunJob`s
-A "singleton" in this context is a `WorkflowJob` that will have exactly one `RunJob` associated with it in a `WorkflowRun`.  That is, it does not exist in an execution path that is involved with a `resource_assignment` that has multiple `Resource`s. The `output` of this singleton will be used as many times as required for the `WorkflowRun`.
+A "singleton" in this context is a `WorkflowJob` that will have exactly one `RunJob` associated with it in a `WorkflowRun`.  That is, it does not exist in an execution path that is involved with a `resource_collection` that has multiple `Resource`s. The `output` of this singleton will be used as many times as required for the `WorkflowRun`.
 * **singleton_workflowjobs** <-- all `WorkflowJob`s
-* if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resources` > 1
+* if there exists a `resource_collection` in `Workflow.resource_collections[]` where the size of `resources[]` > 1
  * traverse down graph (i.e. from `input_port` to `output_port`); for each node (i.e. `WorkflowJob`) visited, remove it from **singleton_workflowjobs**
 * return **singleton_workflowjobs**
 
@@ -34,7 +34,7 @@ The outer loop iterates over a `resource_assignment` that has multiple `Resource
 * **endpoint_workflowjobs** <-- Get "End-point" `WorkflowJob`s
 * **singleton_workflowjobs** <-- Get "Singleton" `WorkflowJob`s
 * **workflowjob_runjob_map** <-- []
-* if there exists a `resource_assignment` in `Workflow.resource_assignments[]` where the size of `resources` > 1, execute the following loop using a unique `Resource` from the `resources` at each iteration; else, execute the loop as is
+* if there exists a `resource_collection` in `Workflow.resource_collections[]` where the size of `resources[]` > 1, execute the following loop using a unique `Resource` from the `resources` at each iteration; else, execute the loop as is
   * for each **endpoint_workflowjobs**
      * run Create `RunJob` on `WorkflowJob`
   * clear **workflowjob_runjob_map** of those entries associated with `WorkflowJob`s that do not exist in **singleton_workflowjobs**
