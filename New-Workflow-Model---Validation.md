@@ -7,7 +7,8 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 2. For any `InputPort` in the `Workflow`:
  * its `InputPortType` must belong to the underlying `Job`
- * it should be connected to only one `Connection` or `ResourceAssignment`
+ * it should not be connected to more than one `Connection` or `ResourceAssignment`
+ * it should have at least one `Connection` or `ResourceAssignment`
 
 3. For any `OutputPort` in the `Workflow`:
  * its `OutputPortType` must belong to the underlying `Job`
