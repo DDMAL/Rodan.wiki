@@ -12,7 +12,7 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 3. For any `OutputPort` in the `Workflow`:
  * its `OutputPortType` must belong to the underlying `Job`
- * there must exist a `ResourceType` that resolves this `OutputPort` and connected `InputPort`s.
+ * there must exist a common `ResourceType` between this `OutputPort` and its connected `InputPort`s.
 
 4. For `ResourceCollection`s in the `Workflow`:
  * no empty `ResourceCollection` is allowed.
