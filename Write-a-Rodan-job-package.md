@@ -35,8 +35,57 @@ key | description
 
 The execution of a job can have two possible phases: automatic phase and manual phase. In automatic phase, the job is sent to background workers that are distributed on the network; in manual phase, the job communicates with human through a web interface via HTTP protocol.
 
-A job always starts and ends with an automatic phase. 
+A job always starts and ends with an automatic phase. It is allowed to go back and fro between automatic phases and manual phases:
 
+[[images/job_phases.png]]
+
+The automatic phases are implemented in the method `run_my_task`. The manual phases are implemented in the methods `get_my_interface` and `validate_my_user_input`.
+
+#### 2.1 Implement Automatic Phases
+
+The signature of method `run_my_task` should be:
+
+`run_my_task(self, inputs, settings, outputs)`
+
+This method is expected to read the resource files as described in `inputs`, process them according to the configuration in `settings`, and produce the result files at the paths as described in `outputs`.
+
+The parameter `inputs` is a Python dictionary. Every key-value pair maps a type of input ports to the list of details of the input resources. The details are Python dictionaries that include:
+
+key   | value
+----- | ------
+`resource_path` | `string` the path to the input resource file
+`resource_type` | `string` the MIME-type of the input resource
+
+Therefore, `inputs` is a dictionary, which maps a string (the name of the input port type), to a list of dictionaries (the details of the input resources). For example, if a job is executed with 2 inputs typed "image" and 1 input typed "mask", the `inputs` will be structured like:
+
+````python
+{
+    "image": [{
+        "resource_path": "/some/path/file1",
+        "resource_type": "image/jpeg"
+    }, {
+        "resource_path": "/some/path/file2",
+        "resource_type": "image/png"
+    }],
+    "mask": [{
+        "resource_path": "/some/path/file3",
+        "resource_type": "image/bmp"
+    }]
+}
+````
+
+The parameter `outputs` is alike the parameter `inputs`, but the detail of resource is a little bit different:
+
+key   | value
+----- | ------
+`resource_path` | `string` the path **that is supposed to been written into**
+`resource_type` | `string` the MIME-type of the output resource
+
+The parameter `settings` is a Python dictionary that is validated against the JSON schema that the job has defined.
+
+#### 2.2 Implement Manual Phases
+
+#### 2.3 State Transform between Automatic Phases and Manual Phases
 ## 3. Test the Job
 
 
