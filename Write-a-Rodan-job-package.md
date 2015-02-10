@@ -25,6 +25,6 @@ A Rodan job is defined by a class that inherits `rodan.jobs.base.RodanTask`. The
 
 A vendor can describe the required resource types through the file `resource_types.yaml`. It is a list of mappings, which include:
 - `mimetype`: [string]
-- `description`: [string] (optional)
-- `extension`: [string] (optional) the suggested extension of this resource type.
+- `description`: (optional) [string]
+- `extension`: (optional) [string] the suggested extension of this resource type.
 
