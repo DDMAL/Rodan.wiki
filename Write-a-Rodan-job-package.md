@@ -1,6 +1,6 @@
 The job packages reside in the folder `/rodan/jobs/`. A job vendor provides its directory under this folder, where multiple Rodan jobs are defined. A job vendor can define the resource types that are required for its jobs as well.
 
-## Describe a Rodan job
+## Describe a Rodan Job
 
 A Rodan job is defined by a class that inherits `rodan.jobs.base.RodanTask`. The class should define the following attributes as its description:
 
@@ -32,7 +32,7 @@ key | description
 
 ## Describe Resource Types
 
-A vendor can describe the required resource types through the file `resource_types.yaml`. It is a list of mappings, which include:
+A vendor can describe the required resource MIME-types through the file `resource_types.yaml`. It is a list of mappings, which include:
 
 name           |  description
 ------------- | -------------
@@ -40,3 +40,8 @@ name           |  description
 `description` |  (optional) `string`
 `extension`   |  (optional) `string` the suggested extension of this resource type.
 
+## Import the Job
+
+Rodan imports the vendor module. Therefore, it is the vendor's responsibility to import the jobs in outermost `__init__.py`. It is not necessary to import every class, though -- import the Python file that contains the job classes, and Rodan will find the job classes and register them.
+
+It is safer to use `rodan.jobs.module_loader` function to import the job modules. `module_loader` will catch the `ImportError` and write it into the log file instead of throwing an exception that terminates Rodan.
