@@ -1,6 +1,6 @@
 The job packages reside in the folder `/rodan/jobs/`. A job vendor provides its directory under this folder, where multiple Rodan jobs are defined. A job vendor can define the resource types that are required for its jobs as well.
 
-## Define a Rodan job
+## Describe a Rodan job
 
 A Rodan job is defined by a class that inherits `rodan.jobs.base.RodanTask`. The class should define the following attributes as its description:
 
@@ -20,4 +20,11 @@ A Rodan job is defined by a class that inherits `rodan.jobs.base.RodanTask`. The
 
 1 - At present, Rodan only supports a JSON object as the topmost structure of settings.
 2 - It is only informative for the users. It does not affect whether the job will pause. The behaviour of the job is determined by the return value of its execution code.
+
+## Describe Resource Types
+
+A vendor can describe the required resource types through the file `resource_types.yaml`. It is a list of mappings, which include:
+- `mimetype`: [string]
+- `description`: [string] (optional)
+- `extension`: [string] (optional) the suggested extension of this resource type.
 
