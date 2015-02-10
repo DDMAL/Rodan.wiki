@@ -32,7 +32,7 @@ key | description
 
 ## Describe Resource Types
 
-A vendor can describe the required resource MIME-types through the file `resource_types.yaml`. It is a list of mappings, which include:
+The resource MIME-types should be defined for Rodan to recognize them. A vendor can describe the required resource MIME-types through a file `resource_types.yaml`. It is a list of mappings, which include:
 
 name           |  description
 ------------- | -------------
