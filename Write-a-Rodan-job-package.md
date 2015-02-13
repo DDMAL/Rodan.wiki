@@ -135,11 +135,13 @@ validate_my_user_input(self, inputs, settings, user_input)
 
 This method validates the user input through HTTP POST request. The user input is provided as JSON data in `user_input`. If validation fails, it is expected to raise an instance of `self.ManualPhaseException` that incurs an HTTP 400 response (with error message) back to the interface.
 
-If validation passes, the method should return a Python dictionary of the update of the settings. All updated keys should start with '@' or they will be discarded (reason see section 2.3).
+If validation passes, the method should return a Python dictionary of the update of the settings. All updated keys should start with '@' or they will be discarded (reason see section 2.3). The dictionary can be wrapped as an instance of `self.WAITING_FOR_INPUT` to let the job stay in the manual phase.
 
 The `inputs` and `settings` arguments are structured in the same way as in automatic phases.
 
 #### 2.3 State Transform between Automatic Phases and Manual Phases
+
+[TODO]
 
 ## 3. Test the Job
 
