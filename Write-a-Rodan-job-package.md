@@ -108,17 +108,16 @@ In manual phases, the job is put forward to receive and response HTTP requests. 
 get_my_interface(self, inputs, settings)
 ````
 
-The data structure of argument `inputs` is alike the counterpart in automatic phases. But in manual phases, `inputs` provides different details:
+The data structure of argument `inputs` is alike the counterpart in automatic phases. But in manual phases, `inputs` provides more details for the interface to locate resource URLs remotely:
 
 key   | value
 ----- | ------
+`resource_path` | `string` the path to the input resource file
 `resource_type` | `string` the MIME-type of the input resource
 `resource_url` | `string` the URL to the original resource file
 `small_thumb_url` | `string` the URL to the small thumbnail
 `medium_thumb_url` | `string` the URL to the medium thumbnail
 `large_thumb_url` | `string` the URL to the large thumbnail
-
-The interface is expected to use the URLs to locate the resource file remotely.
 
 The argument `settings` is structured the same as its automatic counterpart.
 
@@ -126,9 +125,22 @@ The argument `settings` is structured the same as its automatic counterpart.
 
 `c` is a Python dictionary that defines the variables and their values to be rendered in the HTML template.
 
+###### 2.2.2 `validate_my_user_input`
 
+Signature: 
+
+````python
+validate_my_user_input(self, inputs, settings, user_input)
+````
+
+This method validates the user input through HTTP POST request. The user input is provided as JSON data in `user_input`. If validation fails, it is expected to raise an instance of `self.ManualPhaseException` that incurs an HTTP 400 response (with error message) back to the interface.
+
+If validation passes, the method should return a Python dictionary of the update of the settings. All updated keys should start with '@' or they will be discarded (reason see section 2.3).
+
+The `inputs` and `settings` arguments are structured in the same way as in automatic phases.
 
 #### 2.3 State Transform between Automatic Phases and Manual Phases
+
 ## 3. Test the Job
 
 
