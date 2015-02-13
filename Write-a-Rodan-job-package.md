@@ -39,7 +39,7 @@ A job always starts and ends with an automatic phase. It is allowed to go back a
 
 [[images/job_phases.png]]
 
-The automatic phases are implemented in the method `run_my_task`. The manual phases are implemented in the methods `get_my_interface` and `validate_my_user_input`.
+The automatic phases are implemented in the method `run_my_task` (and `my_error_information`). The manual phases are implemented in the methods `get_my_interface` and `validate_my_user_input`.
 
 #### 2.1 Implement Automatic Phases
 
@@ -83,7 +83,50 @@ key   | value
 
 The parameter `settings` is a Python dictionary that is validated against the JSON schema that the job has defined.
 
+The job can raise any exceptions in automatic phases. By default, the exception message and traceback are as the error summary and details, respectively. This behaviour can be changed by defining the method `my_error_information(self, exc, traceback)`, where `exc` is the exception object and `traceback` is a [traceback object](https://docs.python.org/2/library/traceback.html). The method should return a Python dictionary that includes `error_summary` and `error_details`.
+
+If the job needs a temporary directory to work with, the recommended way is:
+
+````python
+with self.tempdir() as tempdir:
+    # do things inside tempdir
+````
+
+... to avoid producing filesystem garbage upon an exception.
+
+`run_my_task` method can return an instance of `self.WAITING_FOR_INPUT` to indicate its requirement of a manual phase (see section 2.3). Other types of return value will be ignored and treated as a signal of job completion.
+
 #### 2.2 Implement Manual Phases
+
+In manual phases, the job is put forward to receive and response HTTP requests. Upon a GET request, the job needs to provide its web interface; upon a POST request, the job validates the input data and updates its settings accordingly.
+
+###### 2.2.1 `get_my_interface`
+
+`get_my_interface` method returns the web interface. Its signature is:
+
+````python
+get_my_interface(self, inputs, settings)
+````
+
+The data structure of argument `inputs` is alike the counterpart in automatic phases. But in manual phases, `inputs` provides different details:
+
+key   | value
+----- | ------
+`resource_type` | `string` the MIME-type of the input resource
+`resource_url` | `string` the URL to the original resource file
+`small_thumb_url` | `string` the URL to the small thumbnail
+`medium_thumb_url` | `string` the URL to the medium thumbnail
+`large_thumb_url` | `string` the URL to the large thumbnail
+
+The interface is expected to use the URLs to locate the resource file remotely.
+
+The argument `settings` is structured the same as its automatic counterpart.
+
+`get_my_interface` method is expected to return a tuple `(t, c)`, where `t` is the relative path to the template HTML file. The path should be relative to the vendor's package, and the template HTML file should be written in [Django template language](https://docs.djangoproject.com/en/1.7/topics/templates/).
+
+`c` is a Python dictionary that defines the variables and their values to be rendered in the HTML template.
+
+
 
 #### 2.3 State Transform between Automatic Phases and Manual Phases
 ## 3. Test the Job
