@@ -143,6 +143,16 @@ The `inputs` and `settings` arguments are structured in the same way as in autom
 
 ## 3. Test the Job
 
+````python
+test_my_task(self, testcase)
+````
+
+This method is called during the unit test of Rodan.
+
+This method should call `run_my_task()` and/or `get_my_interface()` and/or    `validate_my_user_input`. Before calling the job code, this method needs to construct `inputs`, `settings`, and `outputs` objects as parameters to feed the methods.
+
+Its own parameter `testcase` refers to the [Python TestCase object](https://docs.python.org/2/library/unittest.html). Aside from assertion methods like `assertEqual()` and `assertRaises()`, it provides `new_available_path()` which returns a path to a nonexist file in the temporary filesystem. `test_my_task` method can thus create input files in these paths and feed them into the job methods.
+
 
 ## 4. Describe Resource Types
 
