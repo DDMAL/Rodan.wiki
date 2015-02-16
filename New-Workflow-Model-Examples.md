@@ -28,13 +28,13 @@ threshold | non-negative integer
 
 name | resource_type | minimum | maximum
 ----|------|----|----
-image | image_png_color  | 1 | 1
+image | image/rgb+png  | 1 | 1
 
 * output_port_types:
 
 name | resource_type
 ----|------
-image | image_png_onebit
+image | image/onebit+png
 
 ## Border Cropping
 * name: border_cropping
@@ -45,13 +45,13 @@ image | image_png_onebit
 
 name | resource_type | minimum | maximum
 ----|------|----|----
-image | image_png_onebit  | 1 | 1
+image | image/onebit+png  | 1 | 1
 
 * output_port_types:
 
 name | resource_type
 ----|------
-image | image_png_onebit
+image | image/onebit+png
 
 ## Segmentation
 * name: segmentation
@@ -62,15 +62,15 @@ image | image_png_onebit
 
 name | resource_type | minimum | maximum
 ----|------|----|----
-image | image_png_onebit  | 1 | 1
+image | image/onebit+png  | 1 | 1
 
 * output_port_types:
 
 name | resource_type
 ----|------
-lute | image_png_onebit
-voice | image_png_onebit
-perc | image_png_onebit
+lute | image/onebit+png
+voice | image/onebit+png
+perc | image/onebit+png
 
 ## Lute Tab Classification
 * name: classification_lute_tab
@@ -81,8 +81,8 @@ perc | image_png_onebit
 
 name | resource_type | minimum | maximum
 ----|------|----|----
-image | image_png_onebit  | 1 | 1
-classifier | xml  | 1 | 1
+image | image/onebit+png  | 1 | 1
+classifier | application/xml  | 1 | 1
 
 * output_port_types:
 
@@ -99,14 +99,14 @@ classifier_result | xml
 
 name | resource_type | minimum | maximum
 ----|------|----|----
-image | image_png_onebit  | 1 | 1
-classifier | xml  | 1 | 1
+image | image/onebit+png  | 1 | 1
+classifier | application/xml  | 1 | 1
 
 * output_port_types:
 
 name | resource_type
 ----|------
-classifier_result | xml
+classifier_result | application/xml
 
 # `Workflow` Example
 Given the above jobs, we can construct the appropriate `WorkflowJobs` which will then form a complete `Workflow`.
