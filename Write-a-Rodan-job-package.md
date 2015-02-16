@@ -125,6 +125,12 @@ The argument `settings` is structured the same as its automatic counterpart.
 
 `c` is a Python dictionary that defines the variables and their values to be rendered in the HTML template.
 
+The interface can reference resource files, like CSS, JS, and images. Resource files need to be placed in the `static` folder inside the job vendor directory. For example, if a CSS file is placed at `static/css/mystyle.css`, the HTML template can provide the following link to it:
+
+````HTML
+<link href="static/css/mystyle.css" rel="stylesheet">
+````
+
 ###### 2.2.2 `validate_my_user_input`
 
 Signature: 
@@ -141,7 +147,32 @@ The `inputs` and `settings` arguments are structured in the same way as in autom
 
 #### 2.3 State Transform between Automatic Phases and Manual Phases
 
-[TODO]
+A job can have multiple automatic phases and manual phases, but there is only one method `run_my_task` for all automatic phases and one set of methods `get_my_interface` and `validate_my_user_input` for all manual phases. However, `run_my_task` and `validate_my_user_input` can modify the `settings` of the job, and thus provide a clue to determine the exact phase according to the value of settings.
+
+As stated above, `run_my_task` can return an instance of `self.WAITING_FOR_INPUT` to launch a manual phase. The update of settings can be performed at this point, like:
+
+````python
+# in run_my_task
+return self.WAITING_FOR_INPUT({'@field1': newVal1, '@field2': newVal2})
+````
+
+Notice that the fields of updated settings must be prefixed with `@`, in order not to overwrite the original settings. Fields not starting with `@` will be removed.
+
+The job methods should read the `@`-prefixed settings to determine which exact phase to perform.
+
+Similarly, `validate_my_user_input` can return an unwrapped Python dictionary of setting updates, like:
+
+````python
+# in validate_my_user_input
+return {'@field1': newVal1, '@field2': newVal2}
+````
+
+If `validate_my_user_input` needs to let the job stay in a manual phase, it can also return an instance of `self.WAITING_FOR_INPUT`. Additionally, it can provide an HTTP response to the interface, like:
+
+````python
+# in validate_my_user_input
+return self.WAITING_FOR_INPUT({'@field1': newVal1, '@field2': newVal2}, response="Please continue working on this manual phase.")
+````
 
 ## 3. Test the Job
 
