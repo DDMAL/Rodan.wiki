@@ -16,9 +16,9 @@ attribute   | description
 `input_port_types` | `list of Python dictionary`
 `output_port_types` | `list of Python dictionary`
 
-*1 - At present, Rodan only supports a JSON object as the topmost structure of settings.*
+<sup>1</sup>At present, Rodan only supports a JSON object as the topmost structure of settings.
 
-*2 - It is only informative for the users. It does not affect whether the job will pause. The behaviour of the job is determined by the return value of its execution code.*
+<sup>2</sup>It is only informative for the users. It does not affect whether the job will pause. The behaviour of the job is determined by the return value of its execution code.
 
 
 For `input_port_types` and `output_port_types`, the following keys should be defined:
