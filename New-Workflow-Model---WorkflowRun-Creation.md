@@ -1,6 +1,7 @@
 # Validate Resource Assignments
 
 The `WorkflowRun` must be created with a resource assignment dictionary, mapping an `InputPort` URL to a list of `Resource` URLs. Following conditions should be satisfied:
+ * all unsatisfied `InputPort`s must be provided with `Resource`s.
  * there must be one "multiple resource collection".
  * the resource must be ready (`has compat_resource_file`)
  * the resource type of related `InputPort` should agree with assigned `Resource`s.
