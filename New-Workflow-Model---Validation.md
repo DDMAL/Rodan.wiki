@@ -1,4 +1,4 @@
-Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`, `ResourceAssignment`, `ResourceCollection`) valid, and its *workflow graph* valid.
+Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be valid, a `Workflow` must have all its elements (`WorkflowJob`, `InputPort`, `OutputPort`, `Connection`) valid, and its *workflow graph* valid.
 
 1. For any `WorkflowJob` in the `Workflow`:
  * it has at least one `OutputPort`
@@ -7,23 +7,13 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 2. For any `InputPort` in the `Workflow`:
  * its `InputPortType` must belong to the underlying `Job`
- * it should not be connected to more than one `Connection` or `ResourceAssignment`
- * it should have at least one `Connection` or `ResourceAssignment`
+ * it should have zero or one `Connection`
 
 3. For any `OutputPort` in the `Workflow`:
  * its `OutputPortType` must belong to the underlying `Job`
  * there must exist a common `ResourceType` between this `OutputPort` and its connected `InputPort`s.
 
-4. For `ResourceCollection`s in the `Workflow`:
- * no empty `ResourceCollection` is allowed.
- * There should be only one `ResourceCollection` who has more than one `Resource`s.
-
-5. For any `ResourceAssignment` that connects to a `WorkflowJob` in the `Workflow`:
- * it should associate only one `Resource` (in the same `Project` as `InputPort`) or `ResourceCollection` (in the same `Workflow` as `InputPort`) (which is validated when creating the `ResourceAssignment` object).
- * the resource must be ready (`has compat_resource_file`)
- * the resource type of related `InputPort` should agree with assigned `Resource` or `ResourceCollection`.
-
-6. Finally, the *workflow graph* should:
+4. Finally, the *workflow graph* should:
  * be nonempty (have at least one `WorkflowJob`)
  * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
  * have no cycles.
