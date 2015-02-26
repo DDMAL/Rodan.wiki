@@ -1,3 +1,11 @@
+# Validate Resource Assignments
+
+The `WorkflowRun` must be created with a resource assignment dictionary, mapping an `InputPort` URL to a list of `Resource` URLs. Following conditions should be satisfied:
+ * there must be one "multiple resource collection".
+ * the resource must be ready (`has compat_resource_file`)
+ * the resource type of related `InputPort` should agree with assigned `Resource`s.
+
+
 # Get "Singleton" `RunJob`s
 A "singleton" in this context is a `WorkflowJob` that will have exactly one `RunJob` associated with it in a `WorkflowRun`.  That is, it does not exist in an execution path that is involved with a `resource_collection` that has multiple `Resource`s. The `output` of this singleton will be used as many times as required for the `WorkflowRun`.
 * **singleton_workflowjobs** <-- all `WorkflowJob`s
