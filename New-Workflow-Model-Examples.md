@@ -7,8 +7,8 @@ Jump to:
 Suppose we have two images from a [table-book](http://en.wikipedia.org/wiki/Table-book) we would like to process.  For our example, this will include:
 
 1. binarization
-1. border cropping (manual)
-1. segmentation (manual)
+1. border cropping (interactive)
+1. segmentation (interactive)
 1. classification for lute tablature
 1. classification for voice
 
