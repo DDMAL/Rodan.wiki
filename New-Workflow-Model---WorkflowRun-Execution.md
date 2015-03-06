@@ -21,9 +21,7 @@ A simple example:
 
 ## Interactive Jobs
 
-An interactive job has the flag `needs_input=True`. But it is not ready for manual processing until all its `Input`s are ready, when its another flag `ready_for_input` is set to `True`.
-
-Workflow execution stops when it meets interactive jobs, and it is the time that user should provide job settings through interactive view. The `needs_input` and `ready_for_input` will be set to `False` once its settings are provided, and Master task will be called again.
+An interactive job in the manual phase has its status `WAITING_FOR_INPUT`. Master task will not execute it. After the user has finished the manual phase, its status is set to `SCHEDULED` and master task is called to execute the remaining automatic phases.
 
 [[images/workflow_execution__simple_interactive.png]]
 
