@@ -19,7 +19,6 @@ For more information about RESTful API design, you should look at [Thoughts on R
 
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
 * [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
-* [[Introduction to Rodan's Job Modules|Introduction-To-Job-Modules]]
 * [[Tests]]
 
 ## Client documentation
