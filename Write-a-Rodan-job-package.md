@@ -1,4 +1,6 @@
-The job packages reside in the folder `/rodan/jobs/`. A job vendor provides its directory under this folder, where multiple Rodan jobs are defined. A job vendor can define the resource types that are required for its jobs as well.
+Jobs are modules that do a specific task in a workflow. This can be as simple as converting an arbitrary image into PNG format, or as complex as performing shape analysis and recognition on an image. This section will serve as an introduction on how to write Jobs for Rodan so that they can be used in a workflow.
+
+All job code should be contained in the `rodan/jobs` directory. There are several sub-directories of job packages, like `gamera`, `neon`, etc, considered of different "vendors". A job vendor provides its directory under this folder, where multiple Rodan jobs are defined. A job vendor can define the resource types that are required for its jobs as well.
 
 ## 1. Describe a Rodan Job
 
