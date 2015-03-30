@@ -10,7 +10,6 @@
 #### Server documentation
 * [[Rodan Server API]]
 * [[Rodan ERD]]
-* [[Introduction to job modules]]
 * [[Examples]]
 * [[Tests]]
 
