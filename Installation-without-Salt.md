@@ -4,27 +4,33 @@ Prerequisites
 ### Assumptions
 These instructions assume the following:
 
-* you have `sudo` access to your machine
-* Python has been installed (ideally with the latest version BELOW 3).
+* you are setting up a Mac or a linux distribution (Ubuntu in this doc).
+* you have `sudo` access to your machine.
+* Python has been installed (ideally with the latest version BELOW 3). You may need Python development package installed.
 
 ### Notes
 
-These installation instructions were compiled with a Mac in mind.  For other systems, instructions may vary.
+If you wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
 
-If you are using a Mac and wish to use PostgreSQL, make sure you have it installed prior to building Rodan.
+On Mac:
 
     $> brew install postgresql
+
+On Ubuntu:
+
+    $> sudo apt-get install postgresql 
+
+You may need postgresql development package for `psycopg2`, the Python binding.
 
 Building Rodan
 --------------
 
 ### Get the Rodan source
-You should check out the latest version from GitHub.  Make sure to do a recursive clone.  We'll assume that your home directory's absolute path is $HOME.
+You should check out the latest version from GitHub.  Make sure to do a recursive clone for populating all submodules.
 
-    $> cd $HOME
     $> git clone --recursive https://github.com/DDMAL/Rodan.git
 
-In these instructions, $RODAN_HOME is the absolute path where you have checked out the Rodan source code.
+In these instructions, $RODAN_HOME is assumed to be the absolute path where you have checked out the Rodan source code.
 
 ### Install RabbitMQ
 
@@ -58,6 +64,8 @@ Whatever Python modules are installed from now on will only be available while i
 ### Install dependencies
 
 Install all the dependencies.
+
+If you are using PostgreSQL, uncomment the last line of `requirements.txt`, to install `psycopg2`.
 
     (rodan_env)$> pip install -r requirements.txt
 
