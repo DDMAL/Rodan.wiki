@@ -114,9 +114,9 @@ When prompted, create a superuser.  Make sure to remember your password!
 
 You should set up Celery and RabbitMQ as necessary. If you just want the default account information that comes with Rodan, you should set up RabbitMQ like this:
 
-    (rodan_env)$> rabbitmqctl add_user rodanuser DDMALrodan
-    (rodan_env)$> rabbitmqctl add_vhost DDMAL
-    (rodan_env)$> rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
+    (rodan_env)$> sudo rabbitmqctl add_user rodanuser DDMALrodan
+    (rodan_env)$> sudo rabbitmqctl add_vhost DDMAL
+    (rodan_env)$> sudo rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
 
 This corresponds to the following default setting in `rodan/settings_production.py`.
 
@@ -125,36 +125,6 @@ This corresponds to the following default setting in `rodan/settings_production.
 Which follows the pattern:
 
     amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
-
-### Install Cappuccino client
-
-The Rodan interface is built using [Cappuccino](http://www.cappuccino-project.org).  You must first follow the instructions for getting and building Cappuccino.  This is usually accomplished by the following, but double-check with the Cappuccino documentation (and make sure to respond `yes` or default to the questions asked):
-
-    (rodan_env)$> cd $HOME
-    (rodan_env)$> git clone git://github.com/cappuccino/cappuccino.git
-    (rodan_env)$> cd cappuccino
-    (rodan_env)$> ./bootstrap.sh
-
-Close and reopen your shell, then runt the install.  Make sure to enter your virtual environment.  (It doesn't really matter for Cappuccino, but we'll need to be in it later.)
-
-    $> cd $HOME
-    $> source $RODAN_HOME/rodan_env/bin/activate
-    (rodan_env)$> cd cappuccino
-    (rodan_env)$> jake install
-
-Again, make sure to READ THE CAPPUCCINO DOCUMENTATION for the most up-to-date build and install instructions.
-
-After Cappuccino is installed, you must link the compiled Frameworks into the Rodan client:
-
-    (rodan_env)$> cd $RODAN_HOME/client
-    (rodan_env)$> capp gen -l -f Rodan
-
-This will create symlinks inside of the `Frameworks` folder to the compiled versions of the Cappuccino frameworks.
-
-Next, you must create a symlink between the Rodan client and the Django server. (This is for development; in production, the client interface may be served separately from the Django web application).
-
-    (rodan_env)$> cd $RODAN_HOME/rodan/static
-    (rodan_env)$> ln -s ../../client/Rodan .
 
 ### Install Gamera
 
@@ -193,10 +163,9 @@ which assumes that Gamera was installed in `$HOME/gamera/'.  The install line ab
 
 Follow the instructions on https://github.com/DDMAL/libmei to download and install the LibMEI suite.
 
-### nib2cib
+### Kakadu and convert
 
-On Mac, run nib2cib (comes with Cappuccino) on the .cib files in $RODAN_HOME/client/Rodan/Resources. This does not work on Linux; copy the files to a Mac, run the program, and then copy them back.
-
+[TODO]
 
 ##Starting the server
 
