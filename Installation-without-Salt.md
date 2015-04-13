@@ -90,6 +90,19 @@ You should edit the `rodan/settings_production.py` file to correspond with your 
     $>    }
     $>}
 
+PostgreSQL settings will look like:
+
+    $>DATABASES = {
+    $>    'default': {
+    $>        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+    $>        'NAME': 'rodan',
+    $>        'USER': 'rodan',
+    $>        'PASSWORD': 'PW',
+    $>        'HOST': 'localhost',
+    $>        'PORT': '5432'
+    $>    }
+    $>}
+
 Once you have verified your settings, you can sync the Rodan models with the database.
 
     (rodan_env)$> python manage.py makemigrations
