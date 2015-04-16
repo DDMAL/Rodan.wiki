@@ -10,11 +10,6 @@
 * [[Examples]]
 * [[Tests]]
 
-#### Client documentation
-* [[Cappuccino Development Resources]]
-* [[Introduction to Ratatosk]]
-* [[Rodan client requirements]]
-
 #### Miscellaneous
 * [[Salzinnes Demo Requirements]]
 * [[Installing dependencies]]
