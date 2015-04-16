@@ -1,7 +1,8 @@
 #### [[Home]]
 
 #### Installation instructions
-* [[Installation and Deployment]]
+* [[Set up Rodan core]]
+* [[Set up image processing jobs]]
 
 #### Server documentation
 * [[Rodan Server API]]
