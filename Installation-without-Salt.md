@@ -208,7 +208,9 @@ to
 
 ### Kakadu
 
-If you have Kakadu code, normally it should be good to execute `make` and `sudo make install`. For some platforms, for example, DDMAL's virtual machines, some changes need to be made for compiler options (for Kakadu v7.5):
+If you have Kakadu code, normally it should be good to follow `Compiling_Instructions.txt`.
+
+For DDMAL's virtual machines, here are the changes need to be made for compiler options for Kakadu v7.5 for convenience:
 
 ````
 /apps/make/Makefile-Linux-x86-64-gcc:
