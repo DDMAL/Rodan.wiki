@@ -130,7 +130,7 @@ Which follows the pattern:
 [TODO]
 
 
-# Manually start Rodan
+# Manually start Rodan (optional)
 
 *Note: it is not recommended to run Rodan without any deployment servers in a production environment. You can skip this section if you have followed the deployment section.*
 
