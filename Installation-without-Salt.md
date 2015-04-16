@@ -22,7 +22,7 @@ On Ubuntu:
 
 You may need postgresql development package for `psycopg2`, the Python binding.
 
-Building Rodan core
+Set up Rodan core
 -------------------
 
 ### Get the Rodan source
@@ -127,7 +127,28 @@ Which follows the pattern:
     amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
 
 
-Building image processing jobs
+### Deploy with Gunicorn
+
+[TODO]
+
+### Manually start Rodan
+
+*Note: it is not recommended to run Rodan without any deployment servers in a production environment. You can skip this section if you have followed the deployment instructions.*
+
+1. Make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it.
+
+2. And start Celery first because it will populate the initial Rodan jobs into the database:
+
+    $> ./celery_start.sh
+
+3. Finally, start the server:
+
+    $> python manage.py runserver_plus
+
+4. Open your browser and open `http://localhost:8000` to test your install.
+
+
+Set up image processing jobs
 --------------------------------------
 
 Rodan is designed to be modular. If you hope to use the image processing jobs, however, several additional dependencies are required.
@@ -256,7 +277,7 @@ For DDMAL's virtual machines, here are the changes need to be made for compiler 
 > #AVX2FLAGS = -mavx2 -mfma      # Comment out if no compiler support for AVX2/FMA
 ````
 
-Starting the server
--------------------
+### IIP Server
 
-Everything should now be installed! Go [[here|Server-Startup]] for instructions on starting the server.
+[TODO]
+
