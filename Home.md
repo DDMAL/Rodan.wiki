@@ -8,7 +8,8 @@ The two components are not tightly integrated. The client application can consum
 For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
 ## Installation instructions
-* [[Installation and Deployment]]
+* [[Set up Rodan core]]
+* [[Set up image processing jobs]]
 
 ## Server documentation
 
