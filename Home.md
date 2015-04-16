@@ -8,12 +8,7 @@ The two components are not tightly integrated. The client application can consum
 For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
 
 ## Installation instructions
-
-* [[Installation on Mac|Installation-on-Mac]]
-* [[Installation on Ubuntu|Installation-on-Ubuntu]]
-* [[Installation without Salt|Installation-without-Salt]]
-* [[Installing CORS]]
-* [[Starting the server|Server-Startup]]
+* [[Installation and Deployment]]
 
 ## Server documentation
 
