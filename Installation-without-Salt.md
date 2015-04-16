@@ -139,11 +139,11 @@ Which follows the pattern:
 
 2. And start Celery first because it will populate the initial Rodan jobs into the database:
 
-    $> ./celery_start.sh
+    `$> ./celery_start.sh`
 
 3. Finally, start the server:
 
-    $> python manage.py runserver_plus
+    `$> python manage.py runserver_plus`
 
 4. Open your browser and open `http://localhost:8000` to test your install.
 
