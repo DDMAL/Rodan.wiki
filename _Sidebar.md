@@ -3,6 +3,7 @@
 #### Installation instructions
 * [[Set up Rodan core]]
 * [[Set up image processing jobs]]
+* [[Diva.js image viewer support]]
 
 #### Server documentation
 * [[Rodan Server API]]
