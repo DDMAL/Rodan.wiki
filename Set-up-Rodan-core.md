@@ -1,0 +1,147 @@
+# Prerequisites
+
+* a Mac or a linux distribution (Ubuntu in this documentation)
+* `sudo` access
+* Python 2.7.x
+
+
+# Set up the environment
+
+### Get the Rodan source
+You should check out the latest version from GitHub.  Make sure to do a recursive clone for populating all submodules.
+
+    $> git clone --recursive https://github.com/DDMAL/Rodan.git
+
+In these instructions, $RODAN_HOME is assumed to be the absolute path where you have checked out the Rodan source code.
+
+### Install RabbitMQ
+
+Rodan uses [Celery](http://www.celeryproject.org) for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. You should follow the [instructions for installing RabbitMQ on your machine](http://www.rabbitmq.com/download.html).
+
+### Create a Python virtual environment
+
+We're using [virtualenv](http://www.virtualenv.org/en/latest/) to manage the server environment.  (A virtual environment allows you to have multiple Python "environments" on the same machine.  For more info, visit the [virtualenv homepage](http://virtualenv.readthedocs.org/en/latest/)).
+
+    $> sudo pip install virtualenv
+
+Create a virtual environment.
+
+    $> cd $RODAN_HOME
+    $> virtualenv --no-site-packages rodan_env
+
+(Note: from now on, we'll assume we're in $RODAN_HOME.)
+
+We just created a virtual environment - `rodan_env` is the directory in which all our Python modules we install will reside (but not our source).  The parameter `--no-site-packages` means that we did not wish to install anything at this time (but we will in a moment). 
+
+### Activate virtual environment
+
+    $> source rodan_env/bin/activate
+
+Note that your prompt looks like the following:
+    
+    (rodan_env)$>
+
+Whatever Python modules are installed from now on will only be available while in this virtual environment.  (To exit your virtual environment, simply use the command `deactivate`.)
+
+
+### Install dependencies
+
+Install all the dependencies.
+
+    (rodan_env)$> pip install -r requirements.txt
+
+`pip` is a Python program that lets you install Python modules with (relative) ease.  The contents of `requirements.txt` contain all the Python modules we can install using `pip`.
+
+
+### Configure database
+
+The Rodan source comes with an example settings file called `settings_production.py.example`.  First, make a copy of this file as `settings_production.py`.
+
+    (rodan_env)$> cp rodan/settings_production.py.example rodan/settings_production.py
+
+You should edit the `rodan/settings_production.py` file to correspond with your environment. For beginning development, the default sqlite3 database settings should be fine; however, you may wish to move to a more complete database system like PostgreSQL.
+
+##### sqlite3
+
+sqlite3 settings will look like:
+
+    $>DATABASES = {
+    $>    'default': {
+    $>        'ENGINE': 'django.db.backends.sqlite3',
+    $>        'NAME': 'rodan.sqlite3',
+    $>        'USER': '',
+    $>        'PASSWORD': '',
+    $>        'HOST': '',
+    $>        'PORT': ''
+    $>    }
+    $>}
+
+Once you have verified your settings, you can sync the Rodan models with the database.
+
+    (rodan_env)$> python manage.py makemigrations
+    (rodan_env)$> python manage.py syncdb
+
+When prompted, create a superuser.  Make sure to remember your password!
+
+##### PostgreSQL
+
+For PostgreSQL, The database should be created and granted to a user for Rodan to access. PostgreSQL settings will look like:
+
+    $>DATABASES = {
+    $>    'default': {
+    $>        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+    $>        'NAME': 'rodan',
+    $>        'USER': 'rodan',
+    $>        'PASSWORD': 'PW',
+    $>        'HOST': 'localhost',
+    $>        'PORT': '5432'
+    $>    }
+    $>}
+
+Python package `psycopg2` is needed:
+
+    pip install psycopg2
+
+Once you have verified your settings, you can sync the Rodan models with the database.
+
+    (rodan_env)$> python manage.py makemigrations
+    (rodan_env)$> python manage.py syncdb
+
+
+### Setup Celery Queue
+
+You should set up Celery and RabbitMQ as necessary. If you just want the default account information that comes with Rodan, you should set up RabbitMQ like this:
+
+    (rodan_env)$> sudo rabbitmqctl add_user rodanuser DDMALrodan
+    (rodan_env)$> sudo rabbitmqctl add_vhost DDMAL
+    (rodan_env)$> sudo rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
+
+This corresponds to the following default setting in `rodan/settings_production.py`.
+
+    BROKER_URL = 'amqp://rodanuser:DDMALrodan@localhost:5672/DDMAL'
+
+Which follows the pattern:
+
+    amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
+
+
+# Deploy with Gunicorn
+
+[TODO]
+
+
+# Manually start Rodan
+
+*Note: it is not recommended to run Rodan without any deployment servers in a production environment. You can skip this section if you have followed the deployment section.*
+
+1. Make sure rabbitmq-server is running with <code>rabbitmqctl status</code>; if it's not, running <code>rabbitmq-server</code> will start it.
+
+2. And start Celery first because it will populate the initial Rodan jobs into the database:
+
+    `(rodan_env)$> ./celery_start.sh`
+
+3. Finally, start the server:
+
+    `(rodan_env)$> python manage.py runserver_plus`
+
+4. Open your browser and open `http://localhost:8000` to test your install.
