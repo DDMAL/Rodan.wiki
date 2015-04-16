@@ -17,12 +17,6 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
 * [[Tests]]
 
-## Client documentation
-
-* [[Cappuccino Development Resources|Cappuccino-Development-Resources]]
-* [[Introduction to Ratatosk|Introduction-to-Ratatosk]]
-* [[Rodan Client Requirements]]
-
 ## Miscellaneous
 * [[Salzinnes Demo Requirements]]
 * [[Installing Dependencies]]
