@@ -1,11 +1,7 @@
 #### [[Home]]
 
 #### Installation instructions
-* [[Installation on Mac]]
-* [[Installation on Ubuntu]]
-* [[Installation without Salt]]
-* [[Installing CORS]]
-* [[Server Startup]]
+* [[Installation and Deployment]]
 
 #### Server documentation
 * [[Rodan Server API]]
