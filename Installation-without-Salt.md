@@ -22,8 +22,8 @@ On Ubuntu:
 
 You may need postgresql development package for `psycopg2`, the Python binding.
 
-Building Rodan
---------------
+Building Rodan core
+-------------------
 
 ### Get the Rodan source
 You should check out the latest version from GitHub.  Make sure to do a recursive clone for populating all submodules.
@@ -126,6 +126,12 @@ Which follows the pattern:
 
     amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
 
+
+Building image processing jobs
+--------------------------------------
+
+Rodan is designed to be modular. If you hope to use the image processing jobs, however, several additional dependencies are required.
+
 ### Install Gamera
 
 Currently, Rodan comes configured with support for the [Gamera](http://gamera.informatik.hsnr.de) toolkit. You should download the source code and, ensuring you are still within your Rodan virtual environment, run the install.  (We assume that you downloaded the gamera source to `$HOME/gamera`.)
@@ -161,7 +167,19 @@ which assumes that Gamera was installed in `$HOME/gamera/'.  The install line ab
 
 ### LibMEI
 
-Follow the instructions on https://github.com/DDMAL/libmei to download and install the LibMEI suite.
+Check out the master branch of https://github.com/DDMAL/libmei to download the LibMEI suite.
+
+At present, LibMEI needs to be customized (i.e., preconfigured) before compiling and installing. Go to MEI Customization Service http://custom.simssa.ca/ , and select "Compiled ODD", "MEI 2013 (v2.1.1)", and "MEI Neumes from MEI 2013", respectively. Download the generated file `mei-Neumes.xml`, and copy it somewhere (referred to as `$MEI_NEUMES_XML`).
+
+Go to `$LIBMEI_SOURCE/tools` and execute:
+
+    (rodan_env)$> python parseschema2.py -o src -l cpp $MEI_NEUMES_XML
+    (rodan_env)$> python parseschema2.py -o src -l python $MEI_NEUMES_XML
+    (rodan_env)$> mv src/cpp/ ../src/modules/
+    (rodan_env)$> mv src/python/* ../python/pymei/Modules/
+
+Then, follow the instructions on https://github.com/DDMAL/libmei/wiki/Compiling-and-Installing to compile and install the customized LibMEI.
+
 
 ### Kakadu and convert
 
