@@ -10,6 +10,9 @@ For more information about RESTful API design, you should look at [Thoughts on R
 ## Installation instructions
 * [[Set up Rodan core]]
 * [[Set up image processing jobs]]
+* [[Diva.js image viewer support]]
+* [[Example: supervisor configuration]]
+* [[Example: nginx configuration]]
 
 ## Server documentation
 
