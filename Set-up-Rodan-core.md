@@ -116,7 +116,7 @@ You should set up Celery and RabbitMQ as necessary. If you just want the default
     (rodan_env)$> sudo rabbitmqctl add_vhost DDMAL
     (rodan_env)$> sudo rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
 
-This corresponds to the following default setting in `rodan/settings_production.py`.
+This corresponds to the following default setting in `$RODAN_HOME/rodan/settings_production.py`.
 
     BROKER_URL = 'amqp://rodanuser:DDMALrodan@localhost:5672/DDMAL'
 
@@ -124,12 +124,31 @@ Which follows the pattern:
 
     amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
 
+Copy `$RODAN_HOME/celery_start.sh.example` to `$RODAN_HOME/celery_start.sh`, and modify the path of `VIRTUAL_ENV` to `$RODAN_HOME/rodan_env`.
+
+At this point, executing `./celery_start.sh` should start up Celery while registering all Rodan jobs.
 
 # Deployment
 
-### Deploy with Gunicorn
+In a deployment environment, it is highly recommended to set up a web account like `www-data:www-data` for security. Create a directory that is readable/writable to the `www-data` group, to store all the resource files. Modify `$RODAN_HOME/rodan/settings_production.py`, setting `MEDIA_ROOT` as that directory.
 
-[TODO]
+### Install Gunicorn
+
+Copy `gunicorn_start.sh.example` to `gunicorn_start.sh`, and set up `VIRTUAL_ENV` as `$RODAN_HOME/rodan_env`, `DJANGODIR` as `$RODAN_HOME`.
+
+### Install supervisor
+
+Exit virtual environment by executing: 
+
+    (rodan_env)$> deactivate
+
+Install supervisor:
+
+    $> sudo pip install supervisorctl
+
+Then create configuration files. [Here](supervisor-configuration-examples) is an example.
+
+
 
 ### Configure CORS
 
