@@ -5,6 +5,7 @@
 * [[Set up image processing jobs]]
 * [[Diva.js image viewer support]]
 * [[Example: supervisor configuration]]
+* [[Example: nginx configuration]]
 
 #### Server documentation
 * [[Rodan Server API]]
