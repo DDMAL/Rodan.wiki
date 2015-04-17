@@ -1,8 +1,6 @@
 /etc/init.d/supervisor (-rwxr-xr-x):
 
 ````
-(rodan_env)rodan@rodan-dev:/etc/rc0.d$ less ../init.d/supervisor
-
 #! /bin/sh
 #
 # skeleton      example file to build /etc/init.d/ scripts.
