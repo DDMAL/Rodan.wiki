@@ -146,8 +146,7 @@ Install supervisor:
 
     $> sudo pip install supervisorctl
 
-Then create configuration files. [Here](supervisor-configuration-examples) is an example.
-
+Then create configuration files. [Here](Example-supervisor-configuration) is an example.
 
 
 ### Configure CORS
