@@ -227,7 +227,7 @@ Apply new configuration:
 
 Check `sudo supervisorctl` for their statuses.
 
-Now, Rodan should be up.
+Now, Rodan should be available.
 
 ### Disable DEBUG mode (optional)
 
