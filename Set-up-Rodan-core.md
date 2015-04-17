@@ -107,6 +107,9 @@ Once you have verified your settings, you can sync the Rodan models with the dat
     (rodan_env)$> python manage.py makemigrations
     (rodan_env)$> python manage.py syncdb
 
+And create a superuser:
+
+    (rodan_env)$> python manage.py createsuperuser
 
 ### Setup Celery Queue
 
