@@ -193,7 +193,7 @@ The web server needs to be configured to upstream to Gunicorn and provide CORS s
         }
     }
 
-# Manually start Rodan (optional)
+# Start Rodan in development mode (optional)
 
 *Note: it is not recommended to run Rodan without any deployment servers in a production environment. You can skip this section if you have followed the deployment section.*
 
