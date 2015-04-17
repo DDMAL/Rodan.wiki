@@ -132,22 +132,13 @@ At this point, executing `./celery_start.sh` should start up Celery while regist
 
 In a deployment environment, it is highly recommended to set up a web account like `www-data:www-data` for security. Create a directory that is readable/writable to the `www-data` group, to store all the resource files. Modify `$RODAN_HOME/rodan/settings_production.py`, setting `MEDIA_ROOT` as that directory.
 
+Grant `www-data` the permissions of `$RODAN_HOME`:
+
+    $> sudo chgrp -R www-data $RODAN_HOME
+
 ### Install Gunicorn
 
 Copy `gunicorn_start.sh.example` to `gunicorn_start.sh`, and set up `VIRTUAL_ENV` as `$RODAN_HOME/rodan_env`, `DJANGODIR` as `$RODAN_HOME`.
-
-### Install supervisor
-
-Exit virtual environment by executing: 
-
-    (rodan_env)$> deactivate
-
-Install supervisor:
-
-    $> sudo pip install supervisorctl
-
-Then create configuration files. See [[Example: supervisor configuration]] for an example.
-
 
 ### Configure CORS
 
@@ -210,6 +201,29 @@ The web server needs to be configured to upstream to Gunicorn and provide CORS s
             alias /mnt/rodan/rodan-dev.simssa.ca/data;
         }
     }
+
+
+### Install supervisor
+
+We use [supervisor](http://supervisord.org/) to register the server and the Celery as system services.
+
+Exit virtual environment by executing: 
+
+    (rodan_env)$> deactivate
+
+Install supervisor:
+
+    $> sudo apt-get install supervisor
+
+Then create configuration files. See [[Example: supervisor configuration]] for an example.
+
+Apply new configuration:
+
+    $> sudo apt-get install supervisor
+
+Check `sudo supervisorctl` for their statuses.
+
+
 
 # Start Rodan in development mode (optional)
 
