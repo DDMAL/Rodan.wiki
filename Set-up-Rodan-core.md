@@ -133,7 +133,7 @@ At this point, executing `./celery_start.sh` should start up Celery while regist
 
 # Deployment
 
-In a deployment environment, it is highly recommended to set up a web account like `www-data:www-data` for security. Create a directory that is readable/writable to the `www-data` group, to store all the resource files. Modify `$RODAN_HOME/rodan/settings_production.py`, setting `MEDIA_ROOT` as that directory.
+In a production environment, it is highly recommended to set up a web account like `www-data:www-data` for security. Create a directory that is readable/writable to the `www-data` group, to store all the resource files. Modify `$RODAN_HOME/rodan/settings_production.py`, setting `MEDIA_ROOT` as that directory.
 
 Grant `www-data` the permissions of `$RODAN_HOME`:
 
@@ -164,7 +164,7 @@ This tells Django what headers to expose in responses.  The headers `Set-Cookie`
 
 ### Configure your web server
 
-The web server needs to be configured to upstream to Gunicorn and provide CORS support. The example provided below is a site-specific for nginx on our development server.  
+The web server needs to be configured to upstream to Gunicorn and provide CORS support. The example provided below is a site-specific for nginx on our development server.
 
     upstream rodan {
         server unix:/tmp/rodan.sock fail_timeout=0;
@@ -205,6 +205,7 @@ The web server needs to be configured to upstream to Gunicorn and provide CORS s
         }
     }
 
+Restart the web server to apply changes to the configuration.
 
 ### Install supervisor
 
@@ -226,7 +227,18 @@ Apply new configuration:
 
 Check `sudo supervisorctl` for their statuses.
 
+Now, Rodan should be up.
 
+### Disable DEBUG mode (optional)
+
+Set `DEBUG=False` in `$RODAN_HOME/rodan/settings_production.py`.
+
+### Enable REST framework browsable API in debug mode (optional)
+
+If you are using REST framework browsable API in production environment, you need to manually symlink static files:
+
+    $> cd $RODAN_HOME/rodan/static/
+    $> ln -s ../../rodan_env/lib/python2.7/site-packages/rest_framework/static/rest_framework/ rest_framework
 
 # Start Rodan in development mode (optional)
 
