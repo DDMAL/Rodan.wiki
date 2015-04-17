@@ -1,9 +1,9 @@
 /etc/supervisor/conf.d/rodan.conf:
 ````
 [program:rodan]
-command=/srv/webapps/Rodan/gunicorn_start.sh
+command=/path_to_Rodan/gunicorn_start.sh
 environment=PYTHON_EGG_CACHE="/tmp",DJANGO_SETTINGS_MODULE="rodan.settings"
-directory=/srv/webapps/Rodan
+directory=/path_to_Rodan
 chown=www-data:www-data
 user=www-data
 autostart=true
@@ -12,9 +12,9 @@ redirect_stderr=true
 redirect_stdout=true
 
 [program:rodan-celery]
-command=/srv/webapps/Rodan/celery_start.sh
+command=/path_to_Rodan/celery_start.sh
 environment=PYTHON_EGG_CACHE="/tmp"
-directory=/srv/webapps/Rodan
+directory=/path_to_Rodan
 chown=www-data:www-data
 user=www-data
 autostart=true
