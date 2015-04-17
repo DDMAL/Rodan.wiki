@@ -173,8 +173,9 @@ exit 0
 Create startup:
 
 ````
-cd /etc/rc0.d
-ln -s ../init.d/supervisor K20supervisor
+#> cd /etc/rc0.d
+#> ln -s ../init.d/supervisor K20supervisor
+#> mkdir /var/log/supervisor
 ````
 
 
@@ -234,4 +235,10 @@ autostart=true
 autorestart=true
 redirect_stderr=true
 redirect_stdout=true
+````
+
+Start supervisord:
+
+````
+#> service supervisor start
 ````
