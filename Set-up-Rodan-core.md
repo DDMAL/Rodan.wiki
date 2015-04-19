@@ -192,7 +192,7 @@ Now, Rodan should be available.
 
 ### Disable DEBUG mode (optional)
 
-Set `DEBUG=False` in `$RODAN_HOME/rodan/settings_production.py`.
+Set `DEBUG=False` in `$RODAN_HOME/rodan/settings_production.py`. Also change `ALLOWED_HOSTS` to be the hostname of the server.
 
 ### Enable REST framework browsable API in debug mode (optional)
 
