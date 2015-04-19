@@ -28,4 +28,6 @@ A special note for DDMAL's virtual machines: [[Compiler options for Kakadu v7.5]
 
 ### IIP Server
 
-[TODO]
+Follow the instructions of Diva.js to install IIP server: https://github.com/DDMAL/diva.js/wiki/Installation#setting-up-the-backend-iipimage
+
+Then the web server and supervisor need to be reconfigured. See [[Example: nginx configuration]] and [[Example: supervisor configuration]].
