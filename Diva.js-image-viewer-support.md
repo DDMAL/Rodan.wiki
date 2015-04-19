@@ -33,3 +33,5 @@ Follow the instructions of Diva.js to install IIP server: https://github.com/DDM
 Then the web server and supervisor need to be reconfigured. See [[Example: nginx configuration]] and [[Example: supervisor configuration]].
 
 Finally, open `$RODAN_HOME/rodan/settings_production.py`, find `IIPSRV_FILESYSTEM_PREFIX`, and point it to `MEDIA_ROOT`.
+
+To check installation, point the browser to `http://SERVER/fcgi-bin/iipsrv.fcgi`.
