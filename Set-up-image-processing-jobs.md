@@ -47,3 +47,7 @@ Go to `$LIBMEI_SOURCE/tools` and execute:
     (rodan_env)$> mv src/python/* ../python/pymei/Modules/
 
 Then, follow the instructions on https://github.com/DDMAL/libmei/wiki/Compiling-and-Installing to compile and install the customized LibMEI, and follow https://github.com/DDMAL/libmei/wiki/Installing-the-Python-bindings to install the Python bindings (remember to stay in rodan_env).
+
+## xmllint
+
+Neon.js job needs xmllint executable. If it is not installed in `$PATH`, modify `$RODAN_HOME/rodan/settings_production.py` as the path to xmllint executable.
