@@ -11,11 +11,13 @@ Without IIP server support:
         error_log /var/log/nginx/error.log;
         access_log /var/log/nginx/access.log;
     
+        # Static files
         location /static {
             root /srv/webapps/Rodan/rodan;
             autoindex off;
         }
     
+        # Media files
         location /uploads {
             alias /home/rodan/rodan_data;
             autoindex off;
