@@ -16,6 +16,11 @@ Without IIP server support:
             autoindex off;
         }
     
+        location /uploads {
+            alias /home/rodan/rodan_data;
+            autoindex off;
+        }
+    
         location / {
         
             add_header Access-Control-Allow-Headers 'DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
