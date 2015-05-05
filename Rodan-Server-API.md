@@ -5,7 +5,7 @@
 * APIs can be browsed at `http://localhost:8000/`. In development mode (DEBUG=True), it adopts REST Framework's Browsable API that provides a graphical interface to look up the descriptions of APIs and models.
 * Four HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
-* At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accepts: application/json`, and **must not** send a URL with `?format=json` appended to it.
+* At present, the serial form of the data must be JSON-encoded. Content type and Return Type are negotiated via HTTP Headers, _not_ via query parameters. (i.e., you must send a message with an `Accept: application/json`, and **must not** send a URL with `?format=json` appended to it.
 * Django models conform loosely API resources, but they do not have a 1-to-1 mapping.
 * Querying list views returns the result by page.
 * You can order your results by most fields. To do that, pass in `ordering=$FIELD_NAME` as a query parameter for ascending order, and `ordering=-$FIELD_NAME` for descending order. Not all fields can be ordered against. If you find a field for which that you need server-side ordering but we don't currently offer it, please raise an issue.
