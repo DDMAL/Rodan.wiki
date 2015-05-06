@@ -36,7 +36,7 @@ This may then be used for requests to the Rodan server via the `Authorization` h
 curl -XGET -H "Authorization: Token 655aff7dc865866fc9bd9e7fafb32bfeb484365a" http://localhost:8000/projects/
 ```
 
-See also: [Django Rest Framework's Token authentication](http://django-rest-framework.org/api-guide/authentication.html).
+See also: [Django Rest Framework's Token authentication](http://django-rest-framework.org/api-guide/authentication).
 
 ## Session Authentication
 
