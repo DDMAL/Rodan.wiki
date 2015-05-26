@@ -26,5 +26,5 @@
 * [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
 * [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
 
-#### Job Vendors
+#### Job Packages
 * [[Write a Rodan Job Package]]
