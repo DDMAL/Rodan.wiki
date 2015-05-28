@@ -201,6 +201,6 @@ name           |  description
 
 ## 5. Import the Job
 
-Rodan imports the vendor module. Therefore, it is the vendor's responsibility to import the jobs in outermost `__init__.py`. It is not necessary to import every class, though -- import the Python file that contains the job classes, and Rodan will find the job classes and register them.
+Rodan imports the vendor module according to `RODAN_JOB_PACKAGES` in `settings_production.py`. Therefore, it is the vendor's responsibility to import the jobs in outermost `__init__.py`. It is not necessary to import every class, though -- import the Python file that contains the job classes, and Rodan will find the job classes and register them.
 
 It is safer to use `rodan.jobs.module_loader` function to import the job modules. `module_loader` will catch the `ImportError` and write it into the log file instead of throwing an exception that terminates Rodan.
