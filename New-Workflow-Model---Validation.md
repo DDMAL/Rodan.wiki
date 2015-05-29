@@ -52,15 +52,23 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
 
 
 
-### `test_loop()`
+### `test_loop`
 ![loop test](images/test_loop.jpg)
 
 
 
-### `test_merging_workflow()`
+### `test_merging_workflow`
 ![merge test](images/test_merging_workflow.jpg)
 
 
 
-### `test_branching_workflow()`
+### `test_branching_workflow`
 ![branch test](images/test_branching_workflow.jpg)
+
+
+### `test_branching_and_merging`
+
+````
+wfjob------>wfjob_2------------>wfjob_5
+     `----->wfjob_3----wfjob_4--^
+````
