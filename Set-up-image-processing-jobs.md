@@ -43,7 +43,7 @@ Go to `$LIBMEI_SOURCE/tools` and execute:
 
     (rodan_env)$> python parseschema2.py -o src -l cpp $MEI_NEUMES_XML
     (rodan_env)$> python parseschema2.py -o src -l python $MEI_NEUMES_XML
-    (rodan_env)$> mv src/cpp/ ../src/modules/
+    (rodan_env)$> mv src/cpp/* ../src/modules/
     (rodan_env)$> mv src/python/* ../python/pymei/Modules/
 
 Then, follow the instructions on https://github.com/DDMAL/libmei/wiki/Compiling-and-Installing to compile and install the customized LibMEI, and follow https://github.com/DDMAL/libmei/wiki/Installing-the-Python-bindings to install the Python bindings (remember to stay in rodan_env).
