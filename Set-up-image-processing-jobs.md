@@ -35,14 +35,12 @@ which assumes that Gamera was installed in `$HOME/gamera/'.  The install line ab
 
 ### LibMEI
 
-Check out the master branch of https://github.com/DDMAL/libmei to download the LibMEI suite.
-
-At present, LibMEI needs to be customized (i.e., preconfigured) before compiling and installing. Go to MEI Customization Service http://custom.simssa.ca/ , and select "Compiled ODD", "MEI 2013 (v2.1.1)", and "MEI Neumes from MEI 2013", respectively. Download the generated file `mei-Neumes.xml`, and copy it somewhere (referred to as `$MEI_NEUMES_XML`).
+Check out the commit 13feb9f of https://github.com/DDMAL/libmei to download the LibMEI suite.
 
 Go to `$LIBMEI_SOURCE/tools` and execute:
 
-    (rodan_env)$> python parseschema2.py -o src -l cpp $MEI_NEUMES_XML
-    (rodan_env)$> python parseschema2.py -o src -l python $MEI_NEUMES_XML
+    (rodan_env)$> python parseschema2.py -o src -l cpp $RODAN_HOME/helper_scripts/neumes_and_layout_compiled.xml
+    (rodan_env)$> python parseschema2.py -o src -l python $RODAN_HOME/helper_scripts/neumes_and_layout_compiled.xml
     (rodan_env)$> rm -rf ../src/modules/*
     (rodan_env)$> rm -rf ../python/pymei/Modules/*
     (rodan_env)$> mv src/cpp/* ../src/modules/
