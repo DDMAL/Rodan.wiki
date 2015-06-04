@@ -35,7 +35,7 @@ which assumes that Gamera was installed in `$HOME/gamera/'.  The install line ab
 
 ### LibMEI
 
-Check out the commit 13feb9f of https://github.com/DDMAL/libmei to download the LibMEI suite.
+Check out the master branch of https://github.com/DDMAL/libmei to download the LibMEI suite.
 
 Go to `$LIBMEI_SOURCE/tools` and execute:
 
