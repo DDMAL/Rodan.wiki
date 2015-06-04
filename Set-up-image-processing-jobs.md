@@ -43,6 +43,8 @@ Go to `$LIBMEI_SOURCE/tools` and execute:
 
     (rodan_env)$> python parseschema2.py -o src -l cpp $MEI_NEUMES_XML
     (rodan_env)$> python parseschema2.py -o src -l python $MEI_NEUMES_XML
+    (rodan_env)$> rm -rf ../src/modules/*
+    (rodan_env)$> rm -rf ../python/pymei/Modules/*
     (rodan_env)$> mv src/cpp/* ../src/modules/
     (rodan_env)$> mv src/python/* ../python/pymei/Modules/
 
