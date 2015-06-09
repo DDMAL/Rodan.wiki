@@ -28,4 +28,3 @@
 
 #### Job Packages
 * [[Write a Rodan Job Package]]
-* [[Update Job Registry]]
