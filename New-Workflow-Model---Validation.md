@@ -18,7 +18,78 @@ Only *valid* `Workflow`s can be used to create `WorkflowRun`s. In order to be va
  * be connected, i.e., from any `WorkflowJob` it is possible to reach every other `WorkflowJob` in the `Workflow` (treating the `Workflow`'s connections as undirected)
  * have no cycles.
 
+#### Corresponding Error Definitions
 
+`WFJ_NO_OP`
+Description: The WorkflowJob has no OutputPort.
+Arguments: `WorkflowJob`
+
+`WFJ_TOO_FEW_IP`
+Description: The WorkflowJob has too few InputPorts.
+Arguments: `WorkflowJob`, `InputPortType`
+
+`WFJ_TOO_MANY_IP`
+Description: The WorkflowJob has too many InputPorts.
+Arguments: `WorkflowJob`, `InputPortType`
+
+`WFJ_TOO_FEW_OP`
+Description: The WorkflowJob has too few OutputPorts.
+Arguments: `WorkflowJob`, `OutputPortType`
+
+`WFJ_TOO_MANY_OP`
+Description: The WorkflowJob has too many OutputPorts.
+Arguments: `WorkflowJob`, `OutputPortType`
+
+`WFJ_INVALID_SETTINGS`
+Description: The WorkflowJob has invalid settings.
+Arguments: `WorkflowJob`
+
+-------------
+
+`IP_TYPE_MISMATCH`
+Description: The InputPortType of InputPort does not belong to the underlying Job of WorkflowJob.
+Arguments: `InputPort`
+
+`IP_TOO_MANY_CONNECTIONS`
+Description: the InputPort has more than one connections.
+Arguments: `InputPort`
+
+-------------
+
+`OP_TYPE_MISMATCH`
+Description: The OutputPortType of OutputPort does not belong to the underlying Job of WorkflowJob.
+Arguments: `OutputPort`
+
+`NO_COMMON_RESOURCETYPE`
+Description: there is no common ResourceType between an OutputPort and connected InputPorts.
+Arguments: `OutputPort`, `InputPort1`, `InputPort2`, ..., `InputPortN`
+
+------------
+
+`WF_EMPTY`
+Description: Workflow is empty.
+Arguments: None
+
+`WF_NOT_CONNECTED`
+Description: the Workflow is not connected.
+Arguments: None
+
+`WF_HAS_CYCLES`
+Description: the Workflow has cycles.
+Arguments: `Connection` (that causes the problem)
+
+#### Error Example
+
+````
+HTTP 409 CONFLICT
+{
+    'associated_objects': {
+        'workflowjobs': ['http://testserver/workflowjob/06b056b9282f445591c6f564e09bdae2/']
+    },
+    'details': ['The WorkflowJob gamera.rotate has invalid settings.'],
+    'error_code': 'WFJ_INVALID_SETTINGS'
+}
+````
 ## Workflow Graph Validity Check Algorithm
 
 **Step 0** If there are no `WorkflowJob`s, the graph is empty. Terminate the algorithm.
