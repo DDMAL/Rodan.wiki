@@ -50,6 +50,8 @@ Install PostgreSQL and its dev package (on ubuntu, `libpq-dev`) first. Then unco
 
 ### Install dependencies
 
+You may need libraries before compiling the Python packages. On ubuntu, they are `libpython-dev`, `lib32ncurses5-dev`, `libxml2-dev` and `libxslt1-dev`.
+
 Install all the dependencies.
 
     (rodan_env)$> pip install -r requirements.txt
