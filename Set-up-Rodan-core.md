@@ -46,7 +46,7 @@ Whatever Python modules are installed from now on will only be available while i
 
 ### Install PostgreSQL (optional)
 
-Install PostgreSQL first. Then uncomment `#psycopg2==2.5.4` in `requirements.txt`.
+Install PostgreSQL and its dev package (on ubuntu, `libpq-dev`) first. Then uncomment `#psycopg2==2.5.4` in `requirements.txt`.
 
 ### Install dependencies
 
