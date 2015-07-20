@@ -44,6 +44,9 @@ Note that your prompt looks like the following:
 
 Whatever Python modules are installed from now on will only be available while in this virtual environment.  (To exit your virtual environment, simply use the command `deactivate`.)
 
+### Install PostgreSQL (optional)
+
+Install PostgreSQL first. Then uncomment `#psycopg2==2.5.4` in `requirements.txt`.
 
 ### Install dependencies
 
