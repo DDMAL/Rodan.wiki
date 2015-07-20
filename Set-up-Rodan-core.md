@@ -186,7 +186,7 @@ Then create configuration files. See [[Example: supervisor configuration]] for a
 
 Apply new configuration:
 
-    $> sudo apt-get install supervisor
+    $> sudo service supervisor restart
 
 Check `sudo supervisorctl` for their statuses.
 
