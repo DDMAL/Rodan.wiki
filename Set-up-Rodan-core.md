@@ -3,6 +3,7 @@
 * a Mac or a linux distribution (Ubuntu in this documentation)
 * `sudo` access
 * Python 2.7.x
+* `git`
 
 
 # Set up the environment
