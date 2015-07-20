@@ -12,7 +12,7 @@ On Mac:
 
     $> brew install graphicsmagick
 
-And open `rodan/settings_production.py`, modify
+After `brew install`, open `rodan/settings_production.py`, modify
 
     BIN_CONVERT = None
 
