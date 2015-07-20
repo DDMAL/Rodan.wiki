@@ -104,10 +104,6 @@ For PostgreSQL, The database should be created and granted to a user for Rodan t
     $>    }
     $>}
 
-Python package `psycopg2` is needed:
-
-    pip install psycopg2
-
 Once you have verified your settings, you can sync the Rodan models with the database.
 
     (rodan_env)$> python manage.py makemigrations
