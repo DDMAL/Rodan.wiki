@@ -131,7 +131,7 @@ Which follows the pattern:
 
 Copy `$RODAN_HOME/celery_start.sh.example` to `$RODAN_HOME/celery_start.sh`, and modify the path of `VIRTUAL_ENV` to `$RODAN_HOME/rodan_env`.
 
-At this point, executing `./celery_start.sh` should start up Celery while registering all Rodan jobs.
+At this point, executing `./celery_start.sh` should start up Celery while registering all Rodan jobs. If you have `WITH_DIVA=True` in `settings_production.py`, it will raise an error of "cannot find kdu_compress" and you will need to follow [[Diva.js image viewer support]].
 
 # Deployment
 
