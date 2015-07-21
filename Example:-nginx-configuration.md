@@ -1,5 +1,18 @@
-Without IIP server support:
+In `/etc/nginx/nginx.conf`, we need to set the maximum client body size in `http` section to allow large resources to be uploaded:
 
+`````
+http {
+     .......
+     client_max_body_size 200M;
+     .......
+}
+`````
+
+Then, create a configuration file in `/etc/nginx/site-available/` and symlink it to `/etc/nginx/sites-enabled/`, as following:
+
+- Without IIP server support:
+
+````
     upstream rodan {
         server unix:/tmp/rodan.sock fail_timeout=0;
     }
@@ -41,9 +54,9 @@ Without IIP server support:
             proxy_read_timeout 60;
         }
     }
+````
 
-
-With IIP server support:
+- With IIP server support:
 
 ````
 upstream iip {
