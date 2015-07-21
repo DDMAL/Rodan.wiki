@@ -135,6 +135,8 @@ At this point, executing `./celery_start.sh` should start up Celery while regist
 
 # Deployment
 
+### Set up directories and permissions
+
 In a production environment, it is highly recommended to set up a web account like `www-data:www-data` for security. Create a directory that is readable/writable to the `www-data` group, to store all the resource files. Modify `$RODAN_HOME/rodan/settings_production.py`, setting `MEDIA_ROOT` as that directory.
 
 Grant `www-data` the permissions of `$RODAN_HOME`:
