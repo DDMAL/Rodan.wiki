@@ -26,6 +26,10 @@ If you have purchased Kakadu code, normally it should be good to follow `Compili
 
 A special note for DDMAL's virtual machines: [[Compiler options for Kakadu v7.5]].
 
+### vips
+
+On ubuntu: `apt-get install libvips-tools`
+
 ### IIP Server
 
 Follow the following instructions to install IIP server, with Kakadu support: https://github.com/ruven/iipsrv
