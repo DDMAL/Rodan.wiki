@@ -1,0 +1,93 @@
+#What are WebSockets
+WebSockets defines a bi-directional web communication that makes it possible to open an interactive session between the server and the client’s browser. The server and the client can both send messages and receive event-driven responses. Instead of polling the server for an update, the server can push notifications whenever there is an update in the system.
+
+#How does it work
+##1. Handshake
+The server has first to listen for incoming messages using standard TCP socket and the handshake is the connection from HTTP to WS. Once the connection is established, the server and the client can communicate through socket message. The connection can be opened on the client side using   
+`var ws = new WebSocket('ws://' + location.host + '/ws/rodan?subscribe-broadcast&publish-broadcast&echo');`
+###Status code
+Each WebSocket object has a property `.readyState` that defines the status of the object   
+-0    Connecting   
+-1    Opened   
+-2    Closing   
+-3    Closed  
+The connection is ready to communicate only when the status code equals to 1. 
+
+##2. Exchange Data
+The WebSocket object has different functions including `.open`, `.onmessage`, `.onerror`, and `.onclose`. 
+In order to receive messages, the function `.onmessage` is used.      
+
+##3. Heartbeats
+After the handshake, the server will send a ping to the client and the client replies with a pong. A ping or pong is a control frame in order to check if the client is still connected. If too many heartbeats are missed, the connection will close automatically.
+The heartbeat configuration is in `settings.py` file, where the heartbeat message can be customized.   
+`WS4REDIS_HEARTBEAT = '--heartbeat--'`
+
+##4. Close connection
+The connection can be closed when the client or the server sends a control frame such as the heartbeats with data containing a specified control sequence to begin the closing handshake. 
+
+#How it works in Rodan
+##Client Side
+The connection to server can be established by creating a WebSocket object which has different functions. Once a message containing information about the status, the name and the UUID of the updated model, it will call the corresponding function to fetch the specific resource.
+
+###`.onopen`   
+Executes codes as soon as WebSocket is connected and can be used to set interval for heartbeats.
+
+        ws.onopen = function on_open() {
+            console.log("Websocket connected");
+        }
+    
+###`.onmessage`
+Executes codes when a socket message is received and can be used to check if any heartbeat messages are missed.   
+ 
+        ws.onmessage = function on_message(e) {
+            if (e.data === heartbeat_msg) {
+                missed_heartbeats = 0;
+                return;
+            }
+            console.log("Received: " + e.data);
+        }
+
+###`.onerror`
+Displays any error with the WebSockets.     
+
+        ws.onerror = function on_error(e) {
+            console.error(e);
+        }
+
+###`.onclose`
+Executes codes when the connection is closed and can be used to check if the closing event was clean.    
+
+        ws.onclose = function on_close(e) {
+            if (e.wasClean) {
+                console.log("Connection was closed properly");
+            } else {
+                console.log ("Connection not properly closed");
+            }
+            console.log("Code: " + e.code + "Reason: " + e.reason);
+        }
+
+##Server Side
+###Post-update trigger in Postgres database
+Instead of the server polling for any update request from the client, the update notification is 'pushed' from the server side by adding triggers inside Postgres tables containing Rodan models. A signal is sent each time an `INSERT` or `UPDATE` action is performed on a table containing the trigger. Specifically, looping through the Rodan model tables, the triggers are first destroyed if they already exist, and then they are re-created.
+
+###Publish Redis socket messages
+Every time a signal is received from the post-update trigger, a message containing information about the status of update, the model name and the UUID of the model instance is broadcasted to all subscribed clients through Redis.
+Redis connection can be opened with:   
+`r = redis.StrictRedis(REDIS_HOST, REDIS_PORT, DB)`   
+where `REDIS_HOST`, `REDIS_PORT`, and `DB` are specified in the `settings_production.py`.   
+Once the connection is opened, messages can be broadcasted.   
+`r.publish('rodan:broadcast:rodan', 'message_string')`
+
+###Post-migrate signal
+The process of creating triggers on database tables is performed after receiving the post-migrate signal from Django, ie. triggers will be destroyed and re-created each time this command is executed:   
+`(rodan-env)$> python manage.py migrate`
+
+#Stress Testing
+##Dependancies
+[Thor](https://www.npmjs.com/package/thor) is needed for stress testing. Make sure that Node.js is installed on your system. Then, install the module using    
+`$> npm install -g thor`
+
+##Testing
+Then, stress tests can be run by running     
+`$> ~/Rodan/rodan/test/test_load.sh -a[options] -n[options] -s[options]`    
+The test results will be stored in the directory `~/Rodan/rodan/test/test_log`.
