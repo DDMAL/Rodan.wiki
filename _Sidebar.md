@@ -12,6 +12,7 @@
 * [[Rodan ERD]]
 * [[Examples]]
 * [[Tests]]
+* [[Websocket API]]
 
 #### Miscellaneous
 * [[Salzinnes Demo Requirements]]
