@@ -71,6 +71,37 @@ Executes codes when the connection is closed and can be used to check if the clo
         }
 
 ##Server Side
+###Dependencies and installation
+####Redis
+Redis is a flexible, open-source, key value data store. It allows the user to store vast amounts of data without the limits of a relational database. Redis is used as a message queue and is run side by side with Django.   
+To install [Redis](http://redis.io/topics/quickstart), download the package from here:  
+```
+wget http://download.redis.io/redis-stable.tar.gz   
+tar xvzf redis-stable.tar.gz  
+cd redis-stable   
+make
+```   
+To start Redis server, go into the Redis directory and do:   
+`$> src/redis-server`   
+Once the server is started, you can test it by starting the program `redis-cli` which can be used to send messages to Redis. When sending a `PING` command, the server will answer with a `PONG` if it is working properly.
+```
+$> redis-cli   
+redis 127.0.0.1:6379> PING      
+redis 127.0.0.1:6379> PONG
+```
+     
+####ws4redis
+Websocket for Redis (ws4redis) allows uni- and bidirectional communication from the client to the server and vice versa. Each websocket is identified by the part of the URL which follows the prefix /ws/. Use different uniform locators to distinguish between unrelated communication channels.    
+To install, first make sure that Redis server is running, then do:    
+`pip install django-websocket-redis`   
+To add heartbeat configuration, a setting should be added `WS4REDIS_HEARTBEAT = '--heartbeat--'` .
+    
+
+####Psycopg
+Psycopg is a PostgreSQL adapter for the Python programming language. It is a wrapper for the libpq, the official PostgreSQL client library. And Psycopg2 package is the mature implementation of the adapter.    
+If it is not already installed, install the package with:   
+`$> pip install psycopg2`   
+
 ###Post-update trigger in Postgres database
 Instead of the server polling for any update request from the client, the update notification is 'pushed' from the server side by adding triggers inside Postgres tables containing Rodan models. A signal is sent each time an `INSERT` or `UPDATE` action is performed on a table containing the trigger. Specifically, looping through the Rodan model tables, the triggers are first destroyed if they already exist, and then they are re-created.   
 See this [file](https://github.com/DDMAL/Rodan/blob/develop/rodan/models/__init__.py).
@@ -88,7 +119,7 @@ The process of creating triggers on database tables is performed after receiving
 `(rodan-env)$> python manage.py migrate`
 
 #Stress Testing
-##Dependancies
+##Dependancies and installation
 [Thor](https://www.npmjs.com/package/thor) is needed for stress testing. Make sure that Node.js is installed on your system. Then, install the module using    
 `$> npm install -g thor`
 
@@ -98,7 +129,8 @@ Then, stress tests can be run by running
 Running the command will diplay a help menu.   
 `$> ~/Rodan/rodan/test/test_load.sh -h`   
        
-```Options:
+```
+Options:
 -a            Number of connections to test on, if unspecified, 10000 connections will be tested
 -n            Number of messages to be sent per connection
 -s            Name of the server, eg. rodan.simssa.ca. if unspecified, server will be localhost
