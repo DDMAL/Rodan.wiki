@@ -19,6 +19,7 @@ For more information about RESTful API design, you should look at [Thoughts on R
 * [[Rodan Server REST API documentation|Rodan-Server-API]]
 * [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
 * [[Tests]]
+* [[Websocket API]]
 
 ## Miscellaneous
 * [[Salzinnes Demo Requirements]]
