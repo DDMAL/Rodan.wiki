@@ -74,15 +74,12 @@ Executes codes when the connection is closed and can be used to check if the clo
 ###Dependencies and installation
 ####Redis
 Redis is a flexible, open-source, key value data store. It allows the user to store vast amounts of data without the limits of a relational database. Redis is used as a message queue and is run side by side with Django.   
-To install [Redis](http://redis.io/topics/quickstart), download the package from here:  
+To install [Redis](http://redis.io/topics/quickstart), use `apt` to get `redis-server`:  
 ```
-wget http://download.redis.io/redis-stable.tar.gz   
-tar xvzf redis-stable.tar.gz  
-cd redis-stable   
-make
+sudo apt-get install redis-server
 ```   
 To start Redis server, go into the Redis directory and do:   
-`$> src/redis-server`   
+`$> src/redis-server`      
 Once the server is started, you can test it by starting the program `redis-cli` which can be used to send messages to Redis. When sending a `PING` command, the server will answer with a `PONG` if it is working properly.
 ```
 $> redis-cli   
