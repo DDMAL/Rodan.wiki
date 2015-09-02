@@ -1,6 +1,10 @@
 #### [[Home]]
 
-#### Installation instructions
+#### Automated deployment
+
+* [[Deploy with Docker]]
+
+#### Manual deployment
 * [[Set up Rodan core]]
 * [[Set up image processing jobs]]
 * [[Diva.js image viewer support]]
