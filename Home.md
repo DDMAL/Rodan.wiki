@@ -1,8 +1,9 @@
-Rodan is a web application built using a RESTful architecture. At present, it consists of two primary components:
+Rodan is a web-based workflow engine designed for optical music recognition (OMR). It has following features:
 
-* A web application built using Django. This also uses the Celery distributed task queue for performing units of work called "Jobs."
-* A client, written in JavaScript.
-
-The two components are not tightly integrated. The client application can consume and produce messages that are understood by the server application, but the server application is largely standalone and can be operated with any client that conforms to its API.
-
-For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
+* Pluggable job packages
+* Human-assisted processing of jobs
+* Computer cluster support
+* Multi-user
+* RESTful API
+* WebSocket messaging
+* Diva.js viewer for high-resolution images
