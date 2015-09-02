@@ -1,15 +1,15 @@
 #### [[Home]]
 
-#### Automated deployment
+#### Installation
 
-* [[Deploy with Docker]]
-
-#### Manual deployment
-* [[Set up Rodan core]]
-* [[Set up image processing jobs]]
-* [[Diva.js image viewer support]]
-* [[Example: supervisor configuration]]
-* [[Example: nginx configuration]]
+* Automated script
+  * [[Deploy in Docker]]
+* Manual installation
+  * [[Set up Rodan core]]
+  * [[Set up image processing jobs]]
+  * [[Diva.js image viewer support]]
+  * [[Example: supervisor configuration]]
+  * [[Example: nginx configuration]]
 
 #### Server documentation
 * [[Rodan Server API]]
