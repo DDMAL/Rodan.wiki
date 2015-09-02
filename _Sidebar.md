@@ -4,7 +4,7 @@
 
 * Automated script
   * [[Deploy in Docker]]
-* Manual installation
+* Step-by-step
   * [[Set up Rodan core]]
   * [[Set up image processing jobs]]
   * [[Diva.js image viewer support]]
