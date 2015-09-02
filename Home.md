@@ -6,29 +6,3 @@ Rodan is a web application built using a RESTful architecture. At present, it co
 The two components are not tightly integrated. The client application can consume and produce messages that are understood by the server application, but the server application is largely standalone and can be operated with any client that conforms to its API.
 
 For more information about RESTful API design, you should look at [Thoughts on RESTful API Design](http://restful-api-design.readthedocs.org/en/latest/).
-
-## Installation instructions
-* [[Set up Rodan core]]
-* [[Set up image processing jobs]]
-* [[Diva.js image viewer support]]
-* [[Example: supervisor configuration]]
-* [[Example: nginx configuration]]
-
-## Server documentation
-
-* [[Rodan Server REST API documentation|Rodan-Server-API]]
-* [[Rodan Server Entity Relationship Diagram|Rodan-ERD]]
-* [[Tests]]
-* [[Websocket API]]
-
-## Miscellaneous
-* [[Salzinnes Demo Requirements]]
-* [[Installing Dependencies]]
-* [[Classifier Interface]]
-
-## New Workflow Model
-* [Specification](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification)
-* [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
-* [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
-* [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
-* [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
