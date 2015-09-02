@@ -89,6 +89,47 @@ Once you have verified your settings, you can sync the Rodan models with the dat
 
 When prompted, create a superuser.  Make sure to remember your password!
 
+
+### Set up PostgreSQL database trigger for WebSocket messaging
+
+Install Redis.
+
+Set up PostgreSQL database trigger. Install Python language extension (in Ubuntu, the package is `postgresql-plpython`), and create this language with root user of PostgreSQL:
+
+````
+CREATE LANGUAGE plpythonu;
+````
+
+Then create Python function in PostgreSQL as root user:
+
+````
+CREATE OR REPLACE FUNCTION publish_message(notify text) RETURNS void AS $$		
+     import json
+     import redis
+
+     info = notify.split('/')
+     status = info[0]
+     model = info[1].replace('rodan_','')	
+     uuid = info[2].replace('-','')
+
+     data = {
+         'status': status,
+         'model': model,
+         'uuid': uuid
+     }
+
+     r = redis.StrictRedis("localhost", 6379, db=0)
+     r.publish('rodan:broadcast:rodan', json.dumps(data))
+
+$$ LANGUAGE plpythonu;
+````
+
+Grant the execution permission of this function to user `rodan`:
+
+````
+GRANT EXECUTE ON FUNCTION publish_message(notify text) TO rodan;
+````
+
 ##### PostgreSQL
 
 For PostgreSQL, The database should be created and granted to a user for Rodan to access. PostgreSQL settings will look like:
@@ -132,6 +173,7 @@ Which follows the pattern:
 Copy `$RODAN_HOME/celery_start.sh.example` to `$RODAN_HOME/celery_start.sh`, and modify the path of `VIRTUAL_ENV` to `$RODAN_HOME/rodan_env`.
 
 At this point, executing `./celery_start.sh` should start up Celery while registering all Rodan jobs. If you have `WITH_DIVA=True` in `settings_production.py`, it will raise an error of "cannot find kdu_compress" and you will need to follow [[Diva.js image viewer support]].
+
 
 # Deployment
 
