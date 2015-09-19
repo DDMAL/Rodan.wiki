@@ -92,9 +92,9 @@ When prompted, create a superuser.  Make sure to remember your password!
 
 ### Set up PostgreSQL database trigger for WebSocket messaging
 
-Install Redis.
+Install Redis as a global Python package.
 
-Set up PostgreSQL database trigger. Install Python language extension (in Ubuntu, the package is `postgresql-plpython`), and create this language with root user of PostgreSQL:
+Set up PostgreSQL database trigger in database `rodan`. You may need to log to PostgreSQL as superuser while indicating the database: `sudo -u postgres psql rodan`. Install Python language extension (in Ubuntu, the package is `postgresql-plpython`), and create this language with superuser of PostgreSQL:
 
 ````
 CREATE LANGUAGE plpythonu;
