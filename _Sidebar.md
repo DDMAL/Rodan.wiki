@@ -3,8 +3,12 @@
 #### [[Installation]]
 * [[Quick setup: automated script]]
   * [[Deploy in Docker]]
-* [[Requirements]]
-* Step-by-step
+* Manual setup
+  * [[Rodan task queue]]
+  * [[Rodan database]]
+  * [[Rodan resource file server]]
+  * [[Rodan worker]]
+  * [[Rodan web server]]
   * [[Set up Rodan core]]
   * [[Set up image processing jobs]]
   * [[Diva.js image viewer support]]
