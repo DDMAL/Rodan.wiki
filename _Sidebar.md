@@ -1,35 +1,46 @@
 #### [[Home]]
 
 #### Installation
-
-* Automated script
+* [[Quick setup: automated script]]
   * [[Deploy in Docker]]
+* [[Requirements]]
 * Step-by-step
   * [[Set up Rodan core]]
   * [[Set up image processing jobs]]
   * [[Diva.js image viewer support]]
+  * Clustering support
   * [[Example: supervisor configuration]]
   * [[Example: nginx configuration]]
 
-#### Server documentation
+#### Rodan Server API
+* [[REST conventions]]
+* [[Browsable API]]
 * [[Rodan Server API]]
+* OPTIONS
+
+#### Rodan Workflow Model
 * [[Rodan ERD]]
 * [[Examples]]
-* [[Tests]]
-* [[Websocket API]]
-
-#### Miscellaneous
-* [[Salzinnes Demo Requirements]]
-* [[Installing dependencies]]
-* [[Classifier Interface]]
-
-
-#### New Workflow Model
 * [Specification](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Specification)
 * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 * [Validation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---Validation)
 * [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
 * [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
+* Subworkflow model
 
-#### Job Packages
+#### Rodan Job Package System
 * [[Write a Rodan Job Package]]
+
+#### Rodan Websocket Messaging
+* [[Websocket API]]
+
+#### Rodan Permission System
+* [[Permission System]]
+
+#### Automated Testing
+* [[Tests]]
+
+#### Miscellaneous
+* [[Salzinnes Demo Requirements]]
+* [[Installing dependencies]]
+* [[Classifier Interface]]
