@@ -1,6 +1,6 @@
 #### [[Home]]
 
-#### Installation
+#### [[Installation]]
 * [[Quick setup: automated script]]
   * [[Deploy in Docker]]
 * [[Requirements]]
