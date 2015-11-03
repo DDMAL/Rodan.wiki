@@ -1,0 +1,5 @@
+Rodan runs on Linux distributions (Mac OS X and Windows are not tested). It can be deployed distributedly as Rodan web server, Rodan database, Rodan task queue, Rodan resource file server, and Rodan workers. The system architecture is shown below.
+
+[[installation_1.png]]
+
+There are separate installation instructions for each of these parts. Please note that it is not necessary to install them on separate machines - it is possible to combine two or more parts, and all the parts can even be installed on a single machine. 
