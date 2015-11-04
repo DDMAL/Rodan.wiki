@@ -12,7 +12,6 @@
   * [[Set up Rodan core]]
   * [[Set up image processing jobs]]
   * [[Diva.js image viewer support]]
-  * Clustering support
   * [[Example: supervisor configuration]]
   * [[Example: nginx configuration]]
 
