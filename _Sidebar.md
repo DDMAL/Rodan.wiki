@@ -10,7 +10,7 @@
   * [[Rodan worker]]
   * [[Rodan web server]]
   * [[Set up Rodan core]]
-  * [[Set up image processing jobs]]
+  * [[Requirements for image processing jobs]]
   * [[Diva.js image viewer support]]
   * [[Example: supervisor configuration]]
   * [[Example: nginx configuration]]
