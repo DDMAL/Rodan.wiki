@@ -10,7 +10,6 @@
   * [[Rodan worker]]
     * [[Requirements for image processing jobs]]
   * [[Rodan web server]]
-  * [[Set up Rodan core]]
     * [[Diva.js image viewer support]]
 * [[Start Rodan]]
 
