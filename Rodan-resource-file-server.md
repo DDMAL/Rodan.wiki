@@ -1,0 +1,28 @@
+The Rodan resource file server is unnecessary if the web server and all workers are on the same machine (they can access the same path for resource files). If they are on different machines, however, it is necessary to set up the resource file server.
+
+The resource file server is based on NFS (Network File System) protocol. The server needs to enable following kernel modules:
+
+````
+$> modprobe nfs
+$> modprobe nfsd
+````
+
+If there is any error reported, please consult your Linux distribution for the installation of these kernel modules.
+
+Install NFS packages:
+
+````
+$> apt-get install nfs-common inotify-tools nfs-kernel-server runit
+````
+
+Create a local folder for storing Rodan resource files as `$RESOURCE_FOLDER_LOCAL`. Then set up exported folder by adding following lines for **each** of the subnets of Rodan server and workers to `/etc/exports`:
+
+````
+$RESOURCE_FOLDER_LOCAL $SUBNET(rw,sync,fsid=0,no_subtree_check,no_root_squash)
+````
+
+(Re)start NFS services:
+
+````
+$> service rpcbind start && service nfs-kernel-server start
+````
