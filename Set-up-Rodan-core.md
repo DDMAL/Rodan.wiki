@@ -15,9 +15,6 @@ You should check out the latest version from GitHub.  Make sure to do a recursiv
 
 In these instructions, $RODAN_HOME is assumed to be the absolute path where you have checked out the Rodan source code.
 
-### Install RabbitMQ
-
-Rodan uses [Celery](http://www.celeryproject.org) for performing all image manipulation operations. Celery uses the RabbitMQ back-end for message passing. You should follow the [instructions for installing RabbitMQ on your machine](http://www.rabbitmq.com/download.html).
 
 ### Create a Python virtual environment
 
