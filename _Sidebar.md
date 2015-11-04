@@ -8,10 +8,10 @@
   * [[Rodan database]]
   * [[Rodan resource file server]]
   * [[Rodan worker]]
+    * [[Requirements for image processing jobs]]
   * [[Rodan web server]]
   * [[Set up Rodan core]]
-  * [[Requirements for image processing jobs]]
-  * [[Diva.js image viewer support]]
+    * [[Diva.js image viewer support]]
 * [[Start Rodan]]
 
 #### Rodan Server API
