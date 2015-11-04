@@ -14,6 +14,7 @@
   * [[Diva.js image viewer support]]
   * [[Example: supervisor configuration]]
   * [[Example: nginx configuration]]
+* [[Start Rodan]]
 
 #### Rodan Server API
 * [[REST conventions]]
