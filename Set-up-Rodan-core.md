@@ -153,20 +153,6 @@ And create a superuser:
 
 ### Setup Celery Queue
 
-You should set up Celery and RabbitMQ as necessary. If you just want the default account information that comes with Rodan, you should set up RabbitMQ like this:
-
-    (rodan_env)$> sudo rabbitmqctl add_user rodanuser DDMALrodan
-    (rodan_env)$> sudo rabbitmqctl add_vhost DDMAL
-    (rodan_env)$> sudo rabbitmqctl set_permissions -p DDMAL rodanuser ".*" ".*" ".*"
-
-This corresponds to the following default setting in `$RODAN_HOME/rodan/settings_production.py`.
-
-    BROKER_URL = 'amqp://rodanuser:DDMALrodan@localhost:5672/DDMAL'
-
-Which follows the pattern:
-
-    amqp://$USER:$PASSWORD@$HOST:$PORT/$VHOST
-
 Copy `$RODAN_HOME/celery_start.sh.example` to `$RODAN_HOME/celery_start.sh`, and modify the path of `VIRTUAL_ENV` to `$RODAN_HOME/rodan_env`.
 
 At this point, executing `./celery_start.sh` should start up Celery while registering all Rodan jobs. If you have `WITH_DIVA=True` in `settings_production.py`, it will raise an error of "cannot find kdu_compress" and you will need to follow [[Diva.js image viewer support]].
