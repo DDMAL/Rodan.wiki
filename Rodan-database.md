@@ -10,6 +10,20 @@ postgres=# grant all privileges on database "$DB_NAME" to $DB_USER;
 
 Replace `$DB_NAME`, `$DB_USER`, and `$DB_PASSWORD` above. Please notice necessary quotes (`'`, `"`).
 
+After setting up the user and database, we need to allow PostgreSQL being accessed from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.3/main/postgresql.conf`:
+
+````
+listen_addresses = '*'
+````
+
+Then, open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
+
+````
+host  $DB_NAME  $DB_USER  $SUBNET  md5
+````
+
+Restart PostgreSQL.
+
 #### Websocket messaging support
 
 (Currently, Rodan has not provided any option for disabling Websocket messaging, although it is an extra functionality for Rodan. If you need an option for disabling it, please let us know through GitHub issues.)
@@ -26,3 +40,11 @@ Replace `$DB_NAME`, `$DB_USER`, and `$DB_PASSWORD` above. Please notice necessar
 postgres=# create user $DB_SU_USER with password '$DB_SU_PASSWORD';
 postgres=# alter user $DB_SU_USER with superuser;
 ````
+
+5. Allow logging in with the newly created superuser from the subnets of Rodan server and workers. Open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
+
+````
+host  $DB_NAME  $DB_SU_USER  $SUBNET  md5
+````
+
+6. Restart PostgreSQL.
