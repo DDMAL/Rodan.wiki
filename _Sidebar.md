@@ -12,8 +12,6 @@
   * [[Set up Rodan core]]
   * [[Requirements for image processing jobs]]
   * [[Diva.js image viewer support]]
-  * [[Example: supervisor configuration]]
-  * [[Example: nginx configuration]]
 * [[Start Rodan]]
 
 #### Rodan Server API
