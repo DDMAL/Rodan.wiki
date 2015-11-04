@@ -28,23 +28,23 @@ Restart PostgreSQL.
 
 (Currently, Rodan has not provided any option for disabling Websocket messaging, although it is an extra functionality for Rodan. If you need an option for disabling it, please let us know through GitHub issues.)
 
-1. Install [Redis](http://redis.io/), as the backend for Websocket messaging.
+**1**. Install [Redis](http://redis.io/), as the backend for Websocket messaging.
 
-2. Install Python 2.7 and its extension for PostgreSQL (on Ubuntu, `apt-get install postgresql-plpython`).
+**2**. Install Python 2.7 and its extension for PostgreSQL (on Ubuntu, `apt-get install postgresql-plpython`).
 
-3. Install Python package `redis` globally (`sudo pip install redis`).
+**3**. Install Python package `redis` globally (`sudo pip install redis`).
 
-4. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server:
+**4**. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server:
 
 ````
 postgres=# create user $DB_SU_USER with password '$DB_SU_PASSWORD';
 postgres=# alter user $DB_SU_USER with superuser;
 ````
 
-5. Allow logging in with the newly created superuser from the subnets of Rodan server and workers. Open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
+**5**. Allow logging in with the newly created superuser from the subnets of Rodan server and workers. Open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
 
 ````
 host  $DB_NAME  $DB_SU_USER  $SUBNET  md5
 ````
 
-6. Restart PostgreSQL.
+**6**. Restart PostgreSQL.
