@@ -14,9 +14,12 @@
 * [[Start Rodan]]
 
 #### [[Rodan Server API Overview]]
-* [[Browsable API]]
-* [[Rodan Server API]]
-* OPTIONS
+* [[API Root]]
+* [[Authentication]]
+* [[List API]]
+* [[Detail API]]
+* [[Task Queue API]]
+* [[Interactive RunJob API]]
 * [[Websocket API]]
 
 #### Rodan Workflow Model
