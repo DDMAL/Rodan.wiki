@@ -1,6 +1,6 @@
 First, follow all steps for [[Rodan worker]], **but replace "Configure Rodan source" as follows**:
 
-[TODO] (and add [[Diva.js image viewer support]] here)
+[TODO] and add [[Diva.js image viewer support]] here
 
 #### Install and configure nginx
 
