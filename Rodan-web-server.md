@@ -1,46 +1,64 @@
-TODO
+First, follow all steps for [[Rodan worker]], **but replace "Configure Rodan source" as follows**:
 
+[TODO]
 
-# Deployment
+#### Install and configure nginx
 
+````
+$> sudo apt-get install nginx
+$> rm /etc/nginx/sites-enabled/* 
+$> cp $RODAN_HOME/etc/nginx/sites-available/rodan /etc/nginx/sites-available
+$> ln -s /etc/nginx/sites-available/rodan /etc/nginx/sites-enabled/rodan
+````
 
-### Install Gunicorn
+#### Set up permission
 
-Copy `gunicorn_start.sh.example` to `gunicorn_start.sh`, and set up `VIRTUAL_ENV` as `$RODAN_HOME/rodan_env`, `DJANGODIR` as `$RODAN_HOME`.
+````
+chmod a+x $RODAN_HOME/gunicorn_start.sh
+chmod a+x $RODAN_HOME/websocket_start.sh
+````
 
-### Configure CORS
+#### Initialize database
+
+Start PostgreSQL and Redis server (on Rodan database).
+
+Activate virtual environment.
+
+Then synchronize database and create superuser. The `migrate` command will prompt for a PostgreSQL superuser access: select `1`, and enter `$DB_SU_USER` and `$DB_SU_PASSWORD`.
+
+````
+(rodan_env)$> python manage.py makemigrations
+(rodan_env)$> python manage.py migrate
+(rodan_env)$> python manage.py createsuperuser
+````
+
+#### Additional configuration for CORS (optional)
 
 CORS functionality allows communication between Rodan and clients that are hosted on other domains. Configuring CORS support on the Rodan server involves configuring Django and your web server.
 
 The configuration variable for `django_cors_headers` must be uncommented in `settings_production.py`.  Only one of these requires changing - `CORS_ORIGIN_WHITELIST`.  The others should be fine with the values in the set in the `settings_production.py.example`.
 
-##### `CORS_ORIGIN_ALLOW_ALL`
+###### `CORS_ORIGIN_ALLOW_ALL`
 Setting this to `True` will add `*` to the response header `Access-Control-Allow-Origin`.  You should probably keep this as `False` and specify allowed origins in `CORS_ORIGIN_WHITELIST`.
 
-##### `CORS_ORIGIN_WHITELIST`
+###### `CORS_ORIGIN_WHITELIST`
 This is a whitelist of origin IPs and/or domains that Django will allow access to.  It is recommended to add entries here instead of setting `CORS_ORIGIN_ALLOW_ALL` to `True`.
 
-##### `CORS_ALLOW_CREDENTIALS`
+###### `CORS_ALLOW_CREDENTIALS`
 This tells Django whether to allow credential headers.  Keep this set to `True`.
 
-##### `CORS_EXPOSE_HEADERS`
+###### `CORS_EXPOSE_HEADERS`
 This tells Django what headers to expose in responses.  The headers `Set-Cookie` and `Vary` are all that is required.
 
 
-### Configure your web server
-
-The web server needs to be configured to upstream to Gunicorn and provide CORS support. [[Example: nginx configuration]] is a site-specific for nginx on our development server.
-
-Restart the web server to apply changes to the configuration.
-
-### Enable REST framework browsable API in debug mode (optional)
+#### Enable REST framework browsable API in debug mode (optional)
 
 If you are using REST framework browsable API in production environment, you need to manually symlink static files:
 
     $> cd $RODAN_HOME/rodan/static/
     $> ln -s ../../rodan_env/lib/python2.7/site-packages/rest_framework/static/rest_framework/ rest_framework
 
-# Start Rodan in development mode (optional)
+#### Start Rodan in development mode (optional)
 
 *Note: it is not recommended to run Rodan without any deployment servers in a production environment. You can skip this section if you have followed the deployment section.*
 
@@ -55,24 +73,3 @@ If you are using REST framework browsable API in production environment, you nee
     `(rodan_env)$> python manage.py runserver_plus`
 
 4. Open your browser and open `http://localhost:8000` to test your install.
-
-
-
-
-
-
-#### Prepare database
-
-Activate virtual environment:
-
-````
-$> source rodan_env/bin/activate
-````
-
-Then synchronize database and create superuser. The `migrate` command will prompt for a PostgreSQL superuser access: select `1`, and enter `$DB_SU_USER` and `$DB_SU_PASSWORD`.
-
-````
-(rodan_env)$> python manage.py makemigrations
-(rodan_env)$> python manage.py migrate
-(rodan_env)$> python manage.py createsuperuser
-````
