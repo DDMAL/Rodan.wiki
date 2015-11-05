@@ -1,3 +1,5 @@
+(Note: this page is last updated in 2013 and may be out-dated. Please let us know if it is not up-to-date.)
+
 At some point you may be required to install VIPS, a python image manipulation library that's fast and memory efficient, especially on large images.
 
 However, installing the Python version of this library can be a pain. Here's the easiest way I've found:
