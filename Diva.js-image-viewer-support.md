@@ -34,8 +34,4 @@ On ubuntu: `apt-get install libvips-tools`
 
 Follow the following instructions to install IIP server, with Kakadu support: https://github.com/ruven/iipsrv
 
-Then the web server and supervisor need to be reconfigured. See [[Example: nginx configuration]] and [[Example: supervisor configuration]].
-
-Finally, open `$RODAN_HOME/rodan/settings_production.py`, find `IIPSRV_FILESYSTEM_PREFIX`, and point it to `MEDIA_ROOT`.
-
-To check installation, point the browser to `http://SERVER/fcgi-bin/iipsrv.fcgi`.
+To check installation, point the browser to `http://SERVER_NAME/fcgi-bin/iipsrv.fcgi`.
