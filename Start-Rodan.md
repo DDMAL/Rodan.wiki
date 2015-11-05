@@ -1,3 +1,5 @@
+Note: to make sure that the services have the latest configuration, you may want to restart them if they have already been running (`service xxxx restart`).
+
 #### Rodan task queue
 
 Make sure that `rabbitmq-server` is running with `rabbitmqctl status`. If not, run:
@@ -41,10 +43,10 @@ $> mount -t nfs -o proto=tcp,port=2049 $RESOURCE_FILE_SERVER_IP:/ $RESOURCE_FOLD
 
 Try if the mounted folder works fine.
 
-**2**. (Re)start supervisor:
+**2**. Start supervisor:
 
 ````
-$> service supervisor restart
+$> service supervisor start
 ````
 
 Check `supervisorctl` for Rodan status.
@@ -53,7 +55,7 @@ Then, Rodan worker should be available.
 
 #### Rodan server
 
-(Re)start nginx:
+Start nginx:
 
 ````
 $> service nginx start
