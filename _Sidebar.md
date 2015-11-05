@@ -38,6 +38,4 @@
 #### Unit Test
 * [[Tests]]
 
-#### Miscellaneous
-* [[Salzinnes Demo Requirements]]
-* [[Classifier Interface]]
+#### [[Miscellaneous]]
