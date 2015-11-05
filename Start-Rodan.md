@@ -1,6 +1,10 @@
 #### Rodan task queue
 
-Make sure that `rabbitmq-server` is running with `rabbitmqctl status`; if it's not, running `rabbitmq-server` will start it.
+Make sure that `rabbitmq-server` is running with `rabbitmqctl status`. If not, run:
+
+````
+$> service rabbitmq-server start
+````
 
 Open the port for RabbitMQ (typically 5672).
 
@@ -9,7 +13,7 @@ Open the port for RabbitMQ (typically 5672).
 Make sure that PostgreSQL and Redis are running. If not, run:
 
 ````
-$> service rabbitmq-server start
+$> service postgresql start
 $> service redis-server start
 ````
 
