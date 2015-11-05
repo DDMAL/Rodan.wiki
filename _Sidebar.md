@@ -18,6 +18,7 @@
 * [[Browsable API]]
 * [[Rodan Server API]]
 * OPTIONS
+* [[Websocket API]]
 
 #### Rodan Workflow Model
 * [[Rodan ERD]]
@@ -31,9 +32,6 @@
 
 #### Rodan Job Package System
 * [[Write a Rodan Job Package]]
-
-#### Rodan Websocket Messaging
-* [[Websocket API]]
 
 #### Rodan Permission System
 * [[Permission System]]
