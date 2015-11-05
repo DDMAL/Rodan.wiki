@@ -13,8 +13,7 @@
     * [[Diva.js image viewer support]]
 * [[Start Rodan]]
 
-#### Rodan Server API
-* [[REST conventions]]
+#### [[Rodan Server API]]
 * [[Browsable API]]
 * [[Rodan Server API]]
 * OPTIONS
