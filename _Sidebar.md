@@ -40,5 +40,4 @@
 
 #### Miscellaneous
 * [[Salzinnes Demo Requirements]]
-* [[Installing dependencies]]
 * [[Classifier Interface]]
