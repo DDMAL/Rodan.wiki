@@ -28,7 +28,7 @@ A special note for DDMAL's virtual machines: [[Compiler options for Kakadu v7.5]
 
 ### vips
 
-On ubuntu: `apt-get install libvips-tools`
+On ubuntu: `apt-get install libvips-tools`. On Mac, follow this page: [[Install VIPS on Mac OS X]].
 
 ### IIP Server
 
