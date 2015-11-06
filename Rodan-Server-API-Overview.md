@@ -15,7 +15,7 @@ The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/dev
 
 The conventions in Rodan include:
 
-* List API uses plurals and detail API uses singulars. For example, `http://localhost:8000/projects/` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
+* List API uses plurals and detail API uses singulars. For example, `` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
 * The IDs are formatted in UUIDs like `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is to reduce the possibility of collisions, as well as make it easier to uniquely identify resources without relying on serial database keys.
 * 5 HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`, and `OPTIONS`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
