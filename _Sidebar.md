@@ -43,7 +43,6 @@
 #### Rodan Permission System
 * [[Permission System]]
 
-#### Unit Test
-* [[Tests]]
+#### [[Unit Test]]
 
 #### [[Miscellaneous]]
