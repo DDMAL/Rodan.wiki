@@ -1,7 +1,7 @@
 List API uses plural nouns such as `http://localhost:8000/projects/`, and support 3 HTTP verbs: `GET`, `POST`, and `OPTIONS`.
 
 * `GET`: returns a page of objects. It supports ordering and filtering.
-* `POST`: creates a new object. It is only enabled if the user has permission to create a new object in this category.
+* `POST`: creates a new object. It is only enabled if the user has permission to create a new object in this category. It validates the provided fields, and it returns 201 (CREATED) if the validation passes, or 400 (BAD REQUEST) if the validation fails.
 * `OPTIONS`: returns possible parameters for `GET` and `POST`.
 
 #### Pagination
@@ -51,5 +51,16 @@ Not all fields can be ordered or filtered against, and not all field lookup type
         ...
     ],
     ...
+}
+````
+
+#### Validation Errors
+
+If the `POST` request does not pass the validation, Rodan will return an object that contains all validation errors that are assigned into corresponding field names, such as:
+
+````
+{
+    'workflow': ['This field is required.'],
+    'status': ['Can only create a WorkflowRun that requests processing.']
 }
 ````
