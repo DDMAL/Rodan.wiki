@@ -19,4 +19,4 @@ The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/dev
 * For non-validation errors, the error message will be put in a JSON object formatted as `{"detail": error_message}`.
 * Content type and return type are negotiated via HTTP Headers (`Accept: application/json`) or query parameters (appending `?format=json` to the URL).
 
-Some [[examples|Examples]] of the Rodan REST API.
+Some [[examples|Examples]] of RESTful API.
