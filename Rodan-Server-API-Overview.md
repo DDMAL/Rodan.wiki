@@ -13,14 +13,10 @@ The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/dev
 * Admin
 * Websocket API
 
-The conventions in Rodan include:
+#### RESTful API conventions:
 
-* List API uses plurals and detail API uses singulars. For example, `` will return a list of all projects, while `http://localhost:8000/project/[ID]` will return a single project that matches the given ID.
-* The IDs are formatted in UUIDs like `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`. This is to reduce the possibility of collisions, as well as make it easier to uniquely identify resources without relying on serial database keys.
-* 5 HTTP verbs are used by Rodan: `GET`, `POST`, `PATCH`, `DELETE`, and `OPTIONS`. The `PUT` method is not supported in favour of the `PATCH` method, since `PUT` requires a complete (changed) record while `PATCH` simply requires the fields that have been updated.
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
+* For non-validation errors, the error message will be put in a JSON object formatted as `{"detail": error_message}`.
 * Content type and return type are negotiated via HTTP Headers (`Accept: application/json`) or query parameters (appending `?format=json` to the URL).
-* List API returns the result by page.
-* You can order your results by most fields. To do that, pass in `ordering=$FIELD_NAME` as a query parameter for ascending order, and `ordering=-$FIELD_NAME` for descending order. Not all fields can be ordered against. If you find a field for which that you need server-side ordering but we don't currently offer it, please raise an issue.
 
 Some [[examples|Examples]] of the Rodan REST API.
