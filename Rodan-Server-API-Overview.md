@@ -10,6 +10,7 @@ The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/dev
 * Detail API
 * Task queue API
 * Interactive RunJob API
+* Admin
 * Websocket API
 
 The conventions in Rodan include:
@@ -23,35 +24,3 @@ The conventions in Rodan include:
 * You can order your results by most fields. To do that, pass in `ordering=$FIELD_NAME` as a query parameter for ascending order, and `ordering=-$FIELD_NAME` for descending order. Not all fields can be ordered against. If you find a field for which that you need server-side ordering but we don't currently offer it, please raise an issue.
 
 Some [[examples|Examples]] of the Rodan REST API.
-
-# Authentication
-
-Rodan implements two types of server authentication: Session-based and Token-based. Session-based authentication is most appropriate for browsers, where the session information is stored as a cookie. Token-based is useful for scripted and non-browser-based interaction.
-
-## Token Authentication
-
-A token is created when your user account is created. To retrieve your token, you can send a request to the Rodan server with your username and password:
-
-```shell
-curl -v -XPOST -d username=$USERNAME -d password=$PASSWORD http://localhost:8000/auth/token/
-```
-
-This will respond with:
-
-```shell
-{"token": "655aff7dc865866fc9bd9e7fafb32bfeb484365a"}
-```
-
-This may then be used for requests to the Rodan server via the `Authorization` header:
-
-```shell
-curl -XGET -H "Authorization: Token 655aff7dc865866fc9bd9e7fafb32bfeb484365a" http://localhost:8000/projects/
-```
-
-See also: [Django Rest Framework's Token authentication](http://django-rest-framework.org/api-guide/authentication).
-
-## Session Authentication
-
-Currently the Rodan client web application uses Session authentication. If you are not authenticated, you will be asked to log in to the Rodan web application when you first visit. This will set two cookies, `csrftoken` and `sessionid`. These are persistent in your browsing session. "Logging out" will effectively delete these cookies, and require to re-authenticate on your next visit.
-
-If you are browsing the JSON API in your browser, your session authentication credentials will be used for this. If you attempt to visit a URL and are not authenticated, you will be denied access.
