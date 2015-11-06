@@ -1,3 +1,5 @@
+Note: these examples here do not include authentication. Please see [[authentication]] for more information.
+
 ## Example Usage
 
 ### Example 1: GETing a list of projects from Rodan.
