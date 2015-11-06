@@ -2,7 +2,7 @@ Rodan provides a set of RESTful API built upon [Django REST framework](http://ww
 
 [[images/browsable_api_example.png]]
 
-The endpoints are defined in `urls.py`(https://github.com/DDMAL/Rodan/blob/develop/rodan/urls.py), and are categorized into:
+The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/develop/rodan/urls.py), and are categorized into:
 
 * API root
 * Authentication
