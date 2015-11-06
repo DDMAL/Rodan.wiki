@@ -20,6 +20,7 @@
 * [[Detail API]]
 * [[Task Queue API]]
 * [[Interactive RunJob API]]
+* [[Admin]]
 * [[Websocket API]]
 
 #### Rodan Workflow Model
