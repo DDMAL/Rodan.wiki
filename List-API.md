@@ -6,8 +6,50 @@ List API uses plural nouns such as `http://localhost:8000/projects/`, and suppor
 
 #### Pagination
 
-TODO
+The `GET` request performs pagination by default, and results in following format:
+
+````
+{
+    "count": [Integer],
+    "next": [URL],
+    "previous": [URL],
+    "current_page": [Integer],
+    "total_pages": [Integer],
+    "results": [List of objects]
+}
+````
+
+* `count`: the total number of objects.
+* `next` and `previous`: the URL to the next or previous page. They could be `null` if current page is the first or last page.
+* `current_page`: the current page number.
+* `total_pages`: the number of pages in total.
+* `results`: the actual objects. The number is in Rodan global settings and is provided in [[API root]].
 
 #### Ordering and filtering
 
-TODO
+Ordering and filtering are applied by appending query parameters in `GET` request. Passing in `ordering=$FIELD_NAME` will apply an ascending order to all the results, and `ordering=-$FIELD_NAME` a descending order. For filtering, passing in `$FIELD_NAME__$FIELD_LOOKUP_TYPE=$VALUE` will apply the functionality that resembles [Django queryset filtering](https://docs.djangoproject.com/en/1.8/ref/models/querysets/#field-lookups), for example, `/jobs/?name__icontains="grayscale"`.
+
+Not all fields can be ordered or filtered against, and not all field lookup types are supported for filterable fields. The supported ones are retrievable through `OPTIONS` request. An example result could be:
+
+````
+{
+    "filter_fields": {
+        "updated": [
+            "lt",
+            "gt"
+        ],
+        "name": [
+            "exact",
+            "icontains"
+        ],
+        ...
+    },
+    "ordering_fields": [
+        "updated",
+        "group",
+        "name",
+        ...
+    ],
+    ...
+}
+````
