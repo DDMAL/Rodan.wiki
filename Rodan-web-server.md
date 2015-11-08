@@ -2,6 +2,10 @@ First, follow all steps for [[Rodan worker]], **but replace "Configure Rodan sou
 
 [TODO] and add [[Diva.js image viewer support]] here
 
+````
+$> ./configure --enable-debug=no --enable-diva RODAN_VENV_DIR=/Users/lyang/development/Rodan/rodan_env/ RODAN_DATA_DIR=/Users/lyang/development/Rodan/data DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" DB_HOST="localhost" DB_PORT="6379" DB_USER_TEST="rodan" DB_PASSWORD_TEST="123456" DOMAIN_NAME="rodan.simssa.ca" IIPSRV_FCGI=/srv/fcgi-bin/iipsrv.fcgi MODE="server" AMQP_HOST="localhost" AMQP_PORT="5672" AMQP_VHOST="rodan" AMQP_USER="rodan" AMQP_PASSWORD="12345" CLIENT_MAX_BODY_SIZE="200M" REDIS_HOST="localhost" REDIS_PORT="6379" REDIS_DB=0 WWW_USER="www-data" WWW_GROUP="www-data"
+````
+
 #### Install and configure nginx
 
 ````
