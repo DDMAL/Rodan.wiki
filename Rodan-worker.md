@@ -65,10 +65,23 @@ Create a folder for mounting NFS folder as `$RESOURCE_FOLDER_MOUNT_POINT`.
 
 #### Configure Rodan source
 
-TODO (autoconf)
+Install `autoconf` (using `apt-get`). Change directory to Rodan source code directory, and run following commands:
+
 ````
 $> autoconf
-$> ./configure --enable-debug=no @CONFIGURE_DIVA@ RODAN_VENV_DIR=/srv/webapps/Rodan/rodan_env/ RODAN_DATA_DIR=/mnt/rodan_data DB_NAME="@DB_NAME@" DB_USER="@DB_USER@" DB_PASSWORD="@DB_PASSWORD@" DB_HOST="@DB_HOST@" DB_PORT="@DB_PORT@" DOMAIN_NAME="@DOMAIN_NAME@" IIPSRV_FCGI=/srv/fcgi-bin/iipsrv.fcgi MODE="@MODE@" CELERY_BROKER_URL="@CELERY_BROKER_URL@" CLIENT_MAX_BODY_SIZE="@CLIENT_MAX_BODY_SIZE@" REDIS_HOST="@REDIS_HOST@"
+$> ./configure --enable-debug=no --enable-diva MODE="worker" \
+       RODAN_VENV_DIR=/myapps/Rodan/rodan_env/ \
+       RODAN_DATA_DIR=/myapps/Rodan/data \
+       AMQP_HOST="localhost" AMQP_PORT="5672" AMQP_VHOST="rodan" \
+       AMQP_USER="rodan" AMQP_PASSWORD="12345" \
+       DB_HOST="localhost" DB_PORT="6379" \
+       DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" \
+       REDIS_HOST="localhost" REDIS_PORT="6379" REDIS_DB=0 \
+       WWW_USER="www-data" WWW_GROUP="www-data" \
+       --with-graphicsmagick-search-path="/myhome/bin/" \      # not required if not using some of native jobs
+       --with-kdu_compress-search-path="/myhome/bin/" \        # not required if not using some of native jobs
+       --with-xmllint-search-path="/myhome/bin/" \             # not required if not using some of native jobs
+       --with-vips-search-path="/myhome/bin/"                  # not required if not using some of native jobs
 ````
 
 #### Install and configure supervisor
