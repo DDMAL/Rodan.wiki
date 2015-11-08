@@ -1,6 +1,4 @@
-First, follow all steps for [[Rodan worker]], **but replace "Configure Rodan source" as follows**:
-
-[TODO] and add [[Diva.js image viewer support]] here
+First, follow all steps for [[Rodan worker]], **but before "Configure Rodan source", follow the steps in [[Diva.js image viewer support]], and set configuration parameters as follows**:
 
 ````
 $> ./configure --enable-debug=no --enable-diva MODE="server" \
