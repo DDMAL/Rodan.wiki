@@ -2,8 +2,8 @@ First, follow all steps for [[Rodan worker]], **but before "Configure Rodan sour
 
 ````
 $> ./configure --enable-debug=no --enable-diva MODE="server" \
-       RODAN_VENV_DIR=/Users/lyang/development/Rodan/rodan_env/ \
-       RODAN_DATA_DIR=/Users/lyang/development/Rodan/data \
+       RODAN_VENV_DIR=/myapps/Rodan/rodan_env/ \
+       RODAN_DATA_DIR=/myapps/Rodan/data \
        AMQP_HOST="localhost" AMQP_PORT="5672" AMQP_VHOST="rodan" \
        AMQP_USER="rodan" AMQP_PASSWORD="12345" \
        DB_HOST="localhost" DB_PORT="6379" \
@@ -13,11 +13,11 @@ $> ./configure --enable-debug=no --enable-diva MODE="server" \
        WWW_USER="www-data" WWW_GROUP="www-data" \
        DOMAIN_NAME="rodan.simssa.ca" \
        CLIENT_MAX_BODY_SIZE="200M" \
-       IIPSRV_FCGI=/srv/fcgi-bin/iipsrv.fcgi \            # not required if --disable-diva
-       --with-graphicsmagick-search-path="/myhome/bin/" \ # not required if --disable-diva
-       --with-kdu_compress-search-path="/myhome/bin/" \   # not required if --disable-diva
-       --with-xmllint-search-path="/myhome/bin/" \        # not required if --disable-diva
-       --with-vips-search-path="/myhome/bin/"             # not required if --disable-diva
+       IIPSRV_FCGI=/srv/fcgi-bin/iipsrv.fcgi \                 # not required if --disable-diva
+       --with-graphicsmagick-search-path="/myhome/bin/" \      # not required if --disable-diva
+       --with-kdu_compress-search-path="/myhome/bin/" \        # not required if --disable-diva
+       --with-xmllint-search-path="/myhome/bin/" \             # not required if --disable-diva
+       --with-vips-search-path="/myhome/bin/"                  # not required if --disable-diva
 ````
 
 #### Install and configure nginx
