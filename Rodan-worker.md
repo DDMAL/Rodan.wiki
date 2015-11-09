@@ -100,15 +100,15 @@ $> cp $RODAN_HOME/etc/supervisor/conf.d/rodan.conf /etc/supervisor/conf.d/
 
 #### Set up permissions
 
-In a production environment, it is highly recommended to set up a dedicated account like `www-data:www-data` for limiting the permission of the application:
+In a production environment, it is highly recommended to set up a dedicated account like `www-data:www-data` (denoted as `$WWW_USER:$WWW_GROUP`) for limiting the permission of the application:
 
 ````
 $> chmod a+x $RODAN_HOME/celery_start.sh
 $> touch $RODAN_HOME/rodan.log
 $> touch $RODAN_HOME/database.log
-$> chgrp -R www-data $RODAN_HOME/Rodan
+$> chgrp -R $WWW_GROUP $RODAN_HOME
 $> chmod g+w $RODAN_HOME/rodan.log $RODAN_HOME/database.log
-$> chown www-data:www-data $RESOURCE_FOLDER_MOUNT_POINT
+$> chown $WWW_USER:$WWW_GROUP $RESOURCE_FOLDER_MOUNT_POINT
 ````
 
 #### Set up [[requirements for image processing jobs]] (optional if you do not intend to use Rodan for optical music recognition)
