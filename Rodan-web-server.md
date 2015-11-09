@@ -6,7 +6,7 @@ $> ./configure --enable-debug=no --enable-diva MODE="server" \
        RODAN_DATA_DIR=/myapps/Rodan/data \
        AMQP_HOST="localhost" AMQP_PORT="5672" AMQP_VHOST="rodan" \
        AMQP_USER="rodan" AMQP_PASSWORD="12345" \
-       DB_HOST="localhost" DB_PORT="6379" \
+       DB_HOST="localhost" DB_PORT="5432" \
        DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" \
        DB_USER_TEST="rodan" DB_PASSWORD_TEST="123456" \
        REDIS_HOST="localhost" REDIS_PORT="6379" REDIS_DB=0 \
