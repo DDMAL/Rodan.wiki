@@ -23,7 +23,8 @@ $> ./configure --enable-debug=no --enable-diva MODE="server" \
 #### Install and configure nginx
 
 ````
-$> sudo apt-get install nginx
+$> apt-get install nginx
+$> rm /etc/nginx/sites-enabled/rodan
 $> cp $RODAN_HOME/etc/nginx/sites-available/rodan /etc/nginx/sites-available
 $> ln -s /etc/nginx/sites-available/rodan /etc/nginx/sites-enabled/rodan
 ````
