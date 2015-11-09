@@ -31,13 +31,6 @@ $> cp $RODAN_HOME/etc/nginx/sites-available/rodan /etc/nginx/sites-available
 $> ln -s /etc/nginx/sites-available/rodan /etc/nginx/sites-enabled/rodan
 ````
 
-#### Set up permission
-
-````
-chmod a+x $RODAN_HOME/gunicorn_start.sh
-chmod a+x $RODAN_HOME/websocket_start.sh
-````
-
 #### Initialize database
 
 Start PostgreSQL and Redis server (on Rodan database).
