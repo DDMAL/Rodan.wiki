@@ -13,6 +13,8 @@ $> ./configure --enable-debug=no --enable-diva MODE="server" \
        WWW_USER="www-data" WWW_GROUP="www-data" \
        DOMAIN_NAME="rodan.simssa.ca" \
        CLIENT_MAX_BODY_SIZE="200M" \
+       SSL_CERT=/mycerts/server.crt \
+       SSL_CERT_KEY=/mycerts/server.key \
        IIPSRV_FCGI=/srv/fcgi-bin/iipsrv.fcgi \                 # not required if --disable-diva
        --with-graphicsmagick-search-path="/myhome/bin/" \      # not required if --disable-diva
        --with-kdu_compress-search-path="/myhome/bin/" \        # not required if --disable-diva
