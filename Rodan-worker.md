@@ -84,6 +84,15 @@ $> ./configure --enable-debug=no --enable-diva MODE="worker" \
        --with-vips-search-path="/myhome/bin/"                  # not required if not using some of native jobs
 ````
 
+`$WWW_USER` and `$WWW_GROUP` are the user and group that actually run the Rodan code. In a production environment, it is highly recommended to set up the dedicated account for limiting the permission of the application.
+
+The configure script will output the command for altering the user and group for Rodan application and data directories, like follows:
+
+````
+$> sudo chgrp -R $WWW_GROUP $RODAN_HOME/*
+$> sudo chown $WWW_USER:$WWW_GROUP $RESOURCE_FOLDER_MOUNT_POINT
+````
+
 #### Install and configure supervisor
 
 We use [supervisor](http://supervisord.org/) to register Rodan as system services.
@@ -96,19 +105,6 @@ Copy generated supervisor configurations:
 
 ````
 $> cp $RODAN_HOME/etc/supervisor/conf.d/rodan.conf /etc/supervisor/conf.d/
-````
-
-#### Set up permissions
-
-In a production environment, it is highly recommended to set up a dedicated account like `www-data:www-data` (denoted as `$WWW_USER:$WWW_GROUP`) for limiting the permission of the application:
-
-````
-$> chmod a+x $RODAN_HOME/celery_start.sh
-$> touch $RODAN_HOME/rodan.log
-$> touch $RODAN_HOME/database.log
-$> chgrp -R $WWW_GROUP $RODAN_HOME
-$> chmod g+w $RODAN_HOME/rodan.log $RODAN_HOME/database.log
-$> chown $WWW_USER:$WWW_GROUP $RESOURCE_FOLDER_MOUNT_POINT
 ````
 
 #### Set up [[requirements for image processing jobs]] (optional if you do not intend to use Rodan for optical music recognition)
