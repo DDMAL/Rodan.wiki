@@ -15,10 +15,10 @@ Install NFS packages:
 $> apt-get install nfs-common inotify-tools nfs-kernel-server runit
 ````
 
-Create a local folder for storing Rodan resource files as `$RESOURCE_FOLDER_LOCAL`. Then set up exported folder by adding following lines for **each** of the subnets of Rodan server and workers to `/etc/exports`:
+Create a local folder for storing Rodan resource files as `$RESOURCE_FILE_SERVER_LOCAL_FOLDER`. Then set up exported folder by adding following lines for **each** of the subnets of Rodan server and workers to `/etc/exports`:
 
 ````
-$RESOURCE_FOLDER_LOCAL $SUBNET(rw,sync,fsid=0,no_subtree_check,no_root_squash)
+$RESOURCE_FILE_SERVER_LOCAL_FOLDER $SUBNET(rw,sync,fsid=0,no_subtree_check,no_root_squash)
 ````
 
 (Re)start NFS services:
