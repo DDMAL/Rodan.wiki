@@ -4,6 +4,7 @@ After installing PostgreSQL, start it, log in database console as the PostgreSQL
 
 ````
 postgres=# create user $DB_USER with password '$DB_PASSWORD';
+postgres=# alter user $DB_USER createdb;  # add create db privilege for Django testing
 postgres=# create database $DB_NAME;
 postgres=# grant all privileges on database "$DB_NAME" to $DB_USER;
 ````
