@@ -40,8 +40,7 @@
 #### Rodan Job Package System
 * [[Write a Rodan Job Package]]
 
-#### Rodan Permission System
-* [[Permission System]]
+#### [[Rodan Permission System]]
 
 #### [[Unit Test]]
 
