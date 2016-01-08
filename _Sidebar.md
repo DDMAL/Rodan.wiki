@@ -2,7 +2,6 @@
 
 #### [[Installation]]
 * [[Quick setup: automated script]]
-  * [[Deploy in Docker]]
 * Manual setup
   * [[Rodan task queue]]
   * [[Rodan database]]
