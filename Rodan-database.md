@@ -45,7 +45,7 @@ postgres=# alter user $DB_SU_USER with superuser;
 **5**. Allow logging in with the newly created superuser from the subnets of Rodan server and workers. Open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line:
 
 ````
-host  $DB_NAME  $DB_SU_USER  $RODAN_SERVER_IP md5
+host  $DB_NAME  $DB_SU_USER  $RODAN_SERVER_IP/32 md5
 ````
 
 **6**. Restart PostgreSQL.
