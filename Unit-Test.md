@@ -7,3 +7,5 @@ class MyRodanTestCase(RodanTestTearDownMixin, APITestCase, RodanTestSetUpMixin)
 ````
 
 `RodanTestTearDownMixin` must be put as the first of the list to mask the empty `tearDown` method of `APITestCase`.
+
+The tests on views use superuser to perform to avoid being connected with permission system. The permission test is provided as separate test classes.
