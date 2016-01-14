@@ -76,7 +76,7 @@ $> ./configure --enable-debug=no --enable-diva MODE="worker" \
        AMQP_USER="rodan" AMQP_PASSWORD="12345" \
        DB_HOST="localhost" DB_PORT="5432" \
        DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" \
-       REDIS_HOST="localhost" REDIS_PORT="6379" REDIS_DB=0 \
+       DB_REDIS_PORT="6379" DB_REDIS_DBNUMBER=0 \
        WWW_USER="www-data" WWW_GROUP="www-data" \
        --with-graphicsmagick-search-path="/myhome/bin/" \      # not required if not using some of native jobs
        --with-kdu_compress-search-path="/myhome/bin/" \        # not required if not using some of native jobs
