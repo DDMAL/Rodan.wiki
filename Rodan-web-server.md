@@ -9,7 +9,7 @@ $> ./configure --enable-debug=no --enable-diva MODE="server" \
        DB_HOST="localhost" DB_PORT="5432" \
        DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" \
        DB_USER_TEST="rodan" DB_PASSWORD_TEST="123456" \
-       REDIS_HOST="localhost" REDIS_PORT="6379" REDIS_DB=0 \
+       DB_REDIS_PORT="6379" DB_REDIS_DBNUMBER=0 \
        WWW_USER="www-data" WWW_GROUP="www-data" \
        DOMAIN_NAME="rodan.simssa.ca" \
        CLIENT_MAX_BODY_SIZE="200M" \
@@ -40,7 +40,6 @@ Activate virtual environment.
 Then synchronize database and create superuser. The `migrate` command will prompt for a PostgreSQL superuser access: select `1`, and enter `$DB_SU_USER` and `$DB_SU_PASSWORD`.
 
 ````
-(rodan_env)$> python manage.py makemigrations
 (rodan_env)$> python manage.py migrate
 (rodan_env)$> python manage.py createsuperuser
 ````
