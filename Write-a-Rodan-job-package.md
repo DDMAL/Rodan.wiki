@@ -133,7 +133,11 @@ The interface can reference resource files, like CSS, JS, and images. Resource f
 <link href="static/css/mystyle.css" rel="stylesheet">
 ````
 
-*Note: Don't link stylesheets and Javascripts from CDNs. If you link HTTP resources, the browser will refuse to load them if Rodan is served via HTTPS ("Mixed Content" error).*
+*Note: If you link external stylesheets and Javascripts provided by a CDN, be sure that the CDN can serve these resources via HTTPS. Otherwise, user's browser will refuse to load HTTP resources if Rodan is served via HTTPS ("Mixed Content" error). The good practice of linking external resources is without protocol type:*
+
+````
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+````
 
 ###### 2.2.2 `validate_my_user_input`
 
