@@ -133,6 +133,8 @@ The interface can reference resource files, like CSS, JS, and images. Resource f
 <link href="static/css/mystyle.css" rel="stylesheet">
 ````
 
+*Note: Don't link stylesheets and Javascripts from CDNs. If you link HTTP resources, the browser will refuse to load them if Rodan is served via HTTPS ("Mixed Content" error).*
+
 ###### 2.2.2 `validate_my_user_input`
 
 Signature: 
