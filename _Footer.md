@@ -1,1 +1,1 @@
-© 2011-2015 Distributed Digital Music Archives and Libraries Lab
+© 2011-2016 Distributed Digital Music Archives and Libraries Lab
