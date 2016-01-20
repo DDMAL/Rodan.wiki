@@ -27,7 +27,6 @@
   * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
 * [[Workflow Validation]]
 * [[Workflow Execution]]
-  * [[Interactive Views]]
 * [[Subworkflow]]
 
 #### Rodan Job Package System
