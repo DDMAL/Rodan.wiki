@@ -30,9 +30,6 @@
   * [[Interactive Views]]
 * [[Subworkflow]]
 
-* [WorkflowRun Creation](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Creation)
-* [WorkflowRun Execution](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model---WorkflowRun-Execution)
-
 #### Rodan Job Package System
 * [[Write a Rodan Job Package]]
 
