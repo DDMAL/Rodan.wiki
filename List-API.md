@@ -27,7 +27,7 @@ The `GET` request performs pagination by default, and results in following forma
 
 #### Ordering and filtering
 
-Ordering and filtering are applied by appending query parameters in `GET` request. Passing in `ordering=$FIELD_NAME` will apply an ascending order to all the results, and `ordering=-$FIELD_NAME` a descending order. For filtering, passing in `$FIELD_NAME__$FIELD_LOOKUP_TYPE=$VALUE` will apply the functionality that resembles [Django queryset filtering](https://docs.djangoproject.com/en/1.8/ref/models/querysets/#field-lookups), for example, `/jobs/?name__icontains="grayscale"`.
+Ordering and filtering are applied by appending query parameters in `GET` request. Passing in `ordering=$FIELD_NAME` will apply an ascending order to all the results, and `ordering=-$FIELD_NAME` a descending order. For filtering, passing in `$FIELD_NAME__$FIELD_LOOKUP_TYPE=$VALUE` will apply the functionality that resembles [Django queryset filtering](https://docs.djangoproject.com/en/1.8/ref/models/querysets/#field-lookups), for example, `/jobs/?name__icontains=grayscale`.
 
 Not all fields can be ordered or filtered against, and not all field lookup types are supported for filterable fields. The supported ones are retrievable through `OPTIONS` request. An example result could be:
 
