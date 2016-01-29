@@ -28,7 +28,7 @@
 * [[Workflow Validation]]
 * [[Workflow Execution]]
 * [[Subworkflow]]
-* [[Workflow <-> JSON]]
+* [[Workflow ⇔ JSON]]
 
 #### Rodan Job Package System
 * [[Write a Rodan Job Package]]
