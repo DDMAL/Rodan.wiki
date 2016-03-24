@@ -3,7 +3,7 @@ Detail API requires the specific UUID of the object, and its endpoint uses singu
 Detail API supports the following HTTP verbs:
 
 * `GET`: retrieves all the fields of the object.
-* `PATCH`: updates selected fields of the object (if the object is editable). `PUT` method has similar functionalities but Rodan favours `PATCH` method as `PUT` requires all fields while `PATCH` simply requires the fields that need to be updated.
+* `PATCH`: updates selected fields of the object (if the object is editable). `PUT` method has similar functionalities but Rodan favours `PATCH` method as `PUT` requires all fields while `PATCH` simply requires the fields that need to be updated. (*Note: the browsable API only allows `PUT`, not `PATCH`.*)
 * `DELETE`: destroys the object (if the object is deletable). It returns 204 (NO CONTENT) if successful.
 
 The `PATCH` request may return 400 (BAD REQUEST) if there are validation errors (see [[List API]]).
