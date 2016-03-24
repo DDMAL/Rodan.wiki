@@ -77,9 +77,6 @@ HTTP 409 CONFLICT
 
 ## Examples of Workflow Validity
 
-#### Legend
-![legend](images/legend.jpg)
-
 Example | Validity
 ------- | ---------
 ![loop test](images/test_loop.jpg) | Not valid. The Workflow has cycles.
