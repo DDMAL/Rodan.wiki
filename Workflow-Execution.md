@@ -98,10 +98,17 @@ A RunJob could have one of the following statuses:
 
 [[images/workflowrun_statuses.png]]
 
-### Execution cancellation
+The three `REQUEST_*` statuses are inserted because WorkflowRun creation, cancellation, and redo are executed in Celery thread asynchronously.
 
-Cancelling an execution is by PATCHing `{cancelled: True}`. Django thread will terminate all running `RunJob`s, changing the statuses of running and not_running `RunJob`s to `CANCELLED`.
+##### Cancellation
 
+Cancelling an execution is by PATCHing `{cancelled: True}`. Django thread will set WorkflowRun to `REQUEST_CANCELLING`. Then the Celery thread terminates all running `RunJob`s, set all unfinished `RunJob`s to `CANCELLED`, and finally set the WorkflowRun as `CANCELLED`.
+
+##### Redo
+
+Redoing an execution can happen when a RunJob is failed (thus the WorkflowRun is failed) or the user would like to redo an interactive RunJob. It is necessary to provide a RunJob as the root of the RunJob tree to be redone.
+
+As cancellation, Django thread will set WorkflowRun to `REQUEST_RETRYING`. Then the Celery thread terminates all running `RunJob`s, deletes the execution records of the RunJob tree, restarts them, and finally set the WorkflowRun as `RETRYING`.
 
 ### Test dummy workflow
 
