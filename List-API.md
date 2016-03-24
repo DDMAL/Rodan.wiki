@@ -64,3 +64,41 @@ If the `POST` request does not pass the validation, Rodan will return an object 
     'status': ['Can only create a WorkflowRun that requests processing.']
 }
 ````
+
+For complex objects, for example, the POSTed object of the WorkflowRun creation view:
+
+````
+{
+    'workflow': 'http://testserver/workflow/00000000-1111-2222-3333-444444444444/',
+    'resource_assignments': {
+        'http://testserver/inputport/00000000-0000-0000-0000-000000000000/': [
+            'http://testserver/resource/00000000-0000-0000-0000-000000000000/',
+            'http://testserver/resource/00000000-0000-0000-0000-000000000001/',
+            'http://testserver/resource/00000000-0000-0000-0000-000000000002/',
+            'http://testserver/resource/00000000-0000-0000-0000-000000000003/'
+        ],
+        'http://testserver/inputport/11111111-0000-0000-0000-000000000000/': [
+            'http://testserver/resource/11111111-0000-0000-0000-000000000000/',
+            'http://testserver/resource/11111111-0000-0000-0000-000000000001/'
+        ],
+        'http://localhost:8000/inputport/22222222-0000-0000-0000-000000000000/': [
+            'http://testserver/resource/22222222-0000-0000-0000-000000000000/',
+            'http://testserver/resource/22222222-0000-0000-0000-000000000001/',
+            'http://testserver/resource/22222222-0000-0000-0000-000000000002/'
+        ]
+    }
+}
+````
+
+The validation errors are positioned by nested objects and array indices. For example:
+````
+{
+    'resource_assignments': {
+        'http://testserver/inputport/00000000-0000-0000-0000-000000000000/': {
+            1: ['Resource is not in the project of Workflow']
+        }
+    }
+}
+````
+
+... indicates an error with `'http://testserver/resource/00000000-0000-0000-0000-000000000001/'`.
