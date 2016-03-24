@@ -32,6 +32,6 @@ On ubuntu: `apt-get install libvips-tools`. On Mac, follow this page: [[Install 
 
 ### IIP Server
 
-Follow the following instructions to install IIP server, with Kakadu support: https://github.com/ruven/iipsrv
+Follow the following instructions to install IIP server, with Kakadu support: https://github.com/ruven/iipsrv *Important: please always compile IIP server from source to link Kakadu libraries to it.*
 
 To check installation, point the browser to `http://SERVER_NAME/fcgi-bin/iipsrv.fcgi`.
