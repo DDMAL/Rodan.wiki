@@ -1,4 +1,4 @@
-Rodan implements token-based authentication. A token is stored in the database in relation to every user account. To retrieve a user's token, you can send a request to the Rodan server with the username and password:
+Rodan implements [token-based authentication](https://www.w3.org/2001/sw/Europe/events/foaf-galway/papers/fp/token_based_authentication/). A token is stored in the database in relation to every user account. To retrieve a user's token, you can send a request to the Rodan server with the username and password:
 
 ```shell
 curl -v -XPOST -d username=$USERNAME -d password=$PASSWORD http://localhost:8000/auth/token/
