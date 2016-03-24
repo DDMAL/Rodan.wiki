@@ -84,14 +84,19 @@ An interactive job in the manual phase has its status `WAITING_FOR_INPUT`. Maste
 [[images/workflow_execution__simple_interactive.png]]
 
 
-### RunJob status and celery task ID
+### RunJob status
 
 A RunJob could have one of the following statuses:
 
 [[images/workflow_execution__runjob_status.png]]
 
-Its celery task ID is only assigned after putting into the Celery queue.
+Its celery task ID is only assigned after putting into the Celery queue. The statuses are defined in [`constants.py`](https://github.com/DDMAL/Rodan/blob/develop/rodan/constants.py)
 
+### WorkflowRun status
+
+A RunJob could have one of the following statuses:
+
+[[images/workflowrun_statuses.png]]
 
 ### Execution cancellation
 
