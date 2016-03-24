@@ -1,6 +1,6 @@
 Jobs are modules that do a specific task in a workflow. This can be as simple as converting an arbitrary image into PNG format, or as complex as performing shape analysis and recognition on an image. This section will serve as an introduction on how to write Jobs for Rodan so that they can be used in a workflow.
 
-All job code should be contained in the `rodan/jobs` directory. There are several sub-directories of job packages, like `gamera`, `neon`, etc, considered of different "vendors". A job vendor provides its directory under this folder, where multiple Rodan jobs are defined. A job vendor can define the resource types that are required for its jobs as well.
+All job code should be contained in the `rodan/jobs` directory. There are several sub-directories, like `gamera`, `neon`, etc, considered of different job packages. A job package provides its directory under this folder, where multiple Rodan jobs are defined. A job package can define the resource types that are required for its jobs as well.
 
 ## 1. Describe a Rodan Job
 
@@ -31,11 +31,12 @@ key | description
 `resource_types` | `list of string OR lambda: string -> boolean` describes all possible resource MIME-types. If provided with a lambda function, Rodan will automatically filter the matched resource types in its registry.
 `minimum` | `number` minimum requirement of the job. 0 indicates no minimum requirement.
 `maximum` | `number` maximum requirement of the job. 0 indicates no maximum requirement.
+`is_list` | `boolean` whether it should take a `Resource` or a `ResourceList`.
 
 
 ## 2. Implement the Job
 
-The execution of a job can have two possible phases: automatic phase and manual phase. In automatic phase, the job is sent to background workers that are distributed on the network; in manual phase, the job communicates with human through a web interface via HTTP protocol.
+The execution of a job can have two possible phases: automatic phase and manual phase. In automatic phase, the job is sent to background workers that are distributed on the network; in manual phase, the job communicates with human through a web interface via [HTTP protocol](https://github.com/DDMAL/Rodan/wiki/Interactive-RunJob-API).
 
 A job always starts and ends with an automatic phase. It is allowed to go back and fro between automatic phases and manual phases:
 
@@ -58,7 +59,9 @@ key   | value
 `resource_path` | `string` the path to the input resource file
 `resource_type` | `string` the MIME-type of the input resource
 
-Therefore, `inputs` is a dictionary, which maps a string (the name of the input port type), to a list of dictionaries (the details of the input resources). For example, if a job is executed with 2 inputs typed "image" and 1 input typed "mask", the `inputs` will be structured like:
+If the input port is list-typed (`is_list==True`), the provided resource list is represented by a list of pairs as above.
+
+For example, if a job is executed with 2 inputs typed "image" (not list-typed) and 2 input typed "mask" (list-typed), the `inputs` will be structured like:
 
 ````python
 {
@@ -69,10 +72,27 @@ Therefore, `inputs` is a dictionary, which maps a string (the name of the input 
         "resource_path": "/some/path/file2",
         "resource_type": "image/png"
     }],
-    "mask": [{
-        "resource_path": "/some/path/file3",
-        "resource_type": "image/bmp"
-    }]
+    "mask": [
+        [{
+            "resource_path": "/some/path/file3",
+            "resource_type": "image/bmp"
+        }, {
+            "resource_path": "/some/path/file4",
+            "resource_type": "image/bmp"
+        }, {
+            "resource_path": "/some/path/file5",
+            "resource_type": "image/bmp"
+        }], [{
+            "resource_path": "/some/path/file6",
+            "resource_type": "image/bmp"
+        }, {
+            "resource_path": "/some/path/file7",
+            "resource_type": "image/bmp"
+        }, {
+            "resource_path": "/some/path/file8",
+            "resource_type": "image/bmp"
+        }]
+    ]
 }
 ````
 
@@ -80,8 +100,32 @@ The parameter `outputs` is alike the parameter `inputs`, but the detail of resou
 
 key   | value
 ----- | ------
-`resource_path` | `string` the path **that is supposed to been written into**
+`resource_path` | `string` the path **that is supposed to be written into** (only for non-list typed ones)
+`resource_folder` | `string` the path **that all files of the resource list are supposed to be written into** (only for list-typed ones)
 `resource_type` | `string` the MIME-type of the output resource
+
+For example, if a job is executed with 2 outputs typed "result" (not list-typed) and 2 input typed "aux files" (list-typed), the `outputs` will be structured like:
+
+````python
+{
+    "result": [{
+        "resource_path": "/some/path/file1",
+        "resource_type": "image/jpeg"
+    }, {
+        "resource_path": "/some/path/file2",
+        "resource_type": "image/png"
+    }],
+    "aux files": [{
+        "resource_folder": "/some/path/folder1",
+        "resource_type": "image/jpeg"
+    }, {
+        "resource_folder": "/some/path/folder2",
+        "resource_type": "image/png"
+    }]
+}
+````
+
+**Again, in the `output` object, the `resource_path` points to a file that does NOT exist, and the `resource_folder` is empty. The job code should fill them in with output files.**
 
 The parameter `settings` is a Python dictionary that is validated against the JSON schema that the job has defined.
 
@@ -94,7 +138,7 @@ with self.tempdir() as tempdir:
     # do things inside tempdir
 ````
 
-... to avoid producing filesystem garbage upon an exception.
+... to avoid producing filesystem garbage upon any exception (including the ones of Celery environment).
 
 `run_my_task` method can return an instance of `self.WAITING_FOR_INPUT` to indicate its requirement of a manual phase (see section 2.3). Other types of return value will be ignored and treated as a signal of job completion.
 
