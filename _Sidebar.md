@@ -32,6 +32,7 @@
 
 #### Rodan Job Package System
 * [[Write a Rodan Job Package]]
+* [[Register Rodan Jobs through migration]]
 
 #### [[Rodan Permission System]]
 
