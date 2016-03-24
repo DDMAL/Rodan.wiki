@@ -31,6 +31,7 @@ Error Code | Description | Arguments
 `IP_TYPE_MISMATCH` | The InputPortType of InputPort does not belong to the underlying Job of WorkflowJob. | `InputPort`
 `IP_TOO_MANY_CONNECTIONS` | The InputPort has more than one connections. | `InputPort`
 `OP_TYPE_MISMATCH` | The OutputPortType of OutputPort does not belong to the underlying Job of WorkflowJob. | `OutputPort`
+`RESOURCETYPE_LIST_CONFLICT` | InputPort accepts a list of resources but OutputPort is not list-typed. OR OutputPort is list-typed but InputPort is not. | `OutputPort`, `InputPort`
 `NO_COMMON_RESOURCETYPE` | There is no common ResourceType between an OutputPort and connected InputPorts. | `OutputPort`, `InputPort1`, `InputPort2`, ..., `InputPortN`
 `WF_EMPTY` | Workflow is empty. | None
 `WF_NOT_CONNECTED` | The Workflow is not connected. | None
