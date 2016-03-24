@@ -28,4 +28,4 @@ Because the token is transferred as plain text in HTTP header, any Rodan deploym
 
 #### HTTP Basic Authentication
 
-This is the most basic and insecure way of authentication, and is **only** available in DEBUG mode for browsable API and admin. With `DEBUG=True`, your browser will ask for the username and password when Rodan returns 401. The session will be kept open unless the browser is restarted.
+This is the most basic and insecure way of authentication (example see [here](https://luckymarmot.com/paw/doc/auth/basic-auth)), and is **only** available in DEBUG mode for browsable API and admin. With `DEBUG=True`, your browser will ask for the username and password when Rodan returns 401. The session will be kept open unless the browser is restarted.
