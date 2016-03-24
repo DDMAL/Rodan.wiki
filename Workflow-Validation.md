@@ -75,30 +75,13 @@ HTTP 409 CONFLICT
 
 
 
-## Some test cases
+## Examples of Workflow Validity
 
-### Legend
+#### Legend
 ![legend](images/legend.jpg)
 
-
-
-### `test_loop`
-![loop test](images/test_loop.jpg)
-
-
-
-### `test_merging_workflow`
-![merge test](images/test_merging_workflow.jpg)
-
-
-
-### `test_branching_workflow`
-![branch test](images/test_branching_workflow.jpg)
-
-
-### `test_branching_and_merging`
-
-````
-wfjob------>wfjob_2------------>wfjob_5
-     `----->wfjob_3----wfjob_4--^
-````
+Example | Validity
+------- | ---------
+![loop test](images/test_loop.jpg) | Not valid. The Workflow has cycles.
+![merge test](images/test_merging_workflow.jpg) | Valid.
+![branch test](images/test_branching_workflow.jpg) | Valid.
