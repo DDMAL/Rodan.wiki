@@ -65,6 +65,8 @@ If the `POST` request does not pass the validation, Rodan will return an object 
 }
 ````
 
+Note: the validation errors are always quoted in a list. It allows multiple errors on one field.
+
 For complex objects, for example, the POSTed object of the WorkflowRun creation view:
 
 ````
