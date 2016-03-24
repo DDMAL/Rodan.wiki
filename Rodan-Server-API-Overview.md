@@ -16,5 +16,5 @@ The endpoints are defined in [`urls.py`](https://github.com/DDMAL/Rodan/blob/dev
 #### RESTful API conventions:
 
 * Errors are returned to the user in the form of HTTP Status Codes. **DO NOT** return an error message with a non-error code. (i.e., do not return an error with a status code of HTTP 200 OK.)
-* For non-validation errors, the error message will be put in a JSON object formatted as `{"detail": error_message}`. (The status code is 4XX.) Validation errors are returned as a JSON object containing all erroneous fields.
+* For non-validation errors, the error message will be put in a JSON object formatted as `{"detail": error_message}`. (The status code is 4XX.) Validation errors are returned as a JSON object containing all erroneous fields (see [here](https://github.com/DDMAL/Rodan/wiki/List-API#validation-errors)).
 * Content type and return type are negotiated via HTTP Headers (`Accept: application/json`) or query parameters (appending `?format=json` to the URL).
