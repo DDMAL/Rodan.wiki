@@ -115,3 +115,5 @@ As cancellation, Django thread will set WorkflowRun to `REQUEST_RETRYING`. Then 
 Test is based on dummy jobs -- one automatic and one interactive. They basically copy one of the input to all outputs. If a string "fail" is in the input, the job will fail by raising an exception.
 
 [[images/workflow_execution__complex.png]]
+
+[draw.io XML source file of this image](images/workflow_execution__complex.drawio.xml)
