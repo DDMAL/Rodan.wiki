@@ -65,6 +65,12 @@ Create a folder for mounting NFS folder as `$RESOURCE_FOLDER_MOUNT_POINT`.
 
 #### Configure Rodan source
 
+For running the configuration, a SECRET_KEY is needed. To generate your SECRET_KEY, you can either use the code below or you can use any random combination of ascii characters:
+````
+import random, string
+print 'SECRET_KEY={0}'.format(''.join(random.SystemRandom().choice(string.ascii_uppercase + string.digits) for _ in range(40)))
+````
+
 Install `autoconf` (using `apt-get`). Change directory to Rodan source code directory, and run following commands:
 
 ````
@@ -78,6 +84,7 @@ $> ./configure --enable-debug=no --enable-diva MODE="worker" \
        DB_NAME="rodan" DB_USER="rodan" DB_PASSWORD="12345" \
        DB_REDIS_PORT="6379" DB_REDIS_DBNUMBER=0 \
        WWW_USER="www-data" WWW_GROUP="www-data" \
+       SECRET_KEY=@SECRET_KEY \                                # use the random SECRET_KEY from above
        --with-graphicsmagick-search-path="/myhome/bin/" \      # not required if not using some of native jobs
        --with-kdu_compress-search-path="/myhome/bin/" \        # not required if not using some of native jobs
        --with-xmllint-search-path="/myhome/bin/" \             # not required if not using some of native jobs
