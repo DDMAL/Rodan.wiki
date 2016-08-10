@@ -4,7 +4,6 @@ This will set up Rodan worker. First, check out Rodan source, either by `git` (m
 $> git clone --recursive https://github.com/DDMAL/Rodan.git
 ````
 
-...or Rodan release (TODO).
 
 Following instructions will use `$RODAN_HOME` as the absolute path where you have checked out the Rodan source code. 
 
