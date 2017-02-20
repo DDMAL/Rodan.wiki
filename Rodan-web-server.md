@@ -62,7 +62,7 @@ This tells Django whether to allow credential headers.  Keep this set to `True`.
 ###### `CORS_EXPOSE_HEADERS`
 This tells Django what headers to expose in responses.  The headers `Set-Cookie` and `Vary` are all that is required.
 
-###### `CORS on nginx`
+###### CORS on nginx
 The serving of Resources to the client/user is currently facilitated through nginx and not Django. Therefore, nginx needs to whitelist those client requests for Resource files that originate from different domains.
 
 The following configuration should be placed in the `location /uploads` block of the nginx config. Note that this example allows all domains access; you will probably not want to do that (unsafe).
