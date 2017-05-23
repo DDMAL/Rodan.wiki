@@ -7,6 +7,12 @@ Rodan only supports [PostgreSQL](http://www.postgresql.org/) as its database bac
 ````
 $> sudo apt-get install postgresql postgresql-contrib
 ````
+Lets also get the python extentions for postgresql:
+
+````
+$> sudo apt-get install postgresql-plpython
+````
+
 
 **2**. After installing PostgreSQL you will need to start it, log in database console as the PostgreSQL root user and create a Database and accounts for django to use. 
 
