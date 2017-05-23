@@ -52,7 +52,7 @@ $> sudo /etc/init.d/postgresql restart
 
 **3**. Install Python package `redis` globally (`sudo pip install redis`).
 
-**4**. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server, again take note of the quotes (`'`) around $DB_SU_PASSWORD. 
+**4**. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server, again take note of the quotes (`'`) around `$DB_SU_PASSWORD`. 
 
 ````
 postgres=# create user $DB_SU_USER with password '$DB_SU_PASSWORD';
