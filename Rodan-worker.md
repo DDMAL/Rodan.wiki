@@ -38,7 +38,15 @@ Whatever Python modules are installed from now on will only be available while i
 Then we install all Python packages. You may need system libraries before compiling some of them. On Ubuntu, perform:
 
 ````
-(rodan_env)$> sudo apt-get install libpython-dev lib32ncurses5-dev libxml2-dev libxslt1-dev zlib1g-dev lib32z1-dev libjpeg-dev libpq-dev
+(rodan_env)$> sudo apt-get install libpython-dev lib32ncurses5-dev:i386 libxml2-dev libxslt1-dev zlib1g-dev lib32z1-dev libjpeg-dev libpq-dev
+````
+If lib32z1-dev fails, you can download it from here [packages.ubuntu.com](https://packages.ubuntu.com/trusty/i386/libbz2-dev/download)
+
+If it's still giving you trouble, install aptitude and double click the deb file.
+````
+sudo apt-get install aptitude
+sudo apt-get -f install
+sudo apt-get install aptitude
 ````
 
 For other Linux distributions, please find corresponding names.
@@ -47,6 +55,7 @@ Install Python packages:
 
 ````
 (rodan_env)$> pip install -r requirements.txt
+(rodan_env)$> pip install Werkzeug
 ````
 
 Now, exit virtual environment by executing: 
