@@ -23,13 +23,13 @@ postgres=# create database $DB_NAME;
 postgres=# grant all privileges on database "$DB_NAME" to $DB_USER;
 ````
 
-**3**. After setting up the user and database, we need to allow access to PostgreSQL from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.5/main/postgresql.conf`:
+**3**. After setting up the user and database, we need to allow access to PostgreSQL from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.3/main/postgresql.conf`:
 
 ````
 listen_addresses = '*'
 ````
 
-Then, open `/etc/postgresql/9.5/main/pg_hba.conf`, and add following line for **each** of the subnets:
+Then, open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
 
 ````
 host  $DB_NAME  $DB_USER  $SUBNET  md5
@@ -46,13 +46,13 @@ $> sudo /etc/init.d/postgresql restart
 
 (Currently, Rodan has not provided any option for disabling Websocket messaging, although it is an extra functionality for Rodan. If you need an option for disabling it, please let us know through GitHub issues.)
 
-**1**. Install [Redis](http://redis.io/), as the backend for Websocket messaging.
+**1**. Install [Redis](http://redis.io/), as the backend for Websocket messaging. (on Ubuntu, `sudo apt-get install redis-server`)
 
-**2**. Install Python 2.7 and its extension for PostgreSQL (on Ubuntu, `apt-get install postgresql-plpython`).
+**2**. Install Python 2.7 and its extension for PostgreSQL (on Ubuntu, `sudo apt-get install postgresql-plpython`).
 
 **3**. Install Python package `redis` globally (`sudo pip install redis`).
 
-**4**. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server:
+**4**. Log in database console as Postgres root user. Create another PostgreSQL superuser account for registering Rodan bindings later from the Rodan server, again take note of the quotes (`'`) around $DB_SU_PASSWORD. 
 
 ````
 postgres=# create user $DB_SU_USER with password '$DB_SU_PASSWORD';
@@ -66,3 +66,7 @@ host  $DB_NAME  $DB_SU_USER  $RODAN_SERVER_IP/32 md5
 ````
 
 **6**. Restart PostgreSQL.
+````
+$> sudo /etc/init.d/postgresql reload
+$> sudo /etc/init.d/postgresql restart
+````
