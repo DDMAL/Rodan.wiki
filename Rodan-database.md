@@ -1,7 +1,21 @@
+#### Installing PostgreSQL
+
 Rodan only supports [PostgreSQL](http://www.postgresql.org/) as its database backend at this moment. Please let us know through [GitHub issues](https://github.com/DDMAL/Rodan/issues) if you need the support of a different database backend.
 
-After installing PostgreSQL, start it, log in database console as the PostgreSQL root user (typically on Ubuntu, run `sudo -u postgres psql` as root), and execute:
+**1**. On Ubuntu you can Install postgreSQL and postgreSQL-Contrib with apt-get: 
 
+````
+$> sudo apt-get install postgresql postgresql-contrib
+````
+
+**2**. After installing PostgreSQL you will need to start it, log in database console as the PostgreSQL root user and create a Database and accounts for django to use. 
+
+(On Ubuntu you need to execute the following first)
+````
+$> sudo -i -u postgres
+$> psql postgres
+````
+Now you can set the `$DB_USER`, `$DB_PASSWORD` and `$DB_NAME` for your own configurations. You will need them later and the quotes (`'`,`"`) are necessary around the `$DB_PASSWORD` and `$DB_NAME` variables where they are specified. 
 ````
 postgres=# create user $DB_USER with password '$DB_PASSWORD';
 postgres=# alter user $DB_USER with createdb;  # add create db privilege for Django testing
@@ -9,21 +23,24 @@ postgres=# create database $DB_NAME;
 postgres=# grant all privileges on database "$DB_NAME" to $DB_USER;
 ````
 
-Replace `$DB_NAME`, `$DB_USER`, and `$DB_PASSWORD` above. Please notice necessary quotes (`'`, `"`).
-
-After setting up the user and database, we need to allow PostgreSQL being accessed from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.3/main/postgresql.conf`:
+**3**. After setting up the user and database, we need to allow access to PostgreSQL from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.5/main/postgresql.conf`:
 
 ````
 listen_addresses = '*'
 ````
 
-Then, open `/etc/postgresql/9.3/main/pg_hba.conf`, and add following line for **each** of the subnets:
+Then, open `/etc/postgresql/9.5/main/pg_hba.conf`, and add following line for **each** of the subnets:
 
 ````
 host  $DB_NAME  $DB_USER  $SUBNET  md5
 ````
 
-Restart PostgreSQL.
+**4**. Restart PostgreSQL with the following commands:
+
+````
+$> sudo /etc/init.d/postgresql reload
+$> sudo /etc/init.d/postgresql restart
+````
 
 #### Websocket messaging support
 
