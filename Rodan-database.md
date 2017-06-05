@@ -35,7 +35,7 @@ $> sudo -i -u postgres
 $> psql postgres
 ````
 
-(On Mac you may need to run:)
+(Mac users:)
 
 ````
 $> postgres -D /usr/local/var/postgres
