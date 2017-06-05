@@ -34,7 +34,6 @@ $> sudo rabbitmqctl start_app
 ````
  
  
- 
 RabbitMQ provides the service for AMQP protocol, which is accessible through:
  
 ````
