@@ -1,4 +1,12 @@
-1. Download the latest version from the [RabbitMQ Website](https://www.rabbitmq.com/download.html) and install it. You can check to make sure it's running with this command:
+1. Download the latest version from the [RabbitMQ Website](https://www.rabbitmq.com/download.html) and install it.
+
+On Mac you can use:
+
+````
+$> brew install rabbitmq
+````
+
+You can check to make sure it's running with this command:
 ````
 $> sudo rabbitmq-server
 ````
