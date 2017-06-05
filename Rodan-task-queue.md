@@ -3,10 +3,11 @@
 $> sudo rabbitmq-server
 ````
 Mac users: If this doesn’t work, source bash environment, if it doesn’t exist, then create .bash_profile and write inside:
-PATH=$PATH:/usr/local/sbin
-export PATH="/usr/local/opt/gettext/bin:$PATH"
-export PATH="/usr/local/opt/gettext/bin:$PATH"
- 
+```
+$> PATH=$PATH:/usr/local/sbin
+$> export PATH="/usr/local/opt/gettext/bin:$PATH"
+$> export PATH="/usr/local/opt/gettext/bin:$PATH"
+``` 
 2. After installing RabbitMQ, we need to set up a RabbitMQ "account" for Rodan. The "account" consists of three variables: `$USERNAME`, `$PASSWORD`, `$VHOST`, which you must choose.
  
 ````
