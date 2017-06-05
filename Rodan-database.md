@@ -69,12 +69,22 @@ $> sudo /etc/init.d/postgresql reload
 $> sudo /etc/init.d/postgresql restart
 ````
 
+Mac users:
+````
+$> brew services restart postgres
+````
+
 #### Websocket messaging support
 
 (Currently, Rodan has not provided any option for disabling Websocket messaging, although it is an extra functionality for Rodan. If you need an option for disabling it, please let us know through GitHub issues.)
 
 **1**. Install [Redis](http://redis.io/), as the backend for Websocket messaging. (on Ubuntu, `sudo apt-get install redis-server`)
 
+Mac users:
+````
+$> brew install redis
+$> sudo pip install psycopg2
+````
 **2**. Install Python 2.7 and its extension for PostgreSQL (on Ubuntu, `sudo apt-get install postgresql-plpython`).
 
 **3**. Install Python package `redis` globally (`sudo pip install redis`).
