@@ -1,4 +1,4 @@
-This will set up Rodan worker. First, check out Rodan source, either by `git` (make sure to do a recursive clone for populating all submodules):
+If you are planning on creating a Rodan web server, make sure you visit that page first. This will set up Rodan worker. First, check out Rodan source, either by `git` (make sure to do a recursive clone for populating all submodules):
 
 ````
 $> git clone --recursive https://github.com/DDMAL/Rodan.git
@@ -58,12 +58,20 @@ Install Python packages:
 (rodan_env)$> pip install Werkzeug
 ````
 
+Mac users: if you get an error about not having a c compiler, try running:
+````
+$>export CC=gcc
+````
+
+If you get "error: use of undeclared identifier 'SOL_TCP'", go into requirements.txt and change the line
+uWSGI==2.0.11.1 to uWSGI==2.0.15
+
 Now, exit virtual environment by executing: 
 
     (rodan_env)$> deactivate
 
 
-#### Install NFS client (if NFS is configured)
+#### Install NFS client (if NFS is configured. Skip if Mac user)
 
 ````
 (rodan_env)$> apt-get install nfs-common inotify-tools
@@ -79,7 +87,7 @@ import random, string
 print 'SECRET_KEY={0}'.format(''.join(random.SystemRandom().choice(string.ascii_uppercase + string.digits) for _ in range(40)))
 ````
 
-Install `autoconf` (using `apt-get`). Change directory to Rodan source code directory, and run following commands:
+Install `autoconf` (Ubuntu: use `apt-get`, Mac: `use brew`). Change directory to Rodan source code directory, and run following commands:
 
 ````
 $> autoconf
