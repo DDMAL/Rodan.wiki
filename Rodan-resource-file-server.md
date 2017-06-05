@@ -1,4 +1,4 @@
-The Rodan resource file server is unnecessary if the web server and all workers are on the same machine (they can access the same path for resource files). If they are on different machines, however, it is necessary to set up the resource file server.
+The Rodan resource file server is unnecessary if the web server and all workers are on the same machine (they can access the same path for resource files). If they are on different machines, however, it is necessary to set up the resource file server. NFS is not available on Mac.
 
 The resource file server is based on NFS (Network File System) protocol. The server needs to enable following kernel modules:
 
