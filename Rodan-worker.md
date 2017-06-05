@@ -118,7 +118,7 @@ $> sudo chown $WWW_USER:$WWW_GROUP $RESOURCE_FOLDER_MOUNT_POINT
 
 In the settings.py file, replace the variables "@EMAIL_USERNAME@" and "@EMAIL_PASSWORD@" by either an email and password or an empty string. Replace the variable @MAX_PAGINATE_BY@ by 100. (This is to avoid getting a syntax error).
 
-Next, follow the steps from Rodan Web Server, skipping the first configure step.
+#### Next, follow the steps from Rodan Web Server, skipping the first configure step.
 
 #### Install and configure supervisor (Optional)
 
