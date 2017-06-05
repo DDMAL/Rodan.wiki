@@ -2,15 +2,28 @@
 
 Rodan only supports [PostgreSQL](http://www.postgresql.org/) as its database backend at this moment. Please let us know through [GitHub issues](https://github.com/DDMAL/Rodan/issues) if you need the support of a different database backend.
 
-**1**. On Ubuntu you can Install postgreSQL and postgreSQL-Contrib with apt-get: 
+**1**. On Ubuntu you can Install postgreSQL and postgreSQL-Contrib with apt-get. 
 
 ````
 $> sudo apt-get install postgresql postgresql-contrib
 ````
+
+On Mac, use Homebrew:
+
+````
+$> brew install postgresql
+````
+
 Lets also get the python extentions for postgresql:
 
 ````
 $> sudo apt-get install postgresql-plpython
+````
+
+Mac users:
+
+````
+$> brew install postgres --with-python
 ````
 
 
@@ -21,15 +34,23 @@ $> sudo apt-get install postgresql-plpython
 $> sudo -i -u postgres
 $> psql postgres
 ````
+
+(On Mac you may need to run:)
+
+````
+$> postgres -D /usr/local/var/postgres
+$> brew services start postgresql
+````
 Now you can set the `$DB_USER`, `$DB_PASSWORD` and `$DB_NAME` for your own configurations. You will need them later and the quotes (`'`,`"`) are necessary around the `$DB_PASSWORD` and `$DB_NAME` variables where they are specified. 
 ````
+$> sudo psql postgres
 postgres=# create user $DB_USER with password '$DB_PASSWORD';
 postgres=# alter user $DB_USER with createdb;  # add create db privilege for Django testing
 postgres=# create database $DB_NAME;
 postgres=# grant all privileges on database "$DB_NAME" to $DB_USER;
 ````
 
-**3**. After setting up the user and database, we need to allow access to PostgreSQL from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.3/main/postgresql.conf`:
+**3**. If multiple people need to be accessing this server, after setting up the user and database, we need to allow access to PostgreSQL from the subnets of Rodan server and Rodan workers. First, add (or change) the following line to `/etc/postgresql/9.3/main/postgresql.conf`:
 
 ````
 listen_addresses = '*'
@@ -75,4 +96,9 @@ host  $DB_NAME  $DB_SU_USER  $RODAN_SERVER_IP/32 md5
 ````
 $> sudo /etc/init.d/postgresql reload
 $> sudo /etc/init.d/postgresql restart
+````
+
+Mac users:
+````
+$> brew services restart postgres
 ````
