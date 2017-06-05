@@ -40,10 +40,10 @@ $> psql postgres
 ````
 $> postgres -D /usr/local/var/postgres
 $> brew services start postgresql
+$> psql postgres
 ````
 Now you can set the `$DB_USER`, `$DB_PASSWORD` and `$DB_NAME` for your own configurations. You will need them later and the quotes (`'`,`"`) are necessary around the `$DB_PASSWORD` and `$DB_NAME` variables where they are specified. 
 ````
-$> sudo psql postgres
 postgres=# create user $DB_USER with password '$DB_PASSWORD';
 postgres=# alter user $DB_USER with createdb;  # add create db privilege for Django testing
 postgres=# create database $DB_NAME;
