@@ -60,7 +60,7 @@ Install Python packages:
 
 Mac users: if you get an error about not having a c compiler, try running:
 ````
-$>export CC=gcc
+export CC=gcc
 ````
 
 If you get "error: use of undeclared identifier 'SOL_TCP'", go into requirements.txt and change the line
@@ -125,13 +125,13 @@ In the settings.py file, replace the variables "@EMAIL_USERNAME@" and "@EMAIL_PA
 We use [supervisor](http://supervisord.org/) to register Rodan as system services.
 
 Install supervisor:
-
-    $> sudo apt-get install supervisor
-
+````
+$> sudo apt-get install supervisor
+````
 Mac users:
-
-    $> sudo brew install supervisor
-
+````
+sudo brew install supervisor
+````
 Copy generated supervisor configurations:
 
 ````
