@@ -63,6 +63,9 @@ Mac users: if you get an error about not having a c compiler, try running:
 export CC=gcc
 ````
 
+The ```readline``` package is deprecated, try installing the ```gnureadline``` package (https://pypi.python.org/pypi/gnureadline)
+
+
 If you get "error: use of undeclared identifier 'SOL_TCP'", go into requirements.txt and change the line
 uWSGI==2.0.11.1 to uWSGI==2.0.15
 
