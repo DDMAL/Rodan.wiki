@@ -133,7 +133,7 @@ $> sudo apt-get install supervisor
 ````
 Mac users:
 ````
-sudo brew install supervisor
+brew install supervisor
 ````
 Copy generated supervisor configurations:
 
