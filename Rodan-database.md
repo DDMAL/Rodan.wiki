@@ -102,6 +102,9 @@ postgres=# alter user $DB_SU_USER with superuser;
 host  $DB_NAME  $DB_SU_USER  $RODAN_SERVER_IP/32 md5
 ````
 
+(on Mac it may be located at ```/usr/local/var/postgres/pg_hba.conf```)
+
+
 **6**. Restart PostgreSQL.
 ````
 $> sudo /etc/init.d/postgresql reload
