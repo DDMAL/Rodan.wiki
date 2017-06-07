@@ -44,7 +44,6 @@ Then synchronize database and create superuser. The `migrate` command will promp
 ````
 postgres=# create user `$DB_SU_USER` with password `$DB_SU_PASSWORD`;
 postgres=# alter user `$DB_SU_USER` with superuser;
-
 ````
 
 
