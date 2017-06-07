@@ -39,6 +39,15 @@ Activate virtual environment.
 
 Then synchronize database and create superuser. The `migrate` command will prompt for a PostgreSQL superuser access: select `1`, and enter `$DB_SU_USER` and `$DB_SU_PASSWORD`.
 
+`$DB_SU_USER` and `$DB_SU_PASSWORD` have to be created before hand in the PostgreSQL instance:
+
+````
+postgres=# create user `$DB_SU_USER` with password `$DB_SU_PASSWORD`;
+postgres=# alter user `$DB_SU_USER` with superuser;
+
+````
+
+
 ````
 (rodan_env)$> python manage.py migrate
 (rodan_env)$> python manage.py createsuperuser
