@@ -34,7 +34,7 @@ $> sudo rabbitmqctl start_app
 ````
  
  
-RabbitMQ uses the amqp:// protocol, you can test your credentials this way (be sure to update the script with your own correct credentials.)
+RabbitMQ uses the amqp:// protocol, you can test your credentials this way (be sure to update the script with your own credentials.)
  
 ````
 #!/usr/bin/python
