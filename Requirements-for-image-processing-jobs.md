@@ -50,4 +50,4 @@ Then, follow the instructions on https://github.com/DDMAL/libmei/wiki/Compiling-
 
 ## xmllint
 
-Neon.js job needs xmllint executable. If it is not installed in `$PATH`, modify `$RODAN_HOME/rodan/settings_production.py` as the path to xmllint executable.
+Neon.js job needs xmllint executable. If it is not installed in `$PATH`, modify `$RODAN_HOME/rodan/settings.py` as the path to xmllint executable.
