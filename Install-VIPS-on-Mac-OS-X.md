@@ -1,9 +1,9 @@
-(Note: this page is last updated in 2013 and may be out-dated. Please let us know if it is not up-to-date.)
+Rodan uses VIPS to process JPEG images for the Diva.js image viewer. VIPS is a Python image manipulation library that's fast and memory efficient, especially on large images.
 
-At some point you may be required to install VIPS, a python image manipulation library that's fast and memory efficient, especially on large images.
-
-However, installing the Python version of this library can be a pain. Here's the easiest way I've found:
-
-1. Install VIPS via homebrew. It's not in the "mainline" homebrew, so you'll have to "tap" an extra repository: `brew tap homebrew/science`. Then `brew install vips`.
-1. Once it's built, the Python bindings will be in `/usr/local/Cellar/vips/[version]/lib/python2.7/site-packages/vipsCC`. You can copy this whole package to your virtualenv environment: `cp -R /usr/local/Cellar/vips/[version]/lib/python2.7/site-packages/vipsCC /path/to/your/app_env/lib/python2.7/site-packages`
-1. Verify that it's been installed by opening an ipython session *in your virtual environment* and try `import vipsCC`. It should import without a problem.
+In order to install the VIPS Python bindings on a Mac, follow these steps:
+1. Install VIPS via homebrew: `brew install vips`.
+2. Link the Python bindings from `brew`'s `site-packages` folder into your own Python virtualenv by running the following command:
+```
+echo 'import site; site.addsitedir("/usr/local/lib/python2.7/site-packages")' >> `python -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())"`/homebrew.pth
+```
+3. Verify that it's been installed by opening a Python session in your virtual environment and `import vipsCC`.
