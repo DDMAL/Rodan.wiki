@@ -6,4 +6,4 @@ In order to install the VIPS Python bindings on a Mac, follow these steps:
 ```
 echo 'import site; site.addsitedir("/usr/local/lib/python2.7/site-packages")' >> `python -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())"`/homebrew.pth
 ```
-3. Verify that it's been installed by opening a Python session in your virtual environment and `import vipsCC`.
+3. Verify that it's been installed by opening a Python session in your virtual environment and running `import vipsCC`.
