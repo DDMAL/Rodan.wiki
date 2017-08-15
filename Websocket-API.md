@@ -39,11 +39,14 @@ WS4REDIS_EXPIRE = 3600                                      # Number in seconds,
 WS4REDIS_HEARTBEAT = '--heartbeat--'                        # Customized heartbeat message
 WS4REDIS_PREFIX = 'rodan'                                   # Can prefix each entry in the datastore with a string.
 ```
-####Redis settings in `settings_production.py`
+####Redis settings in `settings.py`
 ```
-REDIS_HOST = 'localhost'                                    # Host name for Redis to connect to
-REDIS_PORT = 6379                                           # Port for Redis
-DB = 0                                                      # Database number
+WS4REDIS_CONNECTION =
+{
+'host' = 'localhost',                                    
+'port' = 6379,                                          
+'db' = 0
+}
 ```
 
 ###5. Run migration
