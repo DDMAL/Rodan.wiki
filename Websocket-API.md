@@ -38,15 +38,12 @@ WSGI_APPLICATION = 'ws4redis.django_runserver.application'  # Overrides Djangoâ€
 WS4REDIS_EXPIRE = 3600                                      # Number in seconds, to additionally persist messages published on the message queue
 WS4REDIS_HEARTBEAT = '--heartbeat--'                        # Customized heartbeat message
 WS4REDIS_PREFIX = 'rodan'                                   # Can prefix each entry in the datastore with a string.
-```
-####Redis settings in `settings.py`
-```
 WS4REDIS_CONNECTION =
 {
 'host' = 'localhost',                                    
 'port' = 6379,                                          
 'db' = 0
-}
+}                                                           # Hostname, port and database number for redis
 ```
 
 ###5. Run migration
