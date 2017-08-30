@@ -130,6 +130,9 @@ If you are using REST framework browsable API in production environment, you nee
 
 3. Finally, start the server:
 
-    `(rodan_env)$> python manage.py runserver_plus`
+    `(rodan_env)$> python manage.py runserver`
+
+    Note: you may use `runserver_plus` instead of `runserver`. This enables the Werkzeug debugger which is very powerful, but 
+    it conflicts with ws4redis, and may sometimes cause a blank screen to be displayed in rodan-client.
 
 4. Open your browser and open `http://localhost:8000` to test your install.
