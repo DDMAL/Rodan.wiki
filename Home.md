@@ -10,4 +10,4 @@ Rodan is powered by [Python](https://www.python.org/), using [Django](https://ww
 * WebSocket messaging
 * [Diva.js viewer](https://ddmal.github.io/diva.js/) for high-resolution images
 
-Current version is `1.0.0`.
+Current version is `1.4.2`.
