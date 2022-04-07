@@ -1,6 +1,0 @@
-### Attacking the <u>staging</u> server. If you do not know what you are doing, **skip this step**.
-
-- [__Important__] Avoid DDOS type of attacks because it is very unlikely we would get attacked this way. If we do, (from AWS, not the staging server) redirect all traffic to `147.237.0.71`. Our public service will be down, but our machine will not receive requests anymore. During this time setup `crowdflare` as fast as possible (its relatively easy). After this, we can reroute from `147.237.0.71` to our local server. `Crowdflare` can handle just about any DDOS, this is what they do every day.
-- Use the tools you are familiar with: `tails -f`, `glances`, `top`, `docker ps`, `ps aux`, `lsof -i`, etc. Once you are certain everything is in working order for logging, start attacking. Make sure the attacks you pull off are being logged by our `nginx` and `supervisor` services inside docker. You can pull a docker image of `OWASP` and `kali linux` and test out some common attacks on the **staging server** from your local machine. Most importantly, check for SQL injections.
-
-#### Never attack the Production server on Compute Canada! Make fixes locally on our Staging server. If you discover something, notify the lab manager and Professor Fujinaga right away.

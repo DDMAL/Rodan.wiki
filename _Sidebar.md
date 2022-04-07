@@ -28,13 +28,22 @@
 #### Miscellaneous
 
 - [[Maintenance]]
-- [[Attacking the Staging Server]]
 - [[Git Submodule Setup]]
 - [[Continuous Integration (Nightly Builds)]]
 
 ## Rodan Core
 
-#### [[Installation without Docker]]
+#### Rodan Job Package System
+* [[Write a Rodan Job Package]]
+* [[Register Rodan Jobs through migration]]
+
+#### Rodan Workflow Model
+* [[Workflow ERD]]
+  * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
+* [[Workflow Validation]]
+* [[Workflow Execution]]
+* [[Subworkflow]]
+* [[Workflow ⇔ JSON]]
 
 #### [[Rodan Server API Overview]]
 * [[API Root]]
@@ -46,20 +55,10 @@
 * [[Admin]]
 * [[Websocket API]]
 
-#### Rodan Workflow Model
-* [[Workflow ERD]]
-  * [Examples](https://github.com/DDMAL/Rodan/wiki/New-Workflow-Model-Examples)
-* [[Workflow Validation]]
-* [[Workflow Execution]]
-* [[Subworkflow]]
-* [[Workflow ⇔ JSON]]
-
-#### Rodan Job Package System
-* [[Write a Rodan Job Package]]
-* [[Register Rodan Jobs through migration]]
-
 #### [[Rodan Permission System]]
 
 #### [[Unit Test]]
+
+#### [[Installation without Docker]]
 
 #### [[Miscellaneous]]
