@@ -10,4 +10,4 @@ Rodan is powered by [Python](https://www.python.org/), using [Django](https://ww
 * WebSocket messaging
 * [Diva.js viewer](https://ddmal.github.io/diva.js/) for high-resolution images
 
-Current version is `1.4.2`.
+Rodan is set up with [Docker](https://docs.docker.com/get-docker/) to run as a set of containers (though instructions on how to run it as a standalone, uncontainerized app remain).  Rodan itself is a fairly large stack that includes a Django application, two different databases, a distributed processing system, a reverse proxy, and a client for accessing the API. Each of these elements are contained inside docker containers for easier scaling and load distribution. This wiki details both Rodan's core functionality and how the Docker setup works.

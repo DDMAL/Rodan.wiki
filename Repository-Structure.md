@@ -4,16 +4,13 @@
 - the `scripts` folder (rodan-docker/scripts) holds miscellaneous files and scripts, like the default environment variables file for Rodan and cronjobs scripts
 - Each folder houses their own container needed to run the Rodan service (except: hooks, redis, scripts)
 
-### Docker Container/Services
-
-- Each service we've built has it's own folder, and they all hold the same folder structure.
-
 ### Docker Container/Services Folder Structure
+
+Each service has its own folder, and they all hold the same folder structure.
 
 - The `code` folders (eg: rodan/code, rodan-client/code) are submodules for their respective repositories. 
 - The `config` folders (eg: nginx/config, rodan-client/config) houses configuration files for the container.
 - The `scripts` folder (eg: rodan/scripts rodan-client/scripts) point to start scripts and docker entry points for their respective containers. These scripts exist to help you for that specific container. There can also be scripts to help build the service outside of the dockerfile.
-- The `vendor` folder (eg: rodan/vendor) is code we did not write and do not maintain (eg: kakadu). **This folder must never be made public.**
 - The `maintenance` folder (eg: postgres/maintenance) is a collection of database maintenance scripts. These are vital to backups, do not change them unless you know what you are doing.
 
 # The Makefile
