@@ -14,6 +14,9 @@ make run
 Once all the containers are launched, which should take less than a minute, you can start actually launching the services within each of these containers.
 
 The following commands will run scripts that are non-finishing and must be running for Rodan to work. Run each of these commands in different shells.
+
+You may need to run `make remote_jobs` to ensure all jobs are on your local machine before moving onto the next steps.
+
 To start the Rodan API, run the following two commands in a tab, making sure you start in the same folder where you cloned the repository:
 
 ```shell
