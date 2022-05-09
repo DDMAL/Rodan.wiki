@@ -20,36 +20,31 @@ You may need to run `make remote_jobs` to ensure all jobs are on your local mach
 To start the Rodan API, run the following two commands in a tab, making sure you start in the same folder where you cloned the repository:
 
 ```shell
-docker-compose exec rodan-main bash
-/run/start
+docker-compose exec rodan-main /run/start
 ```
 
-The first command `exec`utes the program `bash` inside the container named `rodan` in the local `docker-compose` file, giving you shell access to that container. The second command runs the `/run/start` script, which starts Rodan. If you point your browser to `http://localhost/api`, you should be able to see the Rodan API.
+If you point your browser to `http://localhost/api`, you should be able to see the Rodan API.
 
 Next you need to start the celery workers. These are all started in a very similar way, and you should do each of them in a new Terminal/Powershell window or tab.
 
 For Rodan core tasks (uploading/creating resources, creating diva, creating master tasks to distribute to the other celery queues, etc.)
 ```shell
-docker-compose exec celery bash
-/run/start-celery
+docker-compose exec celery /run/start-celery
 ```
 
 For Python2 jobs:
 ```shell
-docker-compose exec py2-celery bash
-/run/start-celery
+docker-compose exec py2-celery /run/start-celery
 ```
 
 For Python3 jobs:
 ```shell
-docker-compose exec py3-celery bash
-/run/start-celery
+docker-compose exec py3-celery /run/start-celery
 ```
 
 For GPU jobs:
 ```shell
-docker-compose exec gpu-celery bash
-/run/start-celery
+docker-compose exec gpu-celery /run/start-celery
 ```
 
 You don't have to run all three of these if you only want to work on a single job (for example, only a job that uses the Python3 queue). Make sure the correct queue is running for the job(s) you wish to work on _and_ make sure the first (Rodan core) celery is running), otherwise the Rodan job will never complete. Which queue a job runs in is declared in the jobs setting dictionary, for example: https://github.com/DDMAL/pil-rodan/blob/a29a183a9815dd54450b6876e3a3a037b76cd93c/to_png.py#L9-L11.
