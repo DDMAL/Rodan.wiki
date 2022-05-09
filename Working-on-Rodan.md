@@ -20,7 +20,7 @@ You may need to run `make remote_jobs` to ensure all jobs are on your local mach
 To start the Rodan API, run the following two commands in a tab, making sure you start in the same folder where you cloned the repository:
 
 ```shell
-docker-compose exec rodan bash
+docker-compose exec rodan-main bash
 /run/start
 ```
 
