@@ -12,7 +12,7 @@ Secondly, go to `/rodan-main/code/rodan/jobs/register_all_jobs.py` and comment o
 
 ## Getting the Images and Running Them
 
-Contrary to the default version, ARM uses the `arm-compose.yml` file to image specifications. While most images specified there will be pulled automatically once you run `docker-compose` with that specific `.yml` file, we need to build the NGINX container to remove HPC-RabbitMQ. 
+Contrary to the default version, ARM uses the `arm-compose.yml` file for image specifications. While most images specified there will be pulled automatically once you run `docker-compose` with that specific `.yml` file, we need to build the NGINX container to remove HPC-RabbitMQ. 
 
 `cd` into the root of the Rodan directory and run `make build_arm` after ensuring your Docker service is running. If this results in a Docker error, try the same command in the Makefile after replacing `docker-compose` with `docker compose`. 
 
