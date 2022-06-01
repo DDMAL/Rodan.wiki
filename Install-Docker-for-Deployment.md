@@ -132,6 +132,20 @@ curl -fsSL https://gist.githubusercontent.com/deepio/297c3e79f3c02f6e49166297eac
   Connection to github.com closed.
   ```
 
+# Updating NVidia and CUDA
+
+By following these steps, you will first delete any existing NVidia drivers on the system, then install version 460 of the driver and the container runtime.
+
+As of 2022-06-01, we are running CUDA 11.4 and NVidia driver 460 in production.
+
+```bash
+sudo apt-get purge "*nvidia*"
+sudo apt install nvidia-driver-460
+sudo apt install nvidia-container-runtime
+```
+
+You can check which version of NVidia and CUDA by running `nvidia-smi`.
+
 # Log in to Docker
 
 After Docker or Docker Toolbox is installed, clone this repository on your computer and run the following command:
