@@ -28,7 +28,6 @@
 #### Miscellaneous
 
 - [[Maintenance]]
-- [[Git Submodule Setup]]
 - [[Continuous Integration (Nightly Builds)]]
 
 ## Rodan Core
