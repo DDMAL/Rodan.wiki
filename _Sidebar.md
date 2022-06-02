@@ -6,7 +6,6 @@
 
 - [[Install Docker for Deployment]]
 - [[Install Docker for Development]]
-- [[Install Rodan-Docker]]
 - [[How Rodan-Docker Works]]
 
 #### Developing
