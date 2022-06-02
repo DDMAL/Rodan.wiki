@@ -17,9 +17,9 @@ ssh-keygen -t rsa -b 4096 -C "yourname"
 
 ### Clone the repository
 
-**Important:** There are two major branches for rodan-docker. Major releases are in Production, while the `develop` branch with the nightly builds is the one on the Staging server.
+**Important:** There are two major branches for Rodan. Major releases are in Production, while the `develop` branch with the nightly builds is the one on the Staging server.
 
 ```bash
 cd /srv/webapps/
-git clone --single-branch -b develop git@github.com:DDMAL/rodan-docker.git
+git clone --single-branch -b develop git@github.com:DDMAL/Rodan.git
 ```
