@@ -7,4 +7,4 @@ Rodan-Docker images are rebuilt every night at `2am` on the staging server `132.
 - Create SSH-Keys for `GitHub` on the `DDMAL-Lab Manager` account.
   - [[Set up SSH with GitHub]]
   - Check your configuration with `ssh git@github.com`
-- Added `2 0 * * 1-5 /srv/webapps/rodan-docker/scripts/nightly` in `crontab -e`
+- Added `2 0 * * 1-5 /srv/webapps/Rodan/scripts/nightly` in `crontab -e`
