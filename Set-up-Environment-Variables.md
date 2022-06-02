@@ -4,7 +4,7 @@ When deploying Rodan for staging or production, it is necessary to change certai
 
 ### Django Environment Variables
 
-In the `rodan-docker/scripts` folder you will find files containing environment variables. Edit one of `production.sample` or `staging.sample` and rename it to `production.env` or `staging.env`. (The `local.env` file is already set up properly for local development, so you should not ever have to touch it.)
+In the `/scripts` folder you will find files containing environment variables. Edit one of `production.sample` or `staging.sample` and rename it to `production.env` or `staging.env`. (The `local.env` file is already set up properly for local development, so you should not ever have to touch it.) You can find examples of these on the actual staging and production servers. 
 
 The things you will need to change are all under the subheading of `Django Configuration`:
 * `ADMIN_USER`: Set to the corresponding entry from the Accounts page on the DDMAL wiki.
