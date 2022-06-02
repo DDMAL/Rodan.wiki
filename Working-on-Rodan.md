@@ -1,7 +1,6 @@
-This page describes how to run Rodan using Rodan-docker locally on your own computer
+# Introduction 
 
-Prior to working on Rodan, you must make sure the submodules are cloned and initialized in your local copy of the rodan-docker repository. Please refer to **"Git Submodule Setup"** for more information.
-
+This page describes how to run Rodan locally on your own computer
 
 # Starting up Rodan
 
@@ -13,7 +12,7 @@ make run
 
 Once all the containers are launched, which should take less than a minute, you can start actually launching the services within each of these containers.
 
-The following commands will run scripts that are non-finishing and must be running for Rodan to work. Run each of these commands in different shells.
+The following commands will run scripts that are non-finishing and must be running for Rodan to work. Run each of these commands in different shells. I would recommend using tmux or iTerm2 to create multiple panes. 
 
 You may need to run `make remote_jobs` to ensure all jobs are on your local machine before moving onto the next steps.
 
@@ -52,6 +51,7 @@ You don't have to run all three of these if you only want to work on a single jo
 - Once the `/run/start` and all the `/run/start-celery` for the queues you need have been started, you can point your browser to http://localhost to view the Rodan-Client web interface. 
 - Once you make a change to a job's code locally, you do not need to restart the entire process to see the changes reflected in Rodan - you can keep the containers running and just restart Rodan itself in the tab where you ran `docker-compose exec rodan bash` (use `Ctrl+C` to stop Rodan, and then run `/run/start` again). Do the same for each of the Celery queues you have running.
 - To view the Rodan RestfulAPI, visit http://localhost/api. The default username is `rodan` with the password `rodan`. If needed, you may observe the log output of the Rodan containers in the terminal window where `make run` is running. When you are finished, quit using `Ctrl+C`.
+- You can also get a basic shell into the containers instead of running the start scripts by running, for example, `docker-compose exec rodan-main bash` 
 
 
 ### Note for Docker Toolbox Users
@@ -60,12 +60,6 @@ Because docker toolbox needs to run virtualbox to virtualize some hardware, Roda
 
 ## Installing and Enabling Jobs
 
-By default not all of the Rodan jobs are installed, but all dependencies for all rodan jobs are. Most jobs only need to be `git clone`d in the `rodan-docker/rodan/code/rodan/jobs` folder and uncommented in `rodan-docker/rodan/code/rodan/settings.py` under section `1.c`.
-
-If you want to automatically install all Rodan jobs, there is a Makefile command for that:
-
-```shell
-make all_local_jobs
-```
+By default not all of the Rodan jobs are installed, but all dependencies for all rodan jobs are. Most jobs only need to be `git clone`d in the `/rodan-main/code/rodan/jobs` folder and uncommented in `/rodan-main/code/rodan/settings.py` under section `1.c`.
 
 For more information on how jobs work in Rodan, please see [[Job Queues|Job-queues]].
