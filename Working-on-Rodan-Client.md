@@ -2,18 +2,9 @@ It is also possible to work on Rodan-Client with this setup. Normally the Rodan-
 
 ### Setup
 - Rodan must be working to get started with client. Please refer to **"Working on Rodan"**.
-- You can start the Rodan-Client container by running the following command
 
-```shell
-make run_client
+- Go to the rodan-client directory and follow the instructions in the README file.
 ```
 
-- Start the development server by running the following commands
-
-```shell
-docker-compose -f rodan-client.yml exec rodan-client bash
-/run/start
-```
-
-You can then visit http://localhost:9002 
+You can then visit http://localhost:8080
 All changes to any javascript file will automatically rebuild the site, but changes to the HTML or CSS will not.
