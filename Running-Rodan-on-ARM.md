@@ -1,7 +1,7 @@
 # Steps to run Run locally
 _This is for M1/ARM/Mac with Apple Chip users. If you're using Intel chips, you're in the wrong place :(_
 
-Is this your first time setting up Rodan? If yes, go [here](##First-time-setting-up-environemnt). No? [this](##This-is-not-my-first-time-running-Rodan) is for you. Looking for troubleshooting? [Here](##Troubleshooting) you go.
+Is this your first time setting up Rodan? If yes, go [here](#First-time-setting-up-environment). No? [this](#This-is-not-my-first-time-running-Rodan) is for you. Looking for troubleshooting? [Here](#Troubleshooting) you go.
 
 ## First time setting up environment
 1. `git clone https://github.com/DDMAL/Rodan.git`
