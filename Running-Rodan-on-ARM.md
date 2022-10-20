@@ -30,7 +30,7 @@ def register_all():
 8. `make run_arm`
 9. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodan-main /run/start`
 10. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec celery /run/start-celery`
-11. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodanpy3-celery /run/start-celery`
+11. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec py3-celery /run/start-celery`
 
 ## This is not my first time running Rodan
 Do this if you already have `nginx-local:latest` on your machine, you've run remote_job so environments for `pixel_wrapper` and `neon_wrapper` are good to go, and you've already commented out jobs related to GPU.
