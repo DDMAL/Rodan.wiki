@@ -37,7 +37,7 @@ Do this if you already have `nginx-local:latest` on your machine, you've run rem
 1. `make run_arm`
 2. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodan-main /run/start`
 3. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec celery /run/start-celery`
-4. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodanpy3-celery /run/start-celery`
+4. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec py3-celery /run/start-celery`
 
 ## Troubleshooting
 ### HELP I don't know I have `nginx-local:latest` or not. What should I do?
