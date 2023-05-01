@@ -15,7 +15,7 @@ RODAN_CLIENT_TAG=build_fix
 RODAN_DOCKER_TAG=build_fix
 #`git describe --tags --always`
 BUILD_HASH=build_fix
-`git rev-parse --verify HEAD`
+#`git rev-parse --verify HEAD`
 ```
 
 While it is possible to not edit these two files in this way by pushing a new git tag, this method is simpler and avoids conflict if there is a new production release. 
