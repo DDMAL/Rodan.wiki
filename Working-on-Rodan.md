@@ -32,11 +32,6 @@ For Rodan core tasks (uploading/creating resources, creating diva, creating mast
 docker-compose exec celery /run/start-celery
 ```
 
-For Python2 jobs:
-```shell
-docker-compose exec py2-celery /run/start-celery
-```
-
 For Python3 jobs:
 ```shell
 docker-compose exec py3-celery /run/start-celery
