@@ -7,7 +7,7 @@ Is this your first time setting up Rodan? If yes, go [here](#First-time-setting-
 1. `git clone https://github.com/DDMAL/Rodan.git`
 2. `cd Rodan`
 3. `git fetch origin; git checkout develop`
-4. `make build_arm`
+4. `make build_arm`, before running this step ensure that the Docker application is installed, open, and running.
 5. `make remote_jobs`
 6. Open `./rodan-main/code/rodan/settings.py`, comment out jobs inside `RODAN_GPU_JOBS`. You do something like this:
 ```python
