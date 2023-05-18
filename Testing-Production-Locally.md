@@ -10,4 +10,4 @@ Testing prod is quite similar to testing `nightly` builds. Make sure you have Do
 
 Unlike `docker-compose.yml` for testing nightly builds and `arm-compose.yml` for ARM based machines, `test_prod` uses the `test-prod-compose.yml` file, where the tags can be seen for various images. Modifying these tags would allow you to test out different versions, assuming the `.yml` file would still be compatible. 
 
-After `make test_prod` is executed, the same process as the normal `make run` command needs to be followed with various `docker-compose exec` instances. More can be read [here](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan).
+After `make test_prod` is executed, the same process as the normal `make run` command needs to be followed with various `docker compose exec` instances. More can be read [here](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan).
