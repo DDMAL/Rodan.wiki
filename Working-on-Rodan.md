@@ -20,7 +20,7 @@ You may need to run `make remote_jobs` to ensure all jobs are on your local mach
 To start the Rodan API, run the following two commands in a tab, making sure you start in the same folder where you cloned the repository:
 
 ```shell
-docker-compose exec rodan-main /run/start
+docker compose exec rodan-main /run/start
 ```
 
 If you point your browser to `http://localhost/api`, you should be able to see the Rodan API.
@@ -29,25 +29,25 @@ Next you need to start the celery workers. These are all started in a very simil
 
 For Rodan core tasks (uploading/creating resources, creating diva, creating master tasks to distribute to the other celery queues, etc.)
 ```shell
-docker-compose exec celery /run/start-celery
+docker compose exec celery /run/start-celery
 ```
 
 For Python3 jobs:
 ```shell
-docker-compose exec py3-celery /run/start-celery
+docker compose exec py3-celery /run/start-celery
 ```
 
 For GPU jobs:
 ```shell
-docker-compose exec gpu-celery /run/start-celery
+docker compose exec gpu-celery /run/start-celery
 ```
 
 You don't have to run all three of these if you only want to work on a single job (for example, only a job that uses the Python3 queue). Make sure the correct queue is running for the job(s) you wish to work on _and_ make sure the first (Rodan core) celery is running), otherwise the Rodan job will never complete. Which queue a job runs in is declared in the jobs setting dictionary, for example: https://github.com/DDMAL/pil-rodan/blob/a29a183a9815dd54450b6876e3a3a037b76cd93c/to_png.py#L9-L11.
 
 - Once the `/run/start` and all the `/run/start-celery` for the queues you need have been started, you can point your browser to http://localhost to view the Rodan-Client web interface. 
-- Once you make a change to a job's code locally, you do not need to restart the entire process to see the changes reflected in Rodan - you can keep the containers running and just restart Rodan itself in the tab where you ran `docker-compose exec rodan bash` (use `Ctrl+C` to stop Rodan, and then run `/run/start` again). Do the same for each of the Celery queues you have running.
+- Once you make a change to a job's code locally, you do not need to restart the entire process to see the changes reflected in Rodan - you can keep the containers running and just restart Rodan itself in the tab where you ran `docker compose exec rodan bash` (use `Ctrl+C` to stop Rodan, and then run `/run/start` again). Do the same for each of the Celery queues you have running.
 - To view the Rodan RestfulAPI, visit http://localhost/api. The default username is `rodan` with the password `rodan`. If needed, you may observe the log output of the Rodan containers in the terminal window where `make run` is running. When you are finished, quit using `Ctrl+C`.
-- You can also get a basic shell into the containers instead of running the start scripts by running, for example, `docker-compose exec rodan-main bash` 
+- You can also get a basic shell into the containers instead of running the start scripts by running, for example, `docker compose exec rodan-main bash` 
 
 
 ### Note for Docker Toolbox Users
