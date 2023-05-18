@@ -49,4 +49,4 @@ Finally, run `service nginx restart` within the container to update the changes.
 #### Permissions
 
 - If you need root privileges inside of the docker container, you can specify a user with the `-u` before entering the container with `exec` or `run`.
-  - `docker-compose -f docker-compose.yml -u root rodan bash`
+  - `docker compose -f docker-compose.yml -u root rodan bash`
