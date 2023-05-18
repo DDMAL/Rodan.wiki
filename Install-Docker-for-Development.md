@@ -28,7 +28,7 @@ Docker Toolbox needs Virtual Box in order to virtualize some functionality on ol
 Machines that are spun up with VirtualBox do not get resolved to localhost, you could write a line in the host file but note that Google Chrome and Microsoft Edge ignore the host file. The better solution is to fix the IP address in inside the docker container. Eg: If the output of `docker-machine ip default` is `192.168.99.100`, then the following IP will work.
 
 ```
-docker-compose exec nginx bash
+docker compose exec nginx bash
 sed -i "s/localhost/192.168.99.100/g" /var/www/default/dist/configuration.json
 ```
 
