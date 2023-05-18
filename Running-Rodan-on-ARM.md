@@ -28,16 +28,16 @@ def register_all():
     # register_gpu()
 ```
 8. `make run_arm`
-9. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodan-main /run/start`
-10. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec celery /run/start-celery`
-11. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec py3-celery /run/start-celery`
+9. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec rodan-main /run/start`
+10. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec celery /run/start-celery`
+11. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec py3-celery /run/start-celery`
 
 ## This is not my first time running Rodan
 Do this if you already have `nginx-local:latest` on your machine, you've run remote_job so environments for `pixel_wrapper` and `neon_wrapper` are good to go, and you've already commented out jobs related to GPU.
 1. `make run_arm`
-2. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec rodan-main /run/start`
-3. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec celery /run/start-celery`
-4. Open a new tab, navigate to Rodan, `docker-compose -f arm-compose.yml exec py3-celery /run/start-celery`
+2. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec rodan-main /run/start`
+3. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec celery /run/start-celery`
+4. Open a new tab, navigate to Rodan, `docker compose -f arm-compose.yml exec py3-celery /run/start-celery`
 
 ## Troubleshooting
 ### HELP I don't know I have `nginx-local:latest` or not. What should I do?
@@ -71,8 +71,6 @@ Secondly, go to `/rodan-main/code/rodan/jobs/register_all_jobs.py` and comment o
 
 ## Getting the Images and Running Them
 
-Contrary to the default version, ARM uses the `arm-compose.yml` file for image specifications. While most images specified there will be pulled automatically once you run `docker-compose` with that specific `.yml` file, we need to build the NGINX container to remove HPC-RabbitMQ. 
-
-`cd` into the root of the Rodan directory and run `make build_arm` after ensuring your Docker service is running. If this results in a Docker error, try the same command in the Makefile after replacing `docker-compose` with `docker compose`. 
+Contrary to the default version, ARM uses the `arm-compose.yml` file for image specifications. While most images specified there will be pulled automatically once you run `docker compose` with that specific `.yml` file, we need to build the NGINX container to remove HPC-RabbitMQ. 
 
 Rest of the images will automatically be downloaded from Docker Hub once you run `make run_arm` -- they are the same between both versions. You should be able to run the rest of Rodan (except the gpu-celery container) following the instructions in [Working on Rodan](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan) page. 
