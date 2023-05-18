@@ -98,7 +98,7 @@ Once you have your machine up to date, it is recommended that you setup unattend
 
 If you are installing rodan-docker for local development, and  Docker is not supported on your platform (e.g. macOS older than 10.10.3, Windows older than 10 Pro, or unsupported hardware), use [Docker Toolbox](https://docs.docker.com/toolbox/toolbox_install_mac/) instead. The installation with docker toolbox is slightly different, look at the [docker-toolbox](https://github.com/DDMAL/rodan-docker/wiki/Docker-Toolbox) page for more information.
 
-For installing on ubuntu for production, install `docker` and `docker-compose` on ubuntu with a convenient script as a regular user that will instantiate docker. We could use the script provided by docker by using `curl -fsSL https://get.docker.com -o get-docker.sh` but we do not control what goes in or out of that script.
+For installing on ubuntu for production, install `docker` and `docker compose` on ubuntu with a convenient script as a regular user that will instantiate docker. We could use the script provided by docker by using `curl -fsSL https://get.docker.com -o get-docker.sh` but we do not control what goes in or out of that script.
 
 ```bash
 curl -fsSL https://gist.githubusercontent.com/deepio/297c3e79f3c02f6e49166297eac8020c/raw/81aaca1edbf4795fb3648194b8040f2083664cda/Install%2520Docker-CE%2520Ubuntu | bash
