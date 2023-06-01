@@ -59,6 +59,7 @@
 #### [[Rodan Permission System]]
 
 #### [[Unit Test]]
+#### [[Run Unit Tests Locally]]
 
 #### [[Installation without Docker]]
 
