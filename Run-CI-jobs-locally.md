@@ -12,6 +12,7 @@ docker run -itd -v <absolute path to rodan>/rodan-main/code:/code/Rodan ddmal/ci
 docker exec -it <container ID> bash
 ```
 to go into the container.
+
 4. Inside the container: 
 ```
 bash /run/prepare-ci.bash
@@ -21,7 +22,7 @@ bash /run/prepare-ci.bash
 DJANGO_DEBUG_MODE=True
 ```
 
-Start four tests:
+### Start four tests
 ```
 cd /code/Rodan; python manage.py test --no-input --pattern="test_*" rodan/test/
 ```
