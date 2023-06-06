@@ -1,4 +1,4 @@
-__#### [[Home]]
+#### [[Home]]
 
 ## Rodan Docker Setup and Deployment
 
