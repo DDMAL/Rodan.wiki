@@ -19,7 +19,7 @@ It is also possible to work on Rodan-Client with this setup. Normally the Rodan-
 volumes:
   resources:
 ```
-2. Navigate to rodan. `make run`/`make run_arm`
+2. Navigate to rodan. `make run`/`make run_arm` (remember to run `make build_arm` if you have not yet build an nginx-local container when running on an ARM machine)
 3. Navigate to rodan. `docker compose exec rodan-main /run/start`/`docker compose -f arm-compose.yml exec rodan-main /run/start`
 4. Navigate to rodan. `docker compose exec celery /run/start-celery`/`docker compose -f arm-compose.yml exec celery /run/start-celery`
 5. Navigate to rodan. `docker compose exec py3-celery /run/start-celery`/`docker compose -f arm-compose.yml exec py3-celery /run/start-celery`
