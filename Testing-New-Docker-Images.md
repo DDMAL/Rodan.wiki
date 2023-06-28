@@ -7,7 +7,7 @@
 This page describes how to build and test your own Rodan docker images without intervening with the nightly builds. 
 
 ## How Docker Tag Works on Rodan
-We have four kinds of tags going on on Docker Hub: `nightly`/`this`/`<custom dokcer tag>`/`git tag`
+We have four kinds of tags going on on Docker Hub: `nightly`/`this`/`<custom docker tag>`/`git tag`
 ### `nightly`
 The nightly tag is only used on develop branch. It should not be intervened by feature branches. To pull images with nightly tag, follow instructions in [Working on Rodan](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan) or [Running Rodan on ARM](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM)
 
