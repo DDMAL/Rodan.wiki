@@ -59,3 +59,18 @@ Because docker toolbox needs to run virtualbox to virtualize some hardware, Roda
 By default not all of the Rodan jobs are installed, but all dependencies for all rodan jobs are. Most jobs only need to be `git clone`d in the `/rodan-main/code/rodan/jobs` folder and uncommented in `/rodan-main/code/rodan/settings.py` under section `1.c`.
 
 For more information on how jobs work in Rodan, please see [[Job Queues|Job-queues]].
+
+## Sending Emails
+
+Rodan sends email notifications using Amazon SES via SMTP. If you wish to test out this feature locally, you will need to set the following variables in the `local.env` file using the credentials found in the [resource page](https://wiki.simssa.ca/wiki/Resources#AWS_Email) in the Wiki.
+
+```
+###############################################################################
+# SMTP Configuration
+###############################################################################
+
+EMAIL_HOST=<host>
+EMAIL_PORT=<port>
+EMAIL_HOST_USER=<username>
+EMAIL_HOST_PASSWORD=<password>
+```
