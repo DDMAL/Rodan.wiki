@@ -62,7 +62,7 @@ For more information on how jobs work in Rodan, please see [[Job Queues|Job-queu
 
 ## Sending Emails
 
-Rodan sends email notifications using Amazon SES via SMTP. By default, emails are printed to the console. If you wish to test out this feature locally, you will need to set the following variables in the `local.env` file using the credentials found on the [resource page](https://wiki.simssa.ca/wiki/Resources#AWS_Email) in the Wiki. Make sure not to commit these credentials to the repository!
+Rodan sends email notifications using Amazon SES via SMTP. By default, emails are printed to the console. If you wish to test out this feature locally, you will need to set the following variables in the `local.env` file using the credentials found on the [resource page](https://wiki.internal.simssa.ca/wiki/Resources#AWS_Email) in the Wiki. Make sure not to commit these credentials to the repository!
 
 ```
 ###############################################################################
