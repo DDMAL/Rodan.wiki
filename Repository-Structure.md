@@ -19,7 +19,7 @@ The Makefile is meant to make your life easier. Prepend each of the following co
 
 #### Most useful commands
 
-- `run` This command will bring up all docker containers for local development.
+- `run` This command will bring up all docker containers for local development. This has an optional argument, DOCKER_TAG, that will pull specific docker images. See [Testing New Docker Images](https://github.com/DDMAL/Rodan/wiki/Testing-New-Docker-Images) for more information.
 - `run_client` This command will bring up the Rodan-Client container to work on the frontend.
 - `deploy_staging` This command will deploy Rodan Staging using the scalable docker swarm. The domain is already declared in the configuration for you.
 - `deploy_production` This command will deploy Rodan Production using the scalable docker swarm.  The domain is already declared in the configuration for you.
