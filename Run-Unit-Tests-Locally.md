@@ -5,7 +5,7 @@ docker pull ddmal/ci-jobs:django-v2.0.13
 ```
 2. Start and detach a container using the image: 
 ```
-docker run -itd -v <absolute path to rodan>/rodan-main/code:/code/Rodan ddmal/ci-jobs: django-v2.0.13
+docker run -itd -v <absolute path to rodan>/rodan-main/code:/code/Rodan ddmal/ci-jobs:django-v2.0.13
 ```
 3. Go into the container: `docker ps` to get the container ID. 
 ```
