@@ -1,7 +1,7 @@
-### Setup Steps
+* ### Setup Steps
 1. Download docker image for CI jobs
 ```
-docker pull ddmal/ci-jobs:<tag>
+docker pull ddmal/ci-jobs:django-v2.0.13
 ```
 2. Start and detach a container using the image: 
 ```
