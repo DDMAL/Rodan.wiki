@@ -24,6 +24,6 @@ Whenever you make changes to Interactive Classifier source code, the static file
 ### Merging Changes
 Running `gulp` will generate documentation in `docs/` and output compiled `.js`, `.js.map`, and `.css` files in `static/`.
 
-Make sure to rebase before merging changes. There will often be conflicts in the generated files. When rebasing, resolve all merge conflicts in the source code, then run gulp to regenerate the static files.
+Make sure to rebase before merging changes so that changes are merged in the static files. When rebasing, resolve all merge conflicts in the source code, then run gulp to regenerate the static files.
 
 There should be a better way to do this (see issue [#913](https://github.com/DDMAL/Rodan/issues/913)).
