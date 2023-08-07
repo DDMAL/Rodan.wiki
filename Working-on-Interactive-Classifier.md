@@ -14,7 +14,9 @@ To set up Interactive Classifier, you will need to be running Node v7 and have P
 2. Run `pyenv install 2.7`
 3. Run `pyenv shell 2.7`
 
-### Running Interactive Classifier
+### Compiling Interactive Classifier from Source
+Whenever you make changes to Interactive Classifier source code, the static files need to be recompiled.
+
 1. `cd rodan-main/code/rodan/jobs/interactive_classifier/ic_frontend`
 2. `npm install --python=python2.7`
 3. `gulp`
