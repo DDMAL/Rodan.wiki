@@ -18,6 +18,7 @@
 - [[Testing Production Locally]]
 - [[Running Rodan on ARM]]
 - [[Working on Rodan Client]]
+- [[Working on Interactive Classifier]]
 - [[Job Queues]]
 - [[Note on Gamera-4 Package]]
 - [[Testing New Docker Images]]
