@@ -23,3 +23,5 @@ To set up Interactive Classifier, you will need to be running Node v7 and have P
 Running `gulp` will generate documentation in `docs/` and output compiled `.js`, `.js.map`, and `.css` files in `static/`.
 
 Make sure to rebase before merging changes. There will often be conflicts in the generated files. When rebasing, resolve all merge conflicts in the source code, then run gulp to regenerate the static files.
+
+There should be a better way to do this (see issue [#913](https://github.com/DDMAL/Rodan/issues/913)).
