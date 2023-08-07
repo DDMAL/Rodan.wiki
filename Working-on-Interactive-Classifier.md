@@ -16,7 +16,7 @@ To set up Interactive Classifier, you will need to be running Node v7 and have P
 
 ### Running Interactive Classifier
 1. `cd rodan-main/code/rodan/jobs/interactive_classifier/ic_frontend`
-2. `npm install --python=2.7`
+2. `npm install --python=python2.7`
 3. `gulp`
 
 ### Merging Changes
