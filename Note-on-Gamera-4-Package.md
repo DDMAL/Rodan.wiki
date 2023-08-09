@@ -7,5 +7,8 @@ Before Summer 2022, Rodan used [Gamera 3](https://github.com/hsnr-gamera/gamera-
 We then decided to fix and install Gamera-4 from our own fork [ddmal/gamera4-rodan](https://github.com/DDMAL/gamera4-rodan). For more information on the differences between our fork and the official Gamera-4 repository, visit the [gamera4-rodan wiki](https://github.com/DDMAL/gamera4-rodan/wiki)
 
 ## Installation on Rodan
+`Rodan/python3-celery/Dockerfile` specifies the Gamera image used (`FROM ddmal/gamera4:[tag] AS gamera`). For more information on how 
 
 ## Miyao Staff Finding
+
+## Resource Types
