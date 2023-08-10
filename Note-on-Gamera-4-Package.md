@@ -7,7 +7,7 @@ Before Summer 2022, Rodan used [Gamera 3](https://github.com/hsnr-gamera/gamera-
 We then decided to fix and install Gamera-4 from our own fork [ddmal/gamera4-rodan](https://github.com/DDMAL/gamera4-rodan). For more information on the differences between our fork and the official Gamera-4 repository, visit this [page](https://github.com/DDMAL/gamera4-rodan/wiki/Differences-with-the-official-package)
 
 ## Installation on Rodan
-`Rodan/python3-celery/Dockerfile` specifies the Gamera image used (`FROM ddmal/gamera4:[tag] AS gamera`). For more information on how to build and manage the image and tags, refer to this [page](https://github.com/DDMAL/gamera4-rodan/wiki/Docker-builds).
+`Rodan/python3-celery/Dockerfile` specifies the Gamera image used (see [here](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/python3-celery/Dockerfile#L29)). For more information on how to build and manage the image and tags, refer to this [page](https://github.com/DDMAL/gamera4-rodan/wiki/Docker-builds).
 
 ## MusicStaves Toolkit
 The [MusicStaves Toolkit](https://gamera.informatik.hsnr.de/addons/musicstaves/index.html) is one of Gamera's additional packages for document analysis problems that are too specific to be included in the core distribution. 
