@@ -18,3 +18,4 @@ As of August 2023, there is no official support for Gamera-4 with the MusicStave
 MusicStaves Toolkit is built and installed [here](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/python3-celery/Dockerfile#L70C1-L74C1). 
 
 ## Resource Types
+Gamera introduces 2 resource types that are handled in Rodan: `application/gamera-polygons+txt` and `application/gamera+xml`.
