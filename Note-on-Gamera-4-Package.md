@@ -9,6 +9,12 @@ We then decided to fix and install Gamera-4 from our own fork [ddmal/gamera4-rod
 ## Installation on Rodan
 `Rodan/python3-celery/Dockerfile` specifies the Gamera image used (`FROM ddmal/gamera4:[tag] AS gamera`). For more information on how to build and manage the image and tags, refer to this [page](https://github.com/DDMAL/gamera4-rodan/wiki/Docker-builds).
 
-## Miyao Staff Finding
+## MusicStaves Toolkit
+The [MusicStaves Toolkit](https://gamera.informatik.hsnr.de/addons/musicstaves/index.html) is one of Gamera's additional packages for document analysis problems that are too specific to be included in the core distribution. 
+Rodan specifically uses MusicStaves for [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/blob/master/rodan-main/code/rodan/jobs/heuristic_pitch_finding/StaffFinding.py), [Miyao Staff Finder and Roach-Tatem Remove Staff Lines](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/toolkits/music_staves) jobs. 
+
+As of August 2023, there is no official support for Gamera-4 with the MusicStaves toolkit (i.e. MusicStaves is still in Python2). Since then we have made small fixes (mostly integers-floats-bytes type conversion) on [gamera4-rodan/musicstaves](https://github.com/DDMAL/gamera4-rodan/tree/main/musicstaves) in order to keep using the package with Gamera4 in Python3. 
+
+MusicStaves Toolkit is built and installed [here](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/python3-celery/Dockerfile#L70C1-L74C1). 
 
 ## Resource Types
