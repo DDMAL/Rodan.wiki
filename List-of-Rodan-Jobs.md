@@ -10,30 +10,71 @@ Add label to resources.
 ## Python3 jobs
 
 
-#### [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py)  
-Including Hello World, Hello World Multiple Ports and Hello World - Python3 jobs. These jobs sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
+- [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py): Including Hello World, Hello World Multiple Ports and Hello World - Python3 jobs. These jobs sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
+
+- [Mei2Volpiano](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/mei2vol_wrapper/m2v_wrapper.py#L10): Converts MEI or XML files into volpiano strings.
 
 ### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan) 
 Wrappers for PIL tasks in Rodan.
 
-> #### [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py)  
-> Filters a spectrum of red color from image
+- [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py): Filters a spectrum of red color from image
 
-> #### [Resize Image](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)  
-> Resize an image.
+- [Resize Image](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py): Resize an image.
 
-> #### [PNG (RGB)](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)   
-> Convert image to png format
+- [PNG (RGB)](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py): Convert image to png format
 
-> #### [TIFF](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/to_tiff.py)  
-> Convert image to tiff format
+- [TIFF](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/to_tiff.py): Convert image to tiff format
+
 
 
 
 ### [Gamera-4 Jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan)  
+- [Non-Interactive Classifier](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/classification.py#L43): Performs classification on a binarized staff-less image and outputs an xml file.
 
+- [CC Analysis](
+https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/cc_analysis.py#L38C7-L38C17):  Performs connected component analysis on the image.
 
+#### [Binarization Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py)  
+- [Gatos Background](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L38): Estimates the background of an image according to Gatos et al.'s method.  
 
+    Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
+    _J. Perantonis. 2004. An adaptive binarization technique for low_
+    _quality historical documents. *Lecture Notes in Computer_
+    _Science* 3163: 102--113._
+- [Gatos Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L130): Thresholds an image according to Gatos et al.'s method.  
+
+    Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
+    _J. Perantonis. 2004. An adaptive binarization technique for low_
+    _quality historical documents. *Lecture Notes in Computer_
+    _Science* 3163: 102--113._
+
+- [Brink Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L244): Calculates threshold for image with Brink and Pendock's minimum-cross    
+    entropy method and returns corrected image. It is best used for binarising
+    images with dark, near-black foreground and significant bleed-through.
+    To that end, it generally predicts lower thresholds than other
+    thresholding algorithms.
+
+    Reference: A.D. Brink, N.E. Pendock: Minimum cross-entropy threshold selection.
+    Pattern Recognition 29 (1), 1996. 179-188.
+
+- [Sauvola Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Sauvola's adaptive algorithm.
+
+    Reference: Sauvola, J. and M. Pietikainen. 2000. Adaptive document image
+    binarization.  *Pattern Recognition* 33: 225--236.
+
+- [Niblack Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Niblack's adaptive algorithm.
+
+    Reference: Niblack, W. 1986. *An Introduction to Digital Image Processing.* Englewood
+    Cliffs, NJ: Prentice Hall.
+
+#### [Image Conversion jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py)
+
+- [Convert to RGB PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L39)
+- [Convert to greyscale PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L115)
+- [Convert to greyscale 16 PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L192)
+- [Convert to one-bit (black and white) PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L268): Converts the given image to a ONEBIT image. First the image is converted
+    and then the otsu_threshold_ algorithm is applied.
+    For other ways to convert to ONEBIT images, see the Binarization_ category.
 
 ## GPU jobs
 (currently not compatible with Apple Silicon chips for local deployment. See more [here](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM))
