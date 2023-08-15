@@ -16,17 +16,19 @@ Including Hello World, Hello World Multiple Ports and Hello World - Python3 jobs
 ### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan) 
 Wrappers for PIL tasks in Rodan.
 
-#### [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py)  
-Filters a spectrum of red color from image
+> #### [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py)  
+> Filters a spectrum of red color from image
 
-#### [Resize Image](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)  
-Resize an image.
+> #### [Resize Image](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)  
+> Resize an image.
 
-#### [PNG (RGB)](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)   
-Convert image to png format
+> #### [PNG (RGB)](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/resize.py)   
+> Convert image to png format
 
-#### [TIFF](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/to_tiff.py)  
-Convert image to tiff format
+> #### [TIFF](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/to_tiff.py)  
+> Convert image to tiff format
+
+
 
 ### [Gamera-4 Jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan)  
 
