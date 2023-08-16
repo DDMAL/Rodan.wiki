@@ -14,8 +14,8 @@ Add label to resources.
 
 - [Mei2Volpiano](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/mei2vol_wrapper/m2v_wrapper.py#L10): Converts MEI or XML files into volpiano strings.
 
-### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan) 
-Wrappers for PIL tasks in Rodan.
+### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan)
+> Wrappers for PIL tasks in Rodan.
 
 - [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py): Filters a spectrum of red color from image
 
@@ -29,6 +29,7 @@ Wrappers for PIL tasks in Rodan.
 
 
 ### [Gamera-4 Jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan)  
+
 - [Non-Interactive Classifier](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/classification.py#L43): Performs classification on a binarized staff-less image and outputs an xml file.
 
 - [CC Analysis](
@@ -36,79 +37,84 @@ https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rod
 
 - [Invert](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_utilities.py#L37): Invert the image
 
-#### [Binarization Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py)  
-- [Gatos Background](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L38): Estimates the background of an image according to Gatos et al.'s method.  
+- #### [Binarization Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py)  
+  - [Gatos Background](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L38): Estimates the background of an image according to Gatos et al.'s method.  
 
-    Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
-    _J. Perantonis. 2004. An adaptive binarization technique for low_
-    _quality historical documents. *Lecture Notes in Computer_
-    _Science* 3163: 102--113._
-- [Gatos Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L130): Thresholds an image according to Gatos et al.'s method.  
+      Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
+      _J. Perantonis. 2004. An adaptive binarization technique for low_
+      _quality historical documents. *Lecture Notes in Computer_
+      _Science* 3163: 102--113._
+  - [Gatos Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L130): Thresholds an image according to Gatos et al.'s method.  
 
-    Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
-    _J. Perantonis. 2004. An adaptive binarization technique for low_
-    _quality historical documents. *Lecture Notes in Computer_
-    _Science* 3163: 102--113._
+      Reference: _Gatos, Basilios, Ioannis Pratikakis, and Stavros_
+      _J. Perantonis. 2004. An adaptive binarization technique for low_
+      _quality historical documents. *Lecture Notes in Computer_
+      _Science* 3163: 102--113._
 
-- [Brink Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L244): Calculates threshold for image with Brink and Pendock's minimum-cross    
-    entropy method and returns corrected image. It is best used for binarising
-    images with dark, near-black foreground and significant bleed-through.
-    To that end, it generally predicts lower thresholds than other
-    thresholding algorithms.
+  - [Brink Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L244): Calculates threshold for image with Brink and Pendock's minimum-cross    
+      entropy method and returns corrected image. It is best used for binarising
+      images with dark, near-black foreground and significant bleed-through.
+      To that end, it generally predicts lower thresholds than other
+      thresholding algorithms.
 
-    Reference: A.D. Brink, N.E. Pendock: Minimum cross-entropy threshold selection.
-    Pattern Recognition 29 (1), 1996. 179-188.
+      Reference: A.D. Brink, N.E. Pendock: Minimum cross-entropy threshold selection.
+      Pattern Recognition 29 (1), 1996. 179-188.
 
-- [Sauvola Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Sauvola's adaptive algorithm.
+  - [Sauvola Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Sauvola's adaptive algorithm.
 
-    Reference: Sauvola, J. and M. Pietikainen. 2000. Adaptive document image
-    binarization.  *Pattern Recognition* 33: 225--236.
+      Reference: Sauvola, J. and M. Pietikainen. 2000. Adaptive document image
+      binarization.  *Pattern Recognition* 33: 225--236.
 
-- [Niblack Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Niblack's adaptive algorithm.
+  - [Niblack Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/binarization.py#L309): Creates a binary image using Niblack's adaptive algorithm.
 
-    Reference: Niblack, W. 1986. *An Introduction to Digital Image Processing.* Englewood
-    Cliffs, NJ: Prentice Hall.
+      Reference: Niblack, W. 1986. *An Introduction to Digital Image Processing.* Englewood
+      Cliffs, NJ: Prentice Hall.
 
-#### [Image Conversion jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py)
+- #### [Image Conversion jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py)
 
-- [Convert to RGB PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L39)
-- [Convert to greyscale PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L115)
-- [Convert to greyscale 16 PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L192)
-- [Convert to one-bit (black and white) PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L268): Converts the given image to a ONEBIT image. First, the image is converted
-    and then the otsu_threshold_ algorithm is applied.
-    For other ways to convert to ONEBIT images, see the Binarization_ category.
+  - [Convert to RGB PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L39)
+  - [Convert to greyscale PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L115)
+  - [Convert to greyscale 16 PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L192)
+  - [Convert to one-bit (black and white) PNG](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/image_conversion.py#L268): Converts the given image to a ONEBIT image. First, the image is converted
+      and then the otsu_threshold_ algorithm is applied.
+      For other ways to convert to ONEBIT images, see the Binarization_ category.
 
-#### [Morphology](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L7)
-- [Despeckle](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L38): Removes connected components that are smaller than the given size.
+- #### [Morphology](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L7)
+  - [Despeckle](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L38): Removes connected components that are smaller than the given size.
 
-- [Dilate](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L123): Morpholgically dilates the image with a 3x3 square structuring element.
+  - [Dilate](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/morphology.py#L123): Morpholgically dilates the image with a 3x3 square structuring element.
 
-#### [Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py)
-- [Otsu Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L38): Creates a binary image by splitting along a threshold value determined using the Otsu algorithm.  
+- #### [Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py)
+  - [Otsu Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L38): Creates a binary image by splitting along a threshold value determined using the Otsu algorithm.  
 
-    Reference: N. Otsu: A Threshold Selection Method from Grey-Level Histograms. IEEE Transactions on Systems, Man, and Cybernetics (9), pp. 62-66 (1979)
+      Reference: N. Otsu: A Threshold Selection Method from Grey-Level Histograms. IEEE Transactions on Systems, Man, and Cybernetics (9), pp. 62-66 (1979)
 
-- [Tsai Moment Preserving Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L120): Finds a threshold point using the Tsai Moment Preserving threshold algorithm. 
+  - [Tsai Moment Preserving Threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L120): Finds a threshold point using the Tsai Moment Preserving threshold algorithm. 
 
-   Reference: W.H. Tsai: *Moment-Preserving Thresholding: A New Approach.* Computer Vision Graphics and Image Processing (29), pp. 377-393(1985)
+     Reference: W.H. Tsai: *Moment-Preserving Thresholding: A New Approach.* Computer Vision Graphics and Image Processing (29), pp. 377-393(1985)
 
-- [Abutaleb locally-adaptive threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L196): Creates a binary image by using the Abutaleb locally-adaptive thresholding algorithm.
+  - [Abutaleb locally-adaptive threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L196): Creates a binary image by using the Abutaleb locally-adaptive thresholding algorithm.
 
-- [Bernsen threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L276): Creates a binary image by using the Bernsen algorithm.
+  - [Bernsen threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L276): Creates a binary image by using the Bernsen algorithm.
 
-    Reference: J. Bernsen: *Dynamic thresholding of grey-level images.* 
-    Proc. 8th International Conference on Pattern Recognition (ICPR8),
-    pp. 1251-1255, 1986.
+      Reference: J. Bernsen: *Dynamic thresholding of grey-level images.* 
+      Proc. 8th International Conference on Pattern Recognition (ICPR8),
+      pp. 1251-1255, 1986.
 
-- [DjVu threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L403): Creates a binary image by using the DjVu thresholding algorithm.
+  - [DjVu threshold](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/plugins/threshold.py#L403): Creates a binary image by using the DjVu thresholding algorithm.
 
-   Reference: Bottou, L., P. Haffner, P. G. Howard, P. Simard, Y. Bengio and
-      Y. LeCun.  1998.  High Quality Document Image Compression with
-      DjVu.  AT&T Labs, Lincroft, NJ. http://research.microsoft.com/~patrice/PDF/jei.pdf
+     Reference: Bottou, L., P. Haffner, P. G. Howard, P. Simard, Y. Bengio and
+        Y. LeCun.  1998.  High Quality Document Image Compression with
+        DjVu.  AT&T Labs, Lincroft, NJ. http://research.microsoft.com/~patrice/PDF/jei.pdf
+
+- ####  [MusicStaves Toolkit](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/toolkits/music_staves)
+   > MusicStaves Toolkit is a plugin for Gamera. See more [here](https://github.com/DDMAL/Rodan/wiki/Note-on-Gamera-4-Package#musicstaves-toolkit).
+  - [Miyao Staff Finder](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/toolkits/music_staves/miyao.py#L16): use Miyao staff finding algorithm to detect staff lines.
 
 
-
-
+### [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding)
+ Heuristic Pitch Finding jobs utilize Gamera and the MusicStaves Toolkit, but is presented as a separate category from 
 
 ## GPU jobs
 (currently not compatible with Apple Silicon chips for local deployment. See more [here](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM))
+
