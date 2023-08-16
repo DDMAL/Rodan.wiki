@@ -143,5 +143,16 @@ Neon is a browser-based music notation editor written in JavaScript using the Ve
 
 They are installed into Rodan through wrappers: [Neon wrapper](https://github.com/DDMAL/neon_wrapper) and [Pixel_wrapper](https://github.com/DDMAL/pixel_wrapper).
 
-## GPU jobs
+## GPU jobs  
+
 (currently not compatible with Apple Silicon chips for local deployment. See more [here](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM))
+
+### [Text Alignment](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/text_alignment)
+- [Text Alignment](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/text_alignment/text_alignment.py#L14): Given a text layer image and a transcript of some text on that page, finds the 
+                   positions of each syllable of text in the transcript on the image. 
+                   
+    Reference: de Reuse and Fujinaga, "Robust Transcript Alignment on Medieval Chant Manuscripts," in Proceedings of the 2nd International Workshop on Reading Music Systems, 2019
+
+
+### [Paco Classifier](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/Paco_classifier)
+- [Training model for Patchwise Analysis of Music Document, Training](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/Paco_classifier/fast_paco_trainer.py#L27)
