@@ -1,4 +1,4 @@
-Currently Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information of required ports and author at the source files or by opening the jobs in Rodan.
+Currently Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information of required ports and author at the source files or by opening the jobs in Rodan. To see how these jobs can be implemented in a workflow, see ______
 
 ## Base jobs
 #### [Resource Distributor](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/resource_distributor.py#L8)  
@@ -15,7 +15,8 @@ Add label to resources.
 - [Mei2Volpiano](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/mei2vol_wrapper/m2v_wrapper.py#L10): Converts MEI or XML files into volpiano strings.
 
 ### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan)
-> Wrappers for PIL tasks in Rodan.
+
+    Wrappers for PIL tasks in Rodan.
 
 - [Red Filtering](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan/red_filtering.py): Filters a spectrum of red color from image
 
@@ -29,6 +30,7 @@ Add label to resources.
 
 
 ### [Gamera-4 Jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan)  
+See more information of the Gamera 4 Package [here](https://github.com/DDMAL/Rodan/wiki/Note-on-Gamera-4-Package)
 
 - [Non-Interactive Classifier](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/classification.py#L43): Performs classification on a binarized staff-less image and outputs an xml file.
 
@@ -108,13 +110,38 @@ https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rod
         DjVu.  AT&T Labs, Lincroft, NJ. http://research.microsoft.com/~patrice/PDF/jei.pdf
 
 - ####  [MusicStaves Toolkit](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/toolkits/music_staves)
-   > MusicStaves Toolkit is a plugin for Gamera. See more [here](https://github.com/DDMAL/Rodan/wiki/Note-on-Gamera-4-Package#musicstaves-toolkit).
+      MusicStaves Toolkit is a plugin for Gamera. 
+    See Rodan-MusicStaves documentation [here](https://github.com/DDMAL/Rodan/wiki/Note-on-Gamera-4-Package#musicstaves-toolkit).
   - [Miyao Staff Finder](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/gamera_rodan/wrappers/toolkits/music_staves/miyao.py#L16): use Miyao staff finding algorithm to detect staff lines.
 
 
-### [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding)
- Heuristic Pitch Finding jobs utilize Gamera and the MusicStaves Toolkit, but is presented as a separate category from 
+### [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/heuristic_pitch_finding)  
+    Heuristic Pitch Finding jobs utilize Gamera and the MusicStaves Toolkit but is presented as a separate category.  
+- [Miyao Staff Finding](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding/base.py#L18): Finds the location of staves in an image and returns them as a JSOMR file. 
+    
+    This job uses the same Gamera - MusicStaves function as the Miyao Staff Finder job, but with differences in input types and output formats. 
+- [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding/base.py#L120): Calculates pitch values for Classified Connected Componenets from a JSOMR containing staves, and returns the results as a JSOMR file
+
+### [MEI Encoding](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/MEI_encoding)
+- [MEI Encoding](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/MEI_encoding/MEI_encoding.py#L10): Builds an MEI file from pitchfinding information and transcript alignment results.
+
+### [MEI Resizing](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/MEI_resizing)
+- [MEI Resizing](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/MEI_resizing/mei_resize.py#L31): Scale the facsimile of an MEI file
+
+### [Diagonal Neume Slicing](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/diagonal_neume_slicing)
+- [Diagonal Neume Slicing](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/diagonal_neume_slicing/base.py#L16): A tool for splitting neumes into neume components based on diagonal projection.
+- [Dirty Layer Repair](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/diagonal_neume_slicing/base.py#L178): A tool for \'repairing\' broken layers by adding errors from a dirty layer. For example, using a text layer to repair its neume layer.
+    
+
+
+
+### <u>RODAN REMOTE JOBS</u>
+    Rodan contains 2 remote jobs that exist outside of the Rodan repository code base and installed and built separately.
+- [Neon](https://github.com/DDMAL/Neon): Neume Editor Online.
+Neon is a browser-based music notation editor written in JavaScript using the Verovio music engraving library. The editor can be used to manipulate digitally encoded early musical scores in square-note notation.
+- [Pixel](https://github.com/DDMAL/Pixel.js): Pixel.js is a drawing and layering plugin that works on top of Diva.js.
+
+They are installed into Rodan through wrappers: [Neon wrapper](https://github.com/DDMAL/neon_wrapper) and [Pixel_wrapper](https://github.com/DDMAL/pixel_wrapper).
 
 ## GPU jobs
 (currently not compatible with Apple Silicon chips for local deployment. See more [here](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM))
-
