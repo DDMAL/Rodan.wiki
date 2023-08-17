@@ -1,16 +1,13 @@
-Currently Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information of required ports and author at the source files or by opening the jobs in Rodan. To see how these jobs can be implemented in a workflow, see DDMAL's [End-to-End OMR Workflow Documentation](http://ddmal.music.mcgill.ca/e2e-omr-documentation/).
+Currently, Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information on required ports and authors at the source files or by opening the jobs in Rodan. To see how these jobs can be implemented in a workflow, see DDMAL's [End-to-End OMR Workflow Documentation](http://ddmal.music.mcgill.ca/e2e-omr-documentation/).
 
 ## Base jobs
-- [Resource Distributor](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/resource_distributor.py#L8)  
-Specifies the eligible resource types for input.
+- [Resource Distributor](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/resource_distributor.py#L8): Specifies the eligible resource types for input.
 
-- [Labeler](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/labeler.py#L8)  
-Add label to resources.
+- [Labeler](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/labeler.py#L8): Add label to resources.
 
 ## Python3 jobs
 
-
-- [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py): Including Hello World, Hello World Multiple Ports and Hello World - Python3 jobs. These jobs sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
+### [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py)These jobs' sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
 
 - [Mei2Volpiano](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/mei2vol_wrapper/m2v_wrapper.py#L10): Converts MEI or XML files into volpiano strings.
 
@@ -119,7 +116,7 @@ https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rod
     Heuristic Pitch Finding jobs utilize Gamera and the MusicStaves Toolkit but is presented as a separate category.  
 - [Miyao Staff Finding](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding/base.py#L18): Finds the location of staves in an image and returns them as a JSOMR file. 
     
-    This job uses the same Gamera - MusicStaves function as the Miyao Staff Finder job, but with differences in input types and output formats. 
+    This job uses the same Gamera - MusicStaves function as the Miyao Staff Finder job but with differences in input types and output formats. 
 - [Heuristic Pitch Finding](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/heuristic_pitch_finding/base.py#L120): Calculates pitch values for Classified Connected Componenets from a JSOMR containing staves, and returns the results as a JSOMR file
 
 ### [MEI Encoding](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/MEI_encoding)
@@ -136,7 +133,7 @@ https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rod
 
 
 ### <u>RODAN REMOTE JOBS</u>
-    Rodan contains 2 remote jobs that exist outside of the Rodan repository code base and installed and built separately.
+    Rodan contains 2 remote jobs that exist outside of the Rodan repository code base and are installed and built separately.
 - [Neon](https://github.com/DDMAL/Neon): Neume Editor Online.
 Neon is a browser-based music notation editor written in JavaScript using the Verovio music engraving library. The editor can be used to manipulate digitally encoded early musical scores in square-note notation.
 - [Pixel](https://github.com/DDMAL/Pixel.js): Pixel.js is a drawing and layering plugin that works on top of Diva.js.
