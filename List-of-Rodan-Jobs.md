@@ -155,4 +155,12 @@ They are installed into Rodan through wrappers: [Neon wrapper](https://github.co
 
 
 ### [Paco Classifier](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/Paco_classifier)
-- [Training model for Patchwise Analysis of Music Document, Training](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/Paco_classifier/fast_paco_trainer.py#L27)
+- [Training model for Patchwise Analysis of Music Document, Training](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/Paco_classifier/fast_paco_trainer.py#L27): The job performs the training of many Selection Auto-Encoder model for the pixelwise analysis of music document images.
+
+- [Fast Pixelwise Analysis of Music Document, Classifying](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/Paco_classifier/fast_paco_classifier.py#L29): Given a pre-trained Convolutional neural network, the job performs a (fast) pixelwise analysis of music document images.
+
+### [Background Removal](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/background_removal)
+- [Background Removal](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/background_removal/BgRemovalRodan.py#L6): Use Sauvola threshold to remove background.
+  
+### [SAE Binarization](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/SAE_binarization)
+- [SAE Binarization](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/SAE_binarization/SAE_binarization.py#L6): Uses Neural Network Model to perform background removal.
