@@ -7,8 +7,15 @@ Currently, Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GP
 
 ## Python3 jobs
 
-### [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py)These jobs' sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
-
+### [Hello World Jobs](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py)
+    These jobs' sole functions are to test basic Rodan functionalities such as job queues, input/output ports, etc.
+- [Hello World](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py#L4): Output string "Hello World"
+- [Hello World - Python3](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py#L114): Output string "Hello World", using a different celery queue.
+- [Hello World Multiple Ports](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/helloworld/helloworld.py#L52): Concatenate all input files and append "Hello World MultiPort"
+  
+### [Mei2Volpiano](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/mei2vol_wrapper)
+    A wrapper for the library to implement it as a Rodan Job
+See the [MEI2Volpiano](https://github.com/DDMAL/MEI2Volpiano) repo.
 - [Mei2Volpiano](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/mei2vol_wrapper/m2v_wrapper.py#L10): Converts MEI or XML files into volpiano strings.
 
 ### [PIL-Rodan jobs](https://github.com/DDMAL/Rodan/tree/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/pil_rodan)
