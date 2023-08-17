@@ -1,4 +1,4 @@
-Currently Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information of required ports and author at the source files or by opening the jobs in Rodan. To see how these jobs can be implemented in a workflow, see ______
+Currently Rodan jobs are divided into 3 groups: Base jobs, Python3 jobs, and GPU jobs. You can see more detailed information of required ports and author at the source files or by opening the jobs in Rodan. To see how these jobs can be implemented in a workflow, see DDMAL's [End-to-End OMR Workflow Documentation](http://ddmal.music.mcgill.ca/e2e-omr-documentation/).
 
 ## Base jobs
 #### [Resource Distributor](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/resource_distributor.py#L8)  
