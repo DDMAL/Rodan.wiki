@@ -20,7 +20,6 @@
 - [[Working on Rodan Client]]
 - [[Working on Interactive Classifier]]
 - [[Job Queues]]
-- [[Note on Gamera-4 Package]]
 - [[Testing New Docker Images]]
 
 #### Deployment
@@ -37,12 +36,13 @@
 
 - [[Maintenance]]
 - [[Continuous Integration (Nightly Builds)]]
-- [[List of Rodan Jobs]]
 ## Rodan Core
 
 #### Rodan Job Package System
+* [[List of Rodan Jobs]]
 * [[Write a Rodan Job Package]]
 * [[Register Rodan Jobs through migration]]
+* [[Note on Gamera-4 Package]]
 
 #### Rodan Workflow Model
 * [[Workflow ERD]]
