@@ -49,6 +49,7 @@ docker compose exec rodan-client bash
 docker compose -f arm-compose.yml exec rodan-client bash
 ```
 to go to rodan-client container
+
 7. Inside the container: 
 ```
 cd /code; yarn install
