@@ -20,16 +20,59 @@ volumes:
   resources:
 ```
 2. Navigate to rodan. `make run`/`make run_arm` (remember to run `make build_arm` before `make run_arm` if you have not yet build an nginx-local container when running on an ARM machine)
-3. Navigate to rodan. `docker compose exec rodan-main /run/start`/`docker compose -f arm-compose.yml exec rodan-main /run/start`
-4. Navigate to rodan. `docker compose exec celery /run/start-celery`/`docker compose -f arm-compose.yml exec celery /run/start-celery`
-5. Navigate to rodan. `docker compose exec py3-celery /run/start-celery`/`docker compose -f arm-compose.yml exec py3-celery /run/start-celery`
-6. `docker compose exec rodan-client bash`/`docker compose -f arm-compose.yml exec rodan-client bash` to go to rodan-client container
-7. Inside the container: `cd /code; yarn install`
-8. Navigate to rodan-cleint: `cp local-dev/COPYconfiguration code/configuration.json`
-9. Navigate to rodan-client: `cp local-dev/CPCONFIGFILE code/src/js/configuration.js`
-10. Inside the container: `cd /code/node_modules/.bin` 
-11. Inside the container: `yarn global add gulp`
-12. Inside the container: `gulp`
+3. Navigate to rodan. 
+```
+docker compose exec rodan-main /run/start
+```
+```
+docker compose -f arm-compose.yml exec rodan-main /run/start
+```
+4. Navigate to rodan. 
+```
+docker compose exec celery /run/start-celery
+```
+```
+docker compose -f arm-compose.yml exec celery /run/start-celery
+```
+5. Navigate to rodan.
+```
+docker compose exec py3-celery /run/start-celery
+```
+```
+docker compose -f arm-compose.yml exec py3-celery /run/start-celery
+```
+6. 
+```
+docker compose exec rodan-client bash
+```
+```
+docker compose -f arm-compose.yml exec rodan-client bash
+```
+to go to rodan-client container
+7. Inside the container: 
+```
+cd /code; yarn install
+```
+8. Navigate to rodan-cleint: 
+```
+cp local-dev/COPYconfiguration code/configuration.json
+```
+9. Navigate to rodan-client: 
+```
+cp local-dev/CPCONFIGFILE code/src/js/configuration.js
+```
+10. Inside the container: 
+```
+cd /code/node_modules/.bin
+```
+11. Inside the container: 
+```
+yarn global add gulp
+```
+12. Inside the container: 
+```
+gulp
+```
 13. Go to `localhost:8080` on your browser
 
 ### Setup
