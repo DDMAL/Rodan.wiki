@@ -74,3 +74,13 @@ EMAIL_PORT=<port>
 EMAIL_HOST_USER=<username>
 EMAIL_HOST_PASSWORD=<password>
 ```
+
+###############################################################################
+# Create other accounts locally
+###############################################################################
+1. Run rodan locally
+2. Ssh into the rodan-main container by using the command `docker exec -it [rodan-main container ID]` /bin/bash 
+> You can get the container ID by using the `docker ps` command and copy and pasting it 
+3. cd into the rodan directory, `cd /code/Rodan`
+4. Run the manage.py shell, `python3 manage.py shell`
+3. Create a testworker, test_worker = User.objects.create_user(username="test_worker", email="test@rodan2.simssa.ca", password="password") 
