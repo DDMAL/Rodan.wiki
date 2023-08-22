@@ -75,9 +75,8 @@ EMAIL_HOST_USER=<username>
 EMAIL_HOST_PASSWORD=<password>
 ```
 
-###############################################################################
-# Create other accounts locally
-###############################################################################
+## Create other accounts locally
+
 1. Run rodan locally
 2. Ssh into the rodan-main container by using the command `docker exec -it [rodan-main container ID]` /bin/bash 
 > You can get the container ID by using the `docker ps` command and copy and pasting it 
