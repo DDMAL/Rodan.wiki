@@ -5,6 +5,25 @@ This page describes how to run Rodan locally on your own computer
 
 # Starting up Rodan
 
+You need to modify some files before you can run rodan locall. 
+Within the Rodan directory run: 
+
+```shell
+cp rodan-client/local-dev/COPYconfiguration rodan-client/config/configuration.json
+```
+
+and 
+
+```shell
+cp rodan-client/local-dev/CPCONFIGFILE rodan-client/code/src/js/Configuration.js
+```
+
+Then
+
+In `Rodan/rodan-main/code/rodan/settings.py` change, `SECURE_PROXY_SSL_HEADER = ("HTTP_X_SCHEME", "https")` to `SECURE_PROXY_SSL_HEADER = ("HTTP_X_SCHEME", "http")`
+
+***Always revert these changes before pushing**
+
 The following command will start up all the containers for each service.
 
 ```shell
