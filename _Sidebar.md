@@ -16,8 +16,6 @@
 - [[Repository Structure]]
 - [[Working on Rodan]]
 - [[Testing Production Locally]]
-- [[Running Rodan on ARM]]
-- [[Working on Rodan Client]]
 - [[Working on Interactive Classifier]]
 - [[Job Queues]]
 - [[Testing New Docker Images]]
