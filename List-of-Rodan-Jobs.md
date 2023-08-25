@@ -135,8 +135,13 @@ https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rod
 ### [Diagonal Neume Slicing](https://github.com/DDMAL/Rodan/tree/master/rodan-main/code/rodan/jobs/diagonal_neume_slicing)
 - [Diagonal Neume Slicing](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/diagonal_neume_slicing/base.py#L16): A tool for splitting neumes into neume components based on diagonal projection.
 - [Dirty Layer Repair](https://github.com/DDMAL/Rodan/blob/c578706fed0cc7e062306d14db1513f569033de5/rodan-main/code/rodan/jobs/diagonal_neume_slicing/base.py#L178): A tool for \'repairing\' broken layers by adding errors from a dirty layer. For example, using a text layer to repair its neume layer.
-    
 
+### [Column Splitting](https://github.com/DDMAL/Rodan/tree/develop/rodan-main/code/rodan/jobs/column_split)
+- [Column Splitting](https://github.com/DDMAL/Rodan/blob/develop/rodan-main/code/rodan/jobs/column_split/base.py): Takes a multi column image and number of columns as input, returns an image with all columns vertically stacked.
+
+
+### [Staff Distance Finding](https://github.com/DDMAL/Rodan/tree/develop/rodan-main/code/rodan/jobs/staff_distance)
+- [Staff Distance Finding](https://github.com/DDMAL/Rodan/blob/develop/rodan-main/code/rodan/jobs/staff_distance/base.py): Outputs the approximate distance in pixels between staff lines and the ratio between the ideal distance (64px) and the approximate distance.
 
 
 ### <u>RODAN REMOTE JOBS</u>
