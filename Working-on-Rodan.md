@@ -1,4 +1,3 @@
-_This is NOT for M1 user. For M1 user, see this: https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM_
 # Introduction 
 
 This page describes how to run Rodan locally on your own computer
