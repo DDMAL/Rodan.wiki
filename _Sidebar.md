@@ -3,7 +3,7 @@
 ## Rodan Docker Setup and Deployment
 
 #### Rodan Roadmap
-- [[Rodan Rodamap]]
+- [[Rodan Roadmap]]
 
 #### Installation
 
