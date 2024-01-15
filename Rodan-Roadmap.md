@@ -1,5 +1,6 @@
 # Rodan Roadmap for Developers
 #### Install Rodan
+* [Install Docker](https://github.com/DDMAL/Rodan/wiki/Install-Docker-for-Development)
 * [Working on Rodan](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan)
 * [Running Rodan on ARM](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM)
 * [Working on Rodan Client](https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan-Client)
