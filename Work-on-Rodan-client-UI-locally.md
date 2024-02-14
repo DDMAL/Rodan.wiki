@@ -227,6 +227,15 @@ volumes:
   resources:
 ```
 5. start rodan with instructions (https://github.com/DDMAL/Rodan/wiki/Working-on-Rodan#starting-up-rodan)
-5.5. `cd rodan-client && cp local-dev/COPYconfiguration code/configuration.json`
-6. `DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code && yarn install && cd /code/node_modules/.bin && yarn global add gulp"`
-7. `DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code/node_modules/.bin && gulp"`
+6. 
+```
+cd rodan-client && cp local-dev/COPYconfiguration code/configuration.json
+```
+7. 
+```
+DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code && yarn install && cd /code/node_modules/.bin && yarn global add gulp"
+```
+8. 
+```
+DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code/node_modules/.bin && gulp"
+```
