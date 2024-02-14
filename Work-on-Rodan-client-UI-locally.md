@@ -239,3 +239,5 @@ DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code && yar
 ```
 DOCKER_TAG=nightly docker compose exec dev-rodan-client sh "-c" "cd /code/node_modules/.bin && gulp"
 ```
+
+To update UIs, make changes to `rodan-client` and redo step 8.
