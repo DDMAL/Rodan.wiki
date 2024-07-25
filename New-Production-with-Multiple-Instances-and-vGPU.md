@@ -404,6 +404,7 @@ sudo chown nobody:nogroup /var/lib/docker/volumes/
 sudo nano /etc/exports
 ```
 and add this line: `/var/lib/docker/volumes [IP address for worker instance, usually 192.168.xx.xx](rw,sync,no_subtree_check,no_root_squash)`
+
 4. Restart NFS on manager.
 ```
 sudo systemctl restart nfs-kernel-server
@@ -464,3 +465,5 @@ make rodan-main_log
 We might consider hosting data on a separate instance so that we do not have to stick with Ubuntu 20.04 and fit all big containers in the manager instance.
 
 Also, to upgrade OS, if the nova cloud (for all GPU related instances) repo does not provide upgrade option, it is possible to delete the instance, boot the same volume as a regular `p` instance and do the OS upgrade in the persistent cloud. After the volume has been upgraded to the desired the newer OS version, we can delete the instance and boot a new vGPU instance from the same volume.
+
+Be sure to search old issues and PRs for more notes.
