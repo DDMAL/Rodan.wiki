@@ -467,3 +467,5 @@ We might consider hosting data on a separate instance so that we do not have to 
 Also, to upgrade OS, if the nova cloud (for all GPU related instances) repo does not provide upgrade option, it is possible to delete the instance, boot the same volume as a regular `p` instance and do the OS upgrade in the persistent cloud. After the volume has been upgraded to the desired the newer OS version, we can delete the instance and boot a new vGPU instance from the same volume.
 
 Be sure to search old issues and PRs for more notes.
+
+We have not implemented the auto upgrade but instructions are [here](https://github.com/DDMAL/Rodan/wiki/Install-Docker-for-Deployment#auto-update).
