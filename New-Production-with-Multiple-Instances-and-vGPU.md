@@ -383,7 +383,7 @@ volumes:
 ```
 
 ## Set up NFS
-NFS allows both instances to access the same directory and sync. Steps below are mostly from [this guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-debian-11).
+NFS allows both instances to access the same directory and sync. Steps below are mostly from [this guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-debian-11). Also check this [Ubuntu guide](https://ubuntu.com/server/docs/network-file-system-nfs).
 1. Install NFS packages.
 On manager (or the instance with the Rodan data)
 ```
