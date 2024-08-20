@@ -47,12 +47,14 @@ After this, run ansible `useradd` and `adminadd` to be able to ssh to the new in
 sudo apt-get purge "*nvidia*"
 ```
 2. Follow the official guide from Compute Canada [here](https://docs.alliancecan.ca/wiki/Using_cloud_vGPUs#Preparation_of_a_VM_running_Ubuntu20) according to the OS version.
-3. Install `nvidia-container-runtime`. (Official website[here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html))
+3. Install `nvidia-container-toolkit`. (Official website[here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html))
 ```
-apt-get update && apt-get -y dist-upgrade && reboot
-wget http://repo.arbutus.cloud.computecanada.ca/pulp/deb/ubuntu22/pool/main/arbutus-cloud-repo_0.2_all.deb
-dpkg -i arbutus-cloud-repo_0.2_all.deb
-apt-get update && apt-get -y install nvidia-vgpu-kmod nvidia-vgpu-tools nvidia-vgpu-gridd
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+sudo apt-get update
+sudo apt-get install -y nvidia-container-toolkit
 ```
 4. Install container runtime.
 ```
