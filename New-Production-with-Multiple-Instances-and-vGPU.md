@@ -133,7 +133,12 @@ Make sure to double check the branch.
 
 ## Set up Rodan
 1. Modify `scripts/production.env` to have all the credentials.
-2. Modify `rodan-client/config/configuration.json` to have 443 port `True`.
+2. Modify `rodan-client/config/configuration.json` to have 443 port `True`:
+```
+ "SERVER_HOST": "rodan2.simssa.ca",
+    "SERVER_PORT": "443",
+    "SERVER_HTTPS": true,
+```
 3. Adjust `production.yml` and make sure we have reasonable resource allocation for each container.
 Here is the one that works for the current specific settings.
 ```
