@@ -81,7 +81,15 @@ Default Runtime: nvidia
 
 d. in `/etc/docker/daemon.json` make sure it has full path like
 ```
-"path": "/usr/bin/nvidia-container-runtime"
+{
+    "runtimes": {
+        "nvidia": {
+            "path": "/usr/bin/nvidia-container-runtime",
+            "args": []
+        }
+    },
+    "default-runtime": "nvidia"
+}
 ```
 
 e. restart daemon and docker
