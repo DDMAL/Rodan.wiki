@@ -60,6 +60,25 @@ sudo apt-get install -y nvidia-container-toolkit
 ```
 sudo apt install nvidia-container-runtime
 ```
+5. Set up nvidia runtime for docker following [guide here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-docker). Prereq: (1) NVIDIA Container Toolkit; (2) Docker.
+Steps:
+5.1. `sudo nvidia-ctk runtime configure --runtime=docker --set-as-default`
+5.2. `sudo systemctl restart docker`
+5.3.  run `docker info` and verify docker runtime has nvidia
+```
+Runtimes: io.containerd.runc.v2 nvidia runc
+Default Runtime: nvidia
+```
+**Warning: steps from here are based on practice as there's no related official guide.**
+5.4. in `/etc/docker/daemon.json` make sure it has full path like
+```
+"path": "/usr/bin/nvidia-container-runtime"
+```
+5.5. restart daemon and docker
+```
+systemctl daemon-reload
+systemctl restart docker
+```
 
 ## Install Docker (on both instances)
 Make sure to follow the [Docker Guide](https://docs.docker.com/engine/install/ubuntu/) for specific OS and install the exact version we want.
