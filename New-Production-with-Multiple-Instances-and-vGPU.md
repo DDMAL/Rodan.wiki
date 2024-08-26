@@ -29,6 +29,23 @@ At this point, our manager instance is boot from the old `prod_Rodan2_GPU` disk 
 Also, upon testing, the `p` instance type (the worker instance) can easily be resized while retaining the same IP and Docker network.
 
 ## Prepare Instances
+
+Notes on 26/08/2024:
+
+We experienced a major server crash: the GPU driver mysteriously disappeared, and the Docker service consumed so much memory that it could neither be launched nor modified. Despite trying everything we could to rescue the server, nothing worked, and the instance continued to report out-of-memory kills for any process we attempted to run. In the end, we realized that the only solution was to deploy a new server.
+
+However, new problems arose: while we could accomplish everything with Debian 11, we couldn't run PACO training using the GPU. On the other hand, when using Ubuntu 20.04, we were unable to deploy the Docker service.
+
+Later, we discovered the root of the problem preventing us from launching a full Docker Swarm. When launching a new Arbutus instance with Ubuntu 20.04, the default Linux kernel is a KVM version (which you can verify by running `uname -r`). This kernel is compact and optimized for virtual machines, but it does not include IPVS, which is necessary for virtual IP services. To use IPVS, a generic Linux kernel is required or we have to compile our own kernel.
+
+While it is possible to directly install a new kernel and boot into it (with some complicated steps), doing so would cause another issue— the inability to properly use the NVIDIA GPU driver that comes with the vGPU instance.
+
+To resolve this, the best approach is to start with the old Rodan volume that uses the old generic Linux kernel (or create a volume from a snapshot), boot it in another cloud environment (such as a persistent `p`-flavor instance), upgrade to the desired Ubuntu version (currently 20.04), then delete the instance and reboot it as a vGPU instance. Now, if you SSH into this new instance and check the kernel, it will be the desired generic version. Installing the vGPU driver at this point will also install the necessary KVM kernel, thereby avoiding compatibility issues between the generic kernel and the vGPU driver, while keeping the default kernel as the generic version that includes IPVS.
+
+Since this process is quite complex, we've saved multiple snapshots at each step for backup purposes.
+
+
+
 Go to [Arbutus openstack page](https://arbutus.cloud.computecanada.ca/project/instances/), and click `Launch Instance`. Here is the information to fill out the form.
 - Details: Any reasonable name and description. Make sure `Availability Zone` is `Any`.
 - Source: For manager, it is boot from volume (and therefore the OS depends on the volume). For worker, it is boot from image and we pick the same OS (Ubuntu 20.04 in this case) and create a volume (1500 or 2000 GiB is fine). Make sure `Delete Volume on Instance Delete` is `False` for both worker and manager.
@@ -456,6 +473,7 @@ Make sure you purge everything in `/var/lib/docker/volumes/` so that it is an em
 sudo mount [manager IP]:/var/lib/docker/volumes/ /var/lib/docker/volumes/
 ```
 Check if it has been correctly connected by `df -h`.
+
 6. (Optional but recommended) Mount the NFS directory at boot on worker.
 ```
 sudo nano /etc/fstab
