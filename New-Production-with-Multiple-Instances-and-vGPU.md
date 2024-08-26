@@ -30,7 +30,7 @@ Also, upon testing, the `p` instance type (the worker instance) can easily be re
 
 ## Prepare Instances
 
-Notes on 26/08/2024:
+Important notes on 26/08/2024:
 
 We experienced a major server crash: the GPU driver mysteriously disappeared, and the Docker service consumed so much memory that it could neither be launched nor modified. Despite trying everything we could to rescue the server, nothing worked, and the instance continued to report out-of-memory kills for any process we attempted to run. In the end, we realized that the only solution was to deploy a new server.
 
@@ -45,6 +45,7 @@ To resolve this, the best approach is to start with the old Rodan volume that us
 Since this process is quite complex, we've saved multiple snapshots at each step for backup purposes.
 
 
+Original documentation:
 
 Go to [Arbutus openstack page](https://arbutus.cloud.computecanada.ca/project/instances/), and click `Launch Instance`. Here is the information to fill out the form.
 - Details: Any reasonable name and description. Make sure `Availability Zone` is `Any`.
