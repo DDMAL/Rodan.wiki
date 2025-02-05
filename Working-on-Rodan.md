@@ -4,7 +4,20 @@ This page describes how to run Rodan locally on your own computer
 
 # Starting up Rodan
 
-You need to modify some files before you can run rodan locall. 
+If this is the first time you install Rodan on your local machine, you need a few extra steps to build some modules.
+
+First, make sure you have installed the following packages with the exact versions as listed below.
+
+```
+node: v12.22.12
+yarn: 1.22.22
+npm: 8.10.0
+```
+You can consult ChatGPT to find the command for package installation.
+
+Next, you need to do `make remote_jobs`.
+
+Then, you need to modify some files before you can run rodan locall. 
 Within the Rodan directory run: 
 
 ```shell
