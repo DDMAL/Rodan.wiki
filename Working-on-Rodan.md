@@ -13,11 +13,11 @@ node: v12.22.12
 yarn: 1.22.22
 npm: 8.10.0
 ```
-You can consult ChatGPT to find the command for package installation.
+You can consult ChatGPT to find commands for package installation.
 
 Next, you need to do `make remote_jobs`.
 
-Then, you need to modify some files before you can run rodan locall. 
+Then, you need to modify some files before you can run rodan locally. 
 Within the Rodan directory run: 
 
 ```shell
