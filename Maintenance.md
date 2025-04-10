@@ -39,7 +39,7 @@ docker exec -it 612b4ae59567 restore backup_YYYY_MM_DDTHH_MM_SS.sql.gz
 On staging, these backups will persist in a separate volume so they are not tied to a specific postgres container.
 
 
-# As of 2025, we are unsure if the SSL setting described below is still relevant.
+### As of 2025, we are unsure if the SSL setting described below is still relevant.
 # Renewing SSL Certificate
 
 To renew the SSL certificate on Rodan instances, run `docker -ps` to get the nginx container id. Then run
