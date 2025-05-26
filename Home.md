@@ -16,4 +16,4 @@ Rodan is set up with [Docker](https://docs.docker.com/get-docker/) to run as a s
 
 For beginner USERS: https://github.com/DDMAL/e2e-omr-resources/wiki, 
 
-For more advanced USERS and DEVELOPERS: https://ddmal.music.mcgill.ca/e2e-omr-documentation/tutorial/getting-started.html . 
+For more advanced USERS and DEVELOPERS: https://ddmal.ca/e2e-omr-documentation/tutorial/getting-started.html
