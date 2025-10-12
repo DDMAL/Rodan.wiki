@@ -38,6 +38,182 @@ docker exec -it 612b4ae59567 restore backup_YYYY_MM_DDTHH_MM_SS.sql.gz
 
 On staging, these backups will persist in a separate volume so they are not tied to a specific postgres container.
 
+# Time-Based Backup Retention Script
+
+Put this script in `/var/lib/docker/volumes/rodan_pg_backup/_data`, execute it, and follow the steps in the output.
+
+```bash
+#!/bin/bash
+
+# Time-based backup retention script
+# - Keep all backups from the last 7 days
+# - Keep the first backup per week for the last 3 months
+# - Keep two backups per month (first + middle) for older backups
+# - Delete everything else
+
+deletion_plan="backup_deletion_plan_$(date +%Y%m%d_%H%M%S).txt"
+echo "Backup Deletion Plan - Created $(date)" > "$deletion_plan"
+echo "----------------------------------------" >> "$deletion_plan"
+
+declare -A keep_files
+
+# Get current timestamp
+now=$(date +%s)
+seven_days=$((7 * 24 * 3600))
+three_months=$((90 * 24 * 3600))
+
+# Gather all backups (assumes filename format: backup_YYYY_MM_DD.sql.gz)
+backups=( $(ls backup_*.sql.gz 2>/dev/null | sort) )
+
+if [ ${#backups[@]} -eq 0 ]; then
+    echo "No backups found."
+    exit 0
+fi
+
+echo "Analyzing ${#backups[@]} backups..." >> "$deletion_plan"
+
+# Helper: extract date from filename
+get_date_from_filename() {
+    echo "$1" | grep -oE '[0-9]{4}_[0-9]{2}_[0-9]{2}'
+}
+
+# Convert YYYY_MM_DD → Unix timestamp
+date_to_timestamp() {
+    date -d "${1//_/\/}" +%s
+}
+
+# --- Pass 1: Keep all backups from the last 7 days ---
+echo "Keeping all backups from the last 7 days:" >> "$deletion_plan"
+for file in "${backups[@]}"; do
+    file_date=$(get_date_from_filename "$file")
+    ts=$(date_to_timestamp "$file_date")
+    age=$((now - ts))
+    if (( age <= seven_days )); then
+        keep_files["$file"]=1
+        echo "KEEP (recent): $file" >> "$deletion_plan"
+    fi
+done
+
+# --- Pass 2: Keep the FIRST backup per week for the last 3 months ---
+echo "" >> "$deletion_plan"
+echo "Keeping the first backup per week for the last 3 months:" >> "$deletion_plan"
+
+declare -A weeks_kept
+for file in "${backups[@]}"; do
+    file_date=$(get_date_from_filename "$file")
+    ts=$(date_to_timestamp "$file_date")
+    age=$((now - ts))
+
+    if (( age > seven_days && age <= three_months )); then
+        week_key=$(date -d "${file_date//_/\/}" +%Y-%V) # Year-Week number
+        # Only keep the first encountered backup for that week
+        if [[ -z ${weeks_kept["$week_key"]} ]]; then
+            keep_files["$file"]=1
+            weeks_kept["$week_key"]=1
+            echo "KEEP (weekly first): $file" >> "$deletion_plan"
+        fi
+    fi
+done
+
+# --- Pass 3: Keep two backups per month (first + middle) for older backups ---
+echo "" >> "$deletion_plan"
+echo "Keeping two backups per month for older data (first + middle):" >> "$deletion_plan"
+
+# Identify unique months with backups older than 3 months
+months=($(for file in "${backups[@]}"; do
+    file_date=$(get_date_from_filename "$file")
+    ts=$(date_to_timestamp "$file_date")
+    age=$((now - ts))
+    if (( age > three_months )); then
+        echo "$file_date" | cut -d'_' -f1-2  # YYYY_MM
+    fi
+done | sort -u))
+
+for month in "${months[@]}"; do
+    # Get all backups for this month
+    month_files=( $(ls backup_${month}_*.sql.gz 2>/dev/null | sort) )
+    if [ ${#month_files[@]} -eq 0 ]; then
+        continue
+    fi
+
+    # Keep the first backup of the month
+    first_backup="${month_files[0]}"
+    keep_files["$first_backup"]=1
+    echo "KEEP (monthly first): $first_backup" >> "$deletion_plan"
+
+    # If there are multiple backups, keep one from the middle
+    if [ ${#month_files[@]} -gt 1 ]; then
+        middle_index=$(( ${#month_files[@]} / 2 ))
+        middle_backup="${month_files[$middle_index]}"
+
+        if [ "$middle_backup" != "$first_backup" ]; then
+            keep_files["$middle_backup"]=1
+            echo "KEEP (monthly middle): $middle_backup" >> "$deletion_plan"
+        fi
+    fi
+done
+
+# --- Deletion list ---
+echo "" >> "$deletion_plan"
+echo "The following backups will be deleted:" >> "$deletion_plan"
+
+delete_count=0
+for file in "${backups[@]}"; do
+    if [[ -z ${keep_files["$file"]} ]]; then
+        echo "DELETE: $file" >> "$deletion_plan"
+        delete_count=$((delete_count + 1))
+    fi
+done
+
+# --- Summary ---
+echo "" >> "$deletion_plan"
+echo "----------------------------------------" >> "$deletion_plan"
+echo "Summary: Will keep ${#keep_files[@]} files and delete $delete_count files" >> "$deletion_plan"
+echo "To execute this plan, run: ./execute_deletion_plan.sh $deletion_plan" >> "$deletion_plan"
+
+# Create deletion executor
+cat > execute_deletion_plan.sh << 'EOF'
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <deletion_plan_file>"
+    exit 1
+fi
+
+plan_file="$1"
+
+if [ ! -f "$plan_file" ]; then
+    echo "Error: Deletion plan file not found: $plan_file"
+    exit 1
+fi
+
+echo "Executing deletion plan from: $plan_file"
+echo "----------------------------------------"
+
+while IFS= read -r line; do
+    if [[ $line == DELETE:* ]]; then
+        file="${line#DELETE: }"
+        if [ -f "$file" ]; then
+            echo "Deleting: $file"
+            rm "$file"
+        else
+            echo "Warning: File not found: $file"
+        fi
+    fi
+done < "$plan_file"
+
+echo "----------------------------------------"
+echo "Deletion plan execution completed."
+EOF
+
+chmod +x execute_deletion_plan.sh
+
+echo ""
+echo "✅ Deletion plan created: $deletion_plan"
+echo "Review the plan carefully, then execute with:"
+echo "./execute_deletion_plan.sh $deletion_plan"
+
+```
 
 ### As of 2025, we are unsure if the SSL setting described below is still relevant.
 # Renewing SSL Certificate
