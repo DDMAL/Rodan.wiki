@@ -105,7 +105,7 @@ for file in "${backups[@]}"; do
     age=$((now - ts))
 
     if (( age > seven_days && age <= three_months )); then
-        week_key=$(date -d "${file_date//_/\/}" +%Y-%V) # Year-Week number
+        week_key=$(date -d "${file_date//_/\/}" +%Y-%U) # Year-Week number
         # Only keep the first encountered backup for that week
         if [[ -z ${weeks_kept["$week_key"]} ]]; then
             keep_files["$file"]=1
