@@ -39,6 +39,8 @@ make clean
 make pull_prod
 make deploy_production
 ```
+*We might modify the `production.yml` so make sure you have a copy of the existing version on production and manually update the tag.
+ 
 11. _Remove the release branch._ After the release branch is merged into _**BOTH**_ master and develop branches, delete the release branch. The release branch only exists when we're in the process of making a release. When a release is already on air, we remove the release branch.
 
 
