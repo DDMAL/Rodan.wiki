@@ -1,7 +1,7 @@
 # Steps to deploy Rodan on Production with Healthy Git Workflow
 1. _Create a new branch from develop, move to the branch, and rename it to `release-<version>`_. e.g. `release-v7.7.7`. This is to not block the development process. So during the process of preparing a new release, pull requests that are not in the release plan can still be merged into the development branch.
-2. _Update text related to version everywhere._ On the release branch, update the `PROD_TAG` to the new version in Makefile.
-3. Run 
+2. On the release branch, update the `PROD_TAG` to the new version in Makefile.
+3. _Update text related to version everywhere._ Run 
 ```
 old_tag=<the version prior to the new release> make update_prod_version_tag
 ```
