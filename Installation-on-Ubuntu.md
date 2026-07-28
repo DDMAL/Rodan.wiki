@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 NB: if you want to do this, make sure Horwitz is looking over your shoulder or in the room for you to scream "SOMETHING DIDN'T WORK" at, cause some things are bound to not work on Ubuntu still.
 
 ## Installing Rodan

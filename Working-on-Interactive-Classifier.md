@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 The code for Interactive Classifier is contained in `rodan-main/code/rodan/jobs/interactive_classifier`.
 
 To set up Interactive Classifier, you will need to be running Node v7 and have Python 2.7 installed.

@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 Rodan uses VIPS to process JPEG images for the Diva.js image viewer. VIPS is a Python image manipulation library that's fast and memory efficient, especially on large images.
 
 In order to install the VIPS Python bindings on a Mac, follow these steps:

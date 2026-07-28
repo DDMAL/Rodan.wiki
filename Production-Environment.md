@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 - Create a new image in `XenOrchestra`
 - Attach the Rodan-Data boot disk (It's an ext4 drive, 100GB. We may need to move to something larger. )
 - You will need `nfs-common` to mount the Xen tools iso.

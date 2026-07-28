@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This documents the old Cappuccino/Ratatosk client, which was replaced by **rodan-client** (Backbone/Marionette). Kept for history.
+
 # Classifier Interface Documentation
 
 Structural diagram showing generally how all of the objects relate:

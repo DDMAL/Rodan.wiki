@@ -1,3 +1,11 @@
+> ⚠️ **Superseded.** Rodan is no longer deployed with Docker Swarm / DockerHub / Fabric. Production now runs on **Kubernetes (k3s)** with images built and deployed by **GitHub Actions**. See:
+> - Manifests & deploy runbook: **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)** (and the `k8s/` directory)
+> - CI (build → GHCR → `kubectl set image`): **[.github/workflows/build-and-deploy.yml](https://github.com/DDMAL/Rodan/blob/develop/.github/workflows/build-and-deploy.yml)**
+
+---
+
+## Historical (pre-k3s, superseded — kept for reference)
+
 # Introduction
 
 The production server only uses tagged versions of images created for Rodan staging. Since staging gets updated quite frequently, 

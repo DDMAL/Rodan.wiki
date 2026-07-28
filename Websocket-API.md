@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** Rodan's websockets were rewritten on **Django Channels 4** (ASGI, endpoint `/ws/…`). The `ws4redis` / `django-websocket-redis` system described below is retired. Current mechanism: a PostgreSQL trigger publishes row changes to Redis, and a Channels consumer relays them to connected clients.
+
 #What are WebSockets
 WebSockets defines a bi-directional web communication that makes it possible to open an interactive session between the server and the client’s browser. The server and the client can both send messages and receive event-driven responses. Instead of polling the server for an update, the server can push notifications whenever there is an update in the system.
 

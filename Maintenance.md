@@ -1,3 +1,11 @@
+> ⚠️ **Superseded.** Rodan is no longer deployed with Docker Swarm / DockerHub / Fabric. Production now runs on **Kubernetes (k3s)** with images built and deployed by **GitHub Actions**. See:
+> - Manifests & deploy runbook: **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)** (and the `k8s/` directory)
+> - CI (build → GHCR → `kubectl set image`): **[.github/workflows/build-and-deploy.yml](https://github.com/DDMAL/Rodan/blob/develop/.github/workflows/build-and-deploy.yml)**
+
+---
+
+## Historical (pre-k3s, superseded — kept for reference)
+
 # Automatic Database Backup
 We set up cron jobs on remote instances to back up postgres database periodically.
 To check existing cron jobs, run `crontab -l`.

@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 ## Installing Rodan
 Clone a copy of the git repository in your desired folder. For the rest of these instructions, "your desired folder" will be referred to by $DEV_FOLDER. If done correctly, `$DEV_FOLDER/Rodan/manage.py` should be a valid file. Make sure that this clone is recursive; the RodanClient repository should recursively populate into `$DEV_FOLDER/Rodan/client` and a few other directories should follow suit. To perform a recursive clone:
 

@@ -4,14 +4,14 @@ The API Root `/` returns a JSON object that contains:
 
 ````
     "routes": {
-        "connections": "http://localhost:8000/connections/",
-        "resultspackages": "http://localhost:8000/resultspackages/",
-        "resourcelists": "http://localhost:8000/resourcelists/",
-        "workflowjobs": "http://localhost:8000/workflowjobs/",
-        "auth-reset-token": "http://localhost:8000/auth/reset-token/",
-        "taskqueue-status": "http://localhost:8000/taskqueue/status/",
-        "auth-change-password": "http://localhost:8000/auth/change-password/",
-        "workflowruns": "http://localhost:8000/workflowruns/",
+        "connections": "http://localhost/api/connections/",
+        "resultspackages": "http://localhost/api/resultspackages/",
+        "resourcelists": "http://localhost/api/resourcelists/",
+        "workflowjobs": "http://localhost/api/workflowjobs/",
+        "auth-reset-token": "http://localhost/api/auth/reset-token/",
+        "taskqueue-status": "http://localhost/api/taskqueue/status/",
+        "auth-change-password": "http://localhost/api/auth/change-password/",
+        "workflowruns": "http://localhost/api/workflowruns/",
         ...
 ````
 

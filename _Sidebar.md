@@ -22,6 +22,7 @@
 
 #### Deployment
 
+- [k8s Deploy Runbook (k8s/README.md)](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)
 - [[Set up Environment Variables]]
 - [[Set up SSL with Certbot]]
 - [[Set up SSH with GitHub]]
@@ -57,7 +58,7 @@
 * [[Detail API]]
 * [[Task Queue API]]
 * [[Interactive RunJob API]]
-* [[Admin]]
+* [[Admin|Admin-Page]]
 * [[Websocket API]]
 
 #### [[Rodan Permission System]]

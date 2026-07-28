@@ -1,3 +1,11 @@
+> ⚠️ **Superseded.** Rodan is no longer deployed with Docker Swarm / DockerHub / Fabric. Production now runs on **Kubernetes (k3s)** with images built and deployed by **GitHub Actions**. See:
+> - Manifests & deploy runbook: **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)** (and the `k8s/` directory)
+> - CI (build → GHCR → `kubectl set image`): **[.github/workflows/build-and-deploy.yml](https://github.com/DDMAL/Rodan/blob/develop/.github/workflows/build-and-deploy.yml)**
+
+---
+
+## Historical (pre-k3s, superseded — kept for reference)
+
 # Steps to deploy Rodan on Production with Healthy Git Workflow
 1. _Create a new branch from develop, move to the branch, and rename it to `release-<version>`_. e.g. `release-v7.7.7`. This is to not block the development process. So during the process of preparing a new release, pull requests that are not in the release plan can still be merged into the development branch.
 2. On the release branch, update the `PROD_TAG` to the new version in Makefile.

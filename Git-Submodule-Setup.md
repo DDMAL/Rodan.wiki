@@ -11,11 +11,11 @@ When you update an upstream repository, e.g. `Rodan` or `rodan-client`, the chan
 
 ```shell
 # Pull the submodule changes. The branch name must be specified explicitly.
-cd rodan/code
-git pull origin master
-# Commit and push the changes to the parent repository (docker-rodan).
+cd rodan-main/code
+git pull origin develop
+# Commit and push the changes to the parent repository (Rodan).
 cd ../..
-git add rodan/code
-git commit -m "Update the rodan submodule"
+git add rodan-main/code
+git commit -m "Update the rodan-main submodule"
 git push
 ```

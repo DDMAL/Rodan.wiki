@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 #### Installing PostgreSQL
 
 Rodan only supports [PostgreSQL](http://www.postgresql.org/) as its database backend at this moment. Please let us know through [GitHub issues](https://github.com/DDMAL/Rodan/issues) if you need the support of a different database backend.

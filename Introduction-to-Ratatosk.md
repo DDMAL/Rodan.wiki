@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This documents the old Cappuccino/Ratatosk client, which was replaced by **rodan-client** (Backbone/Marionette). Kept for history.
+
 One of the more confusing aspects of the Rodan client/server API interaction is the role of the [Ratatosk Framework](http://github.com/wireload/Ratatosk) in the Cappuccino client. This Framework handles the bulk of the client-server interaction, and so this page will attempt to clarify just how this interaction works.
 
 Both the Rodan client and server are based on the Model-View-Controller design pattern. (Django calls itself "Model-Template-View" [but it's the same thing](https://docs.djangoproject.com/en/dev/faq/general/#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-don-t-use-the-standard-names)).
@@ -38,7 +40,7 @@ This simplified model illustrates a number of features:
 
 * The `@accessors` provides automatic getters/setters. (See: [Synthesizing Accessor Methods](http://www.cappuccino-project.org/blog/2008/10/synthesizing-accessor-methods.html)). This is crucial for the Key/Value Observing design pattern to work.
 * `+remoteProperties` provides a class method that maps the class variable name (position 0) with the remote variable name (position 1).
-* The `-remotePath` method can return two values. The Primary Key of this object is the unique remote URL (e.g., `http://localhost:8000/project/12345/`). Only the server can assign this value, since it contains the canonical identifier for all objects. If, however, this object has *not* synchronized itself with the server, the `pk` value will not be set. In this case, we return the URL where this object can go to create itself. (If this doesn't make sense, you should consult the documentation on the [Rodan Server API](Rodan-Server-API), specifically about the `POST` method on the endpoints).
+* The `-remotePath` method can return two values. The Primary Key of this object is the unique remote URL (e.g., `http://localhost:8000/project/12345/`). Only the server can assign this value, since it contains the canonical identifier for all objects. If, however, this object has *not* synchronized itself with the server, the `pk` value will not be set. In this case, we return the URL where this object can go to create itself. (If this doesn't make sense, you should consult the documentation on the [Rodan Server API](Rodan-Server-API-Overview), specifically about the `POST` method on the endpoints).
 
 There are a few other methods that are defined on the `WLRemoteObject` that are necessary to explain:
 

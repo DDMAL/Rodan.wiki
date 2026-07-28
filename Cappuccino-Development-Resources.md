@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This documents the old Cappuccino/Ratatosk client, which was replaced by **rodan-client** (Backbone/Marionette). Kept for history.
+
 The Cappuccino client application is a "first-class" citizen of the Rodan Server API and currently serves as the reference implementation.
 
 Cappuccino is based on Cocoa, and is written in Objective-J, a strict superset of JavaScript. Objective-J is based on Objective-C, itself designed around Smalltalk-style object-oriented paradigms. (As opposed to the Simula-style used by C++, Python, Java, and other popular OO languages).

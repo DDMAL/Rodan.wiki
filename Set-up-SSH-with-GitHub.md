@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 ### Setup an SSH key to pull the latest Rodan-Docker changes on a deployed server
 
 There are some very good instructions on how to create an ssh key <a href="https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/#platform-linux">Here</a> from GitHub. There are just a few things to consider, **do not install `xclip`** it is not useful for our purposes because we have SSH-ed in our staging environment anyway. **Use `copy and paste` functions instead.**

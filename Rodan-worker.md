@@ -1,3 +1,5 @@
+> ⚠️ **Outdated — historical reference only.** This page describes a pre-Docker / pre-k3s setup that no longer matches Rodan. To run Rodan locally see **[Working on Rodan](Working-on-Rodan)**; for production see **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)**.
+
 If you are planning on creating a Rodan web server, make sure you visit that page first. This will set up Rodan worker. First, check out Rodan source, either by `git` (make sure to do a recursive clone for populating all submodules):
 
 ````

@@ -1,3 +1,11 @@
+> ⚠️ **Superseded.** Rodan is no longer deployed with Docker Swarm / DockerHub / Fabric. Production now runs on **Kubernetes (k3s)** with images built and deployed by **GitHub Actions**. See:
+> - Manifests & deploy runbook: **[k8s/README.md](https://github.com/DDMAL/Rodan/blob/develop/k8s/README.md)** (and the `k8s/` directory)
+> - CI (build → GHCR → `kubectl set image`): **[.github/workflows/build-and-deploy.yml](https://github.com/DDMAL/Rodan/blob/develop/.github/workflows/build-and-deploy.yml)**
+
+---
+
+## Historical (pre-k3s, superseded — kept for reference)
+
 ## Overview
 As of July 2024, Compute Canada suggests that we migrate to vGPU instances and old hardware for GPU instances will come to the end of service soon. This page will include all the steps to set up (or reproduce) the current Rodan production server(s).
 Here is a summary of what we have now for [rodan2.simssa.ca](rodan2.simssa.ca). Some reasoning behind this choice can be found in issue [#1184](https://github.com/DDMAL/Rodan/issues/1184).

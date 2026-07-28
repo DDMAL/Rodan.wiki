@@ -1,3 +1,5 @@
+> ⚠️ **Partly outdated.** Local dev env is already set up in `scripts/local.env` (login is by **email** — `ADMIN_EMAIL` / `ADMIN_PASS`). Production env is now provided via **Kubernetes Secrets** (`k8s/02-secret.template.yaml`), **not** `production.yml` / `staging.yml`. The `.sample` / `.yml` instructions below are historical.
+
 When deploying Rodan for staging or production, it is necessary to change certain values from their defaults in some of the configuration files for security and to ensure that the app can be accessed by a URL of your choosing. 
 
 **Make sure to change the environment variables before bringing up the containers!** It is very important! A root user is created with these environment variables and we **do not** want people to guess these simple passwords.
