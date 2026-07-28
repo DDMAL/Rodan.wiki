@@ -15,20 +15,7 @@ npm: 8.10.0
 ```
 You can consult ChatGPT to find commands for package installation.
 
-Next, you need to do `make remote_jobs`.
-
-Then, you need to modify some files before you can run rodan locally. 
-Within the Rodan directory run: 
-
-```shell
-cp rodan-client/local-dev/COPYconfiguration rodan-client/config/configuration.json
-```
-
-and 
-
-```shell
-cp rodan-client/local-dev/CPCONFIGFILE rodan-client/code/src/js/Configuration.js
-```
+Next, run `make remote_jobs` to fetch all the job packages onto your machine.
 
 The following command builds/pulls the images and starts every container. **Everything starts automatically** — each container launches its own service on startup, so there are no manual start steps.
 
@@ -98,3 +85,4 @@ EMAIL_HOST_PASSWORD=<password>
 > You can get the container ID by using the `docker ps` command and copy and pasting it 
 3. cd into the rodan directory, `cd /code/Rodan`
 4. Run the manage.py shell, `python3 manage.py shell`
+3. Create a testworker, test_worker = User.objects.create_user(username="test_worker", email="test@rodan2.simssa.ca", password="password")
