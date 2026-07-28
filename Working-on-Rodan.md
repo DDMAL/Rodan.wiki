@@ -30,55 +30,40 @@ and
 cp rodan-client/local-dev/CPCONFIGFILE rodan-client/code/src/js/Configuration.js
 ```
 
-Then
-
-In `Rodan/rodan-main/code/rodan/settings.py` change, `SECURE_PROXY_SSL_HEADER = ("HTTP_X_SCHEME", "https")` to `SECURE_PROXY_SSL_HEADER = ("HTTP_X_SCHEME", "http")`
-
-***Always revert these changes before pushing**
-
-The following command will start up all the containers for each service.
+The following command builds/pulls the images and starts every container. **Everything starts automatically** — each container launches its own service on startup, so there are no manual start steps.
 
 ```shell
 make run
 ```
 
-Once all the containers are launched, which should take less than a minute, you can start actually launching the services within each of these containers.
+Everything comes up on its own — give it a minute or two on first boot (migrations + `collectstatic`). `rodan-main` runs migrations, seeds the admin user, collects static files and starts gunicorn; the `celery`, `py3-celery` and `gpu-celery` workers start their Celery workers; `nginx` serves the app. (If you haven't already, run `make remote_jobs` first so all job packages are present on your machine.)
 
-The following commands will run scripts that are non-finishing and must be running for Rodan to work. Run each of these commands in different shells. I would recommend using tmux or iTerm2 to create multiple panes. 
+> **You do not need to run `/run/start` or `/run/start-celery` by hand anymore** — the containers already run them on startup. Running them again just launches a second gunicorn that fails to bind port 8000 (the error goes to `/code/Rodan/gunicorn-error.log`, not your terminal, so it looks like the command "silently exited").
 
-You may need to run `make remote_jobs` to ensure all jobs are on your local machine before moving onto the next steps.
+Then point your browser to:
 
-To start the Rodan API, run the following two commands in a tab, making sure you start in the same folder where you cloned the repository:
+- **http://localhost** — the Rodan-Client web interface (plain HTTP on port 80; you do **not** need to expose `8000:8000`).
+- **http://localhost/api** — the Rodan RESTful API.
+
+Log in with the seeded admin account (Rodan logs in by **email**, not username):
+
+- **email:** `admin@rodan2.simssa.ca`
+- **password:** `rodan`
+
+(These come from `scripts/local.env` — `ADMIN_EMAIL` / `ADMIN_PASS`.)
+
+All three Celery queues (`celery`, `py3-celery`, `gpu-celery`) start automatically, so whichever queue a job uses is covered. (Which queue a job runs in is declared in the job's settings dictionary, e.g. https://github.com/DDMAL/pil-rodan/blob/a29a183a9815dd54450b6876e3a3a037b76cd93c/to_png.py#L9-L11.)
+
+### Picking up code changes & investigating
+
+`./rodan-main/code` is bind-mounted into the containers, so your local edits are visible inside them. To make a running service pick up code changes, restart that container:
 
 ```shell
-docker compose exec rodan-main /run/start
+docker compose restart rodan-main       # reload the API
+docker compose restart celery           # reload the Rodan-core worker (or py3-celery / gpu-celery)
 ```
 
-If you point your browser to `http://localhost/api`, you should be able to see the Rodan API.
-
-Next you need to start the celery workers. These are all started in a very similar way, and you should do each of them in a new Terminal/Powershell window or tab.
-
-For Rodan core tasks (uploading/creating resources, creating diva, creating master tasks to distribute to the other celery queues, etc.)
-```shell
-docker compose exec celery /run/start-celery
-```
-
-For Python3 jobs:
-```shell
-docker compose exec py3-celery /run/start-celery
-```
-
-For GPU jobs:
-```shell
-docker compose exec gpu-celery /run/start-celery
-```
-
-You don't have to run all three of these if you only want to work on a single job (for example, only a job that uses the Python3 queue). Make sure the correct queue is running for the job(s) you wish to work on _and_ make sure the first (Rodan core) celery is running), otherwise the Rodan job will never complete. Which queue a job runs in is declared in the jobs setting dictionary, for example: https://github.com/DDMAL/pil-rodan/blob/a29a183a9815dd54450b6876e3a3a037b76cd93c/to_png.py#L9-L11.
-
-- Once the `/run/start` and all the `/run/start-celery` for the queues you need have been started, you can point your browser to http://localhost to view the Rodan-Client web interface. 
-- Once you make a change to a job's code locally, you do not need to restart the entire process to see the changes reflected in Rodan - you can keep the containers running and just restart Rodan itself in the tab where you ran `docker compose exec rodan bash` (use `Ctrl+C` to stop Rodan, and then run `/run/start` again). Do the same for each of the Celery queues you have running.
-- To view the Rodan RestfulAPI, visit http://localhost/api. The default username is `rodan` with the password `rodan`. If needed, you may observe the log output of the Rodan containers in the terminal window where `make run` is running. When you are finished, quit using `Ctrl+C`.
-- You can also get a basic shell into the containers instead of running the start scripts by running, for example, `docker compose exec rodan-main bash` 
+Get a shell inside a container with `docker compose exec rodan-main bash` (or `celery`, `py3-celery`, `gpu-celery`). Follow logs with `docker compose logs -f rodan-main`. Stop the stack with `make stop` (or `Ctrl+C` in the terminal running `make run`).
 
 
 ### Note for Docker Toolbox Users
@@ -113,4 +98,3 @@ EMAIL_HOST_PASSWORD=<password>
 > You can get the container ID by using the `docker ps` command and copy and pasting it 
 3. cd into the rodan directory, `cd /code/Rodan`
 4. Run the manage.py shell, `python3 manage.py shell`
-3. Create a testworker, test_worker = User.objects.create_user(username="test_worker", email="test@rodan2.simssa.ca", password="password") 
