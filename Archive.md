@@ -24,7 +24,7 @@ Rodan used to be installed by hand (native OS packages, compiled image libraries
 - [[Set up SSH with GitHub|Set-up-SSH-with-GitHub]]
 - [[Work on Rodan-client UI locally|Work-on-Rodan-client-UI-locally]]
 - [[Working on Interactive Classifier|Working-on-Interactive-Classifier]]
-- [[Running Rodan on ARM|Running-Rodan-on-ARM--[ARCHIVED]] — `make build_arm`/`run_arm` no longer exist in the Makefile
+- [Running Rodan on ARM [ARCHIVED]](https://github.com/DDMAL/Rodan/wiki/Running-Rodan-on-ARM--%5BARCHIVED%5D) — `make build_arm`/`run_arm` no longer exist in the Makefile
 
 ## Pre-k3s deployment & ops (Docker Swarm era)
 
